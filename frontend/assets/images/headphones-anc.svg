@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" width="600" height="480">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f2f4f8"/>
+    </radialGradient>
+    <linearGradient id="band" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1a1d22"/>
+      <stop offset="45%" stop-color="#3c424d"/>
+      <stop offset="100%" stop-color="#16181c"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e6ec"/>
+      <stop offset="50%" stop-color="#9ca4b0"/>
+      <stop offset="100%" stop-color="#5d6470"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#343942"/>
+      <stop offset="60%" stop-color="#1c1f25"/>
+      <stop offset="100%" stop-color="#0f1115"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1f2226" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1f2226" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="480" fill="url(#bg)"/>
+  <ellipse cx="300" cy="420" rx="185" ry="26" fill="url(#shadow)"/>
+  <!-- Headband arch -->
+  <path d="M148 255 C148 110, 452 110, 452 255" fill="none" stroke="url(#band)" stroke-width="34" stroke-linecap="round"/>
+  <path d="M158 252 C158 124, 442 124, 442 252" fill="none" stroke="#f28b00" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+  <!-- Brushed metal yokes -->
+  <path d="M142 240 L142 285 M142 268 C122 278, 120 330, 148 345" fill="none" stroke="url(#metal)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M458 240 L458 285 M458 268 C478 278, 480 330, 452 345" fill="none" stroke="url(#metal)" stroke-width="11" stroke-linecap="round"/>
+  <!-- Left earcup cushion & shell -->
+  <ellipse cx="195" cy="318" rx="44" ry="74" fill="#13151a" transform="rotate(-10 195 318)"/>
+  <ellipse cx="168" cy="318" rx="46" ry="76" fill="url(#cup)" stroke="url(#metal)" stroke-width="3" transform="rotate(-10 168 318)"/>
+  <ellipse cx="160" cy="318" rx="22" ry="38" fill="#23272f" stroke="#f28b00" stroke-width="2" opacity="0.9" transform="rotate(-10 160 318)"/>
+  <!-- Right earcup cushion & shell -->
+  <ellipse cx="405" cy="318" rx="44" ry="74" fill="#13151a" transform="rotate(10 405 318)"/>
+  <ellipse cx="432" cy="318" rx="46" ry="76" fill="url(#cup)" stroke="url(#metal)" stroke-width="3" transform="rotate(10 432 318)"/>
+  <ellipse cx="440" cy="318" rx="22" ry="38" fill="#23272f" stroke="#f28b00" stroke-width="2" opacity="0.9" transform="rotate(10 440 318)"/>
+</svg>

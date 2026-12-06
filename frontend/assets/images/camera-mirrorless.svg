@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" width="600" height="480">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f2f4f8"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3a404a"/>
+      <stop offset="50%" stop-color="#20242a"/>
+      <stop offset="100%" stop-color="#14161a"/>
+    </linearGradient>
+    <radialGradient id="glass" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#6ee7f7" stop-opacity="0.7"/>
+      <stop offset="35%" stop-color="#1e3a8a" stop-opacity="0.9"/>
+      <stop offset="75%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1f2226" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#1f2226" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="480" fill="url(#bg)"/>
+  <ellipse cx="300" cy="402" rx="205" ry="26" fill="url(#shadow)"/>
+  <!-- Viewfinder hump & dials -->
+  <path d="M210 155 L245 104 L360 104 L392 155 Z" fill="url(#body)"/>
+  <rect x="262" y="92" width="80" height="14" rx="4" fill="#4b5563"/>
+  <rect x="148" y="132" width="44" height="22" rx="5" fill="#4b5563"/>
+  <rect x="415" y="128" width="48" height="24" rx="5" fill="#374151"/>
+  <circle cx="170" cy="130" r="10" fill="#df2029"/>
+  <!-- Camera Main Body -->
+  <rect x="115" y="148" width="370" height="232" rx="22" fill="url(#body)"/>
+  <!-- Leather Grip -->
+  <rect x="115" y="168" width="82" height="196" rx="16" fill="#17191d" stroke="#2d323b" stroke-width="2"/>
+  <circle cx="445" cy="188" r="11" fill="#f28b00"/>
+  <!-- Lens Mount & Prime Lens Barrel -->
+  <circle cx="318" cy="266" r="108" fill="#111317" stroke="#64748b" stroke-width="5"/>
+  <circle cx="318" cy="266" r="92" fill="#1e2229" stroke="#f28b00" stroke-width="3.5"/>
+  <circle cx="318" cy="266" r="76" fill="#0d0f14" stroke="#475569" stroke-width="2"/>
+  <!-- Coated Optical Glass -->
+  <circle cx="318" cy="266" r="62" fill="url(#glass)"/>
+  <ellipse cx="296" cy="242" rx="18" ry="11" fill="#ffffff" opacity="0.35" transform="rotate(-30 296 242)"/>
+  <circle cx="342" cy="288" r="7" fill="#38bdf8" opacity="0.45"/>
+</svg>

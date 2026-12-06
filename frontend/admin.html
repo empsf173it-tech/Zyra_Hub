@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Portal — Upload Products, Analytics &amp; Excel Reports | ZyraHub</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/zyrahub-logo.svg">
+  <link href="css/framework.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <div id="nm-header-slot"></div>
+
+  <section class="page-banner">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <h1 class="fw-bold mb-2"><i class="fa-solid fa-chart-line text-brand me-2"></i>ZyraHub Seller Portal &amp; Reports</h1>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="index.html">Marketplace</a></li>
+            <li class="breadcrumb-item active">Seller Portal</li>
+          </ol>
+        </nav>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <button type="button" id="downloadAllExcelBtn" class="btn btn-success btn-sm rounded-pill px-4 fw-semibold shadow-sm">
+          <i class="fa-solid fa-file-excel me-2"></i>Download All Reports (Excel .xlsx)
+        </button>
+        <button type="button" id="resetDemoBtn" class="btn btn-outline-light btn-sm rounded-pill px-3">
+          <i class="fa-solid fa-rotate-left me-1"></i> Reset Demo Data
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-5">
+    <div class="container">
+      <!-- KPI Overview Row (6 Live Metrics) -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4 col-xl-2">
+          <div class="admin-stat-card">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small text-muted fw-semibold">Products</span>
+              <i class="fa-solid fa-boxes-stacked text-brand"></i>
+            </div>
+            <div class="fs-4 fw-bold" id="statProducts">0</div>
+            <div class="small text-muted" id="statCategoriesSub">0 depts</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl-2">
+          <div class="admin-stat-card">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small text-muted fw-semibold">Searches</span>
+              <i class="fa-solid fa-magnifying-glass text-primary"></i>
+            </div>
+            <div class="fs-4 fw-bold" id="statSearches">0</div>
+            <div class="small text-muted">queries logged</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl-2">
+          <div class="admin-stat-card">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small text-muted fw-semibold">In User Carts</span>
+              <i class="fa-solid fa-cart-shopping text-warning"></i>
+            </div>
+            <div class="fs-4 fw-bold" id="statCartActive">0</div>
+            <div class="small text-muted" id="statCartTotalSub">0 total logs</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl-2">
+          <div class="admin-stat-card">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small text-muted fw-semibold">Items Ordered</span>
+              <i class="fa-solid fa-bag-shopping text-success"></i>
+            </div>
+            <div class="fs-4 fw-bold" id="statOrderedItems">0</div>
+            <div class="small text-muted" id="statRevenueSub">$0.00 sales</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl-2">
+          <div class="admin-stat-card">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small text-muted fw-semibold">Users Online</span>
+              <i class="fa-solid fa-users text-info"></i>
+            </div>
+            <div class="fs-4 fw-bold" id="statUsersOnline">0</div>
+            <div class="small text-muted" id="statUsersTotalSub">0 tracked</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl-2">
+          <div class="admin-stat-card">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small text-muted fw-semibold">Wishlist / Msg</span>
+              <i class="fa-solid fa-heart text-danger"></i>
+            </div>
+            <div class="fs-4 fw-bold" id="statExtras">0</div>
+            <div class="small text-muted" id="statMessagesSub">0 inquiries</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DB Connection & Excel Notice -->
+      <div id="db-status" class="alert border rounded-4 bg-brand-surface d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div class="d-flex align-items-center gap-3">
+          <span class="admin-stat-icon bg-dark text-warning flex-shrink-0"><i class="fa-solid fa-database"></i></span>
+          <div>
+            <div class="fw-bold">
+              Storage Mode: <span class="badge bg-brand text-white" id="currentModeBadge">DEMO (LocalStorage)</span>
+              <span class="badge bg-success-subtle text-success ms-1">Live Activity Tracking Active</span>
+            </div>
+            <div class="small text-muted">
+              Every login, product search, cart addition, wishlist save, and checkout order is captured live below and ready for <strong>Excel (.xlsx) export</strong>. Ready to connect to your 14 SQL tables in <code>backend/.env</code>.
+            </div>
+          </div>
+        </div>
+        <a href="shop.html" class="btn btn-outline-brand btn-sm rounded-pill px-3">Test on Storefront</a>
+      </div>
+
+      <!-- Seller Portal Navigation Pills -->
+      <ul class="nav nav-pills flex-wrap gap-2 mb-4" id="adminMainTabs" role="tablist">
+        <li class="nav-item">
+          <button class="nav-link active rounded-pill px-3 fw-semibold" id="tab-upload-btn" data-bs-toggle="pill" data-bs-target="#pane-upload" type="button">
+            <i class="fa-solid fa-cloud-arrow-up me-1"></i> Upload Product
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link rounded-pill px-3 fw-semibold" id="tab-pricelist-btn" data-bs-toggle="pill" data-bs-target="#pane-pricelist" type="button">
+            <i class="fa-solid fa-table-list me-1"></i> Price List (<span id="badgeProducts">0</span>)
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link rounded-pill px-3 fw-semibold" id="tab-searches-btn" data-bs-toggle="pill" data-bs-target="#pane-searches" type="button">
+            <i class="fa-solid fa-magnifying-glass me-1"></i> Searched Products (<span id="badgeSearches">0</span>)
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link rounded-pill px-3 fw-semibold" id="tab-cart-btn" data-bs-toggle="pill" data-bs-target="#pane-cart" type="button">
+            <i class="fa-solid fa-cart-shopping me-1"></i> User Cart Items (<span id="badgeCartLogs">0</span>)
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link rounded-pill px-3 fw-semibold" id="tab-orders-btn" data-bs-toggle="pill" data-bs-target="#pane-orders" type="button">
+            <i class="fa-solid fa-bag-shopping me-1"></i> Ordered Products (<span id="badgeOrdered">0</span>)
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link rounded-pill px-3 fw-semibold" id="tab-users-btn" data-bs-toggle="pill" data-bs-target="#pane-users" type="button">
+            <i class="fa-solid fa-users me-1"></i> Logged-In Users (<span id="badgeUsers">0</span>)
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link rounded-pill px-3 fw-semibold" id="tab-extras-btn" data-bs-toggle="pill" data-bs-target="#pane-extras" type="button">
+            <i class="fa-solid fa-heart me-1"></i> Wishlist &amp; Inquiries
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link rounded-pill px-3 fw-semibold" id="tab-categories-btn" data-bs-toggle="pill" data-bs-target="#pane-categories" type="button">
+            <i class="fa-solid fa-tags me-1"></i> Departments
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content" id="reports">
+        <!-- PANE 1: UPLOAD / EDIT PRODUCT FORM -->
+        <div class="tab-pane fade show active" id="pane-upload">
+          <div class="card border rounded-4 shadow-sm">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                <h4 class="fw-bold mb-0" id="formHeadingTitle">Upload New Product for Sale</h4>
+                <button type="button" id="cancelEditBtn" class="btn btn-sm btn-outline-secondary rounded-pill d-none">
+                  Cancel Edit
+                </button>
+              </div>
+
+              <form id="productUploadForm">
+                <input type="hidden" id="editProductId" value="">
+                <div class="row g-4">
+                  <div class="col-lg-8">
+                    <div class="row g-3">
+                      <div class="col-md-8">
+                        <label class="form-label small fw-semibold">Product Name * <span class="text-muted">(products.name)</span></label>
+                        <input type="text" class="form-control" id="pName" required placeholder="e.g., Organic Cotton Hoodie, Espresso Machine, or Skincare Kit">
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label small fw-semibold">SKU Code <span class="text-muted">(products.sku)</span></label>
+                        <input type="text" class="form-control" id="pSku" placeholder="Auto e.g. ZYR-115">
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Department / Category * <span class="text-muted">(products.category_id)</span></label>
+                        <select class="form-select" id="pCategory" required></select>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Brand <span class="text-muted">(products.brand)</span></label>
+                        <input type="text" class="form-control" id="pBrand" placeholder="e.g., StrideMax, HomeCraft, LuminaGlow">
+                      </div>
+
+                      <div class="col-md-4">
+                        <label class="form-label small fw-semibold">Regular Price ($) * <span class="text-muted">(regular_price)</span></label>
+                        <input type="number" step="0.01" min="0" class="form-control" id="pRegularPrice" required placeholder="149.00">
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label small fw-semibold">Sale Price ($) <span class="text-muted">(sale_price)</span></label>
+                        <input type="number" step="0.01" min="0" class="form-control" id="pSalePrice" placeholder="119.00">
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label small fw-semibold">Cost Price ($) <span class="text-muted">(cost_price)</span></label>
+                        <input type="number" step="0.01" min="0" class="form-control" id="pCostPrice" placeholder="Internal cost">
+                      </div>
+
+                      <div class="col-md-4">
+                        <label class="form-label small fw-semibold">Stock Qty * <span class="text-muted">(stock_quantity)</span></label>
+                        <input type="number" min="0" class="form-control" id="pStock" value="25" required>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label small fw-semibold">Ribbon Badge <span class="text-muted">(badge)</span></label>
+                        <select class="form-select" id="pBadge">
+                          <option value="new">New Arrival</option>
+                          <option value="sale">On Sale</option>
+                          <option value="hot">Hot Deal</option>
+                          <option value="featured">Featured</option>
+                          <option value="none">None</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4 d-flex align-items-end">
+                        <div class="d-flex flex-wrap gap-3 pb-1">
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="pFeatured" checked>
+                            <label class="form-check-label small fw-semibold" for="pFeatured">Featured</label>
+                          </div>
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="pBestseller">
+                            <label class="form-check-label small fw-semibold" for="pBestseller">Bestseller</label>
+                          </div>
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="pActive" checked>
+                            <label class="form-check-label small fw-semibold" for="pActive">Published</label>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-12">
+                        <label class="form-label small fw-semibold">Short Description * <span class="text-muted">(short_description)</span></label>
+                        <textarea class="form-control" id="pShortDesc" rows="2" required placeholder="Brief highlight shown on product cards and quick previews..."></textarea>
+                      </div>
+                      <div class="col-12">
+                        <label class="form-label small fw-semibold">Full Product Description <span class="text-muted">(full_description)</span></label>
+                        <textarea class="form-control" id="pFullDesc" rows="3" placeholder="Detailed product overview, materials, sizing, usage instructions, or box contents..."></textarea>
+                      </div>
+
+                      <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                          <label class="form-label small fw-semibold mb-0">Product Details &amp; Attributes <span class="text-muted">(product_specifications)</span></label>
+                          <button type="button" id="addSpecRowBtn" class="btn btn-sm btn-outline-brand rounded-pill px-3">
+                            <i class="fa-solid fa-plus me-1"></i>Add Detail
+                          </button>
+                        </div>
+                        <div id="specRowsContainer" class="d-flex flex-column gap-2"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-4">
+                    <label class="form-label small fw-semibold">Product Image <span class="text-muted">(main_image_url)</span></label>
+                    <div class="upload-preview-box mb-3" id="imagePreviewBox">
+                      <img id="pImagePreview" src="assets/images/fashion-sneakers.svg" alt="Preview">
+                      <small class="text-muted mt-2">Preview shown on storefront cards</small>
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label small fw-semibold">Upload Image File</label>
+                      <input type="file" class="form-control form-control-sm" id="pImageFile" accept="image/*">
+                      <div class="form-text small">Works immediately in demo; connects to Multer/S3 in backend.</div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label small fw-semibold">Or Enter Image URL / Preset</label>
+                      <input type="text" class="form-control form-control-sm mb-2" id="pImageUrl" value="assets/images/fashion-sneakers.svg">
+                      <select class="form-select form-select-sm" id="pImagePreset">
+                        <option value="">-- Pick a Multi-Category Demo Image --</option>
+                        <option value="assets/images/fashion-sneakers.svg">Fashion: Sneakers</option>
+                        <option value="assets/images/fashion-jacket.svg">Fashion: Bomber Jacket</option>
+                        <option value="assets/images/home-espresso.svg">Home &amp; Kitchen: Espresso Maker</option>
+                        <option value="assets/images/home-lamp.svg">Home &amp; Kitchen: Brass Table Lamp</option>
+                        <option value="assets/images/beauty-skincare.svg">Beauty: Skincare Ritual Set</option>
+                        <option value="assets/images/sports-backpack.svg">Sports: Gym &amp; Travel Backpack</option>
+                        <option value="assets/images/books-bundle.svg">Books &amp; Stationery: Journal Bundle</option>
+                        <option value="assets/images/smartwatch-ultra.svg">Watches: Titanium Smartwatch</option>
+                        <option value="assets/images/gaming-console.svg">Toys &amp; Gaming: Console</option>
+                        <option value="assets/images/laptop-pro.jpg">Electronics: Laptop Ultrabook</option>
+                        <option value="assets/images/smartphone-flagship.jpg">Electronics: Smartphone</option>
+                        <option value="assets/images/headphones-anc.svg">Electronics: Wireless Headphones</option>
+                      </select>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                      <button type="submit" id="saveProductBtn" class="btn btn-brand rounded-pill py-2 fs-6">
+                        <i class="fa-solid fa-cloud-arrow-up me-2"></i>Publish Product to Marketplace
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 2: INVENTORY & PRICE LIST -->
+        <div class="tab-pane fade" id="pane-pricelist">
+          <div id="price-list" class="card border rounded-4 shadow-sm overflow-hidden">
+            <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <h5 class="fw-bold mb-0">Product Price List &amp; Inventory</h5>
+              <div class="d-flex gap-2 flex-wrap">
+                <input type="text" id="adminTableSearch" class="form-control form-control-sm" style="width: 220px;" placeholder="Filter products or SKU...">
+                <button type="button" class="btn btn-success btn-sm rounded-pill px-3" onclick="exportSingleReport('products')">
+                  <i class="fa-solid fa-file-excel me-1"></i> Export Excel
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th class="ps-3">Product</th>
+                    <th>SKU</th>
+                    <th>Department</th>
+                    <th>Regular</th>
+                    <th>Sale Price</th>
+                    <th>Cost</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th class="text-end pe-3">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminProductsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 3: REPORT 1 — LIST OF PRODUCTS SEARCHED -->
+        <div class="tab-pane fade" id="pane-searches">
+          <div class="card border rounded-4 shadow-sm overflow-hidden">
+            <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <div>
+                <h5 class="fw-bold mb-0"><i class="fa-solid fa-magnifying-glass text-primary me-2"></i>Products Searched by Users</h5>
+                <small class="text-muted">Tracks live search terms from the header search bar and Shop filter.</small>
+              </div>
+              <div class="d-flex gap-2 flex-wrap">
+                <input type="text" id="searchLogFilter" class="form-control form-control-sm" style="width: 220px;" placeholder="Filter query or user...">
+                <button type="button" class="btn btn-success btn-sm rounded-pill px-3" onclick="exportSingleReport('searches')">
+                  <i class="fa-solid fa-file-excel me-1"></i> Download Excel (.xlsx)
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th class="ps-3">Search Query</th>
+                    <th>Department Filter</th>
+                    <th>Searched By</th>
+                    <th>Results Found</th>
+                    <th>Top Matched Products</th>
+                    <th class="pe-3">Searched At</th>
+                  </tr>
+                </thead>
+                <tbody id="reportSearchesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 4: REPORT 2 — PRODUCTS ADDED TO CART BY USERS -->
+        <div class="tab-pane fade" id="pane-cart">
+          <div class="card border rounded-4 shadow-sm overflow-hidden">
+            <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <div>
+                <h5 class="fw-bold mb-0"><i class="fa-solid fa-cart-shopping text-warning me-2"></i>Products Added to Cart by Users</h5>
+                <small class="text-muted">Monitor active carts, abandoned carts, and items converted to orders.</small>
+              </div>
+              <div class="d-flex gap-2 flex-wrap">
+                <select id="cartStatusFilter" class="form-select form-select-sm w-auto">
+                  <option value="all">All Statuses</option>
+                  <option value="Active in Cart">Active in Cart</option>
+                  <option value="Converted to Order">Converted to Order</option>
+                  <option value="Removed">Removed</option>
+                </select>
+                <button type="button" class="btn btn-success btn-sm rounded-pill px-3" onclick="exportSingleReport('cart')">
+                  <i class="fa-solid fa-file-excel me-1"></i> Download Excel (.xlsx)
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th class="ps-3">Customer / User</th>
+                    <th>Product Added</th>
+                    <th>SKU</th>
+                    <th>Department</th>
+                    <th>Unit Price</th>
+                    <th>Qty</th>
+                    <th>Line Total</th>
+                    <th>Cart Status</th>
+                    <th class="pe-3">Added At</th>
+                  </tr>
+                </thead>
+                <tbody id="reportCartBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 5: REPORT 3 — PRODUCTS ORDERED BY USERS -->
+        <div class="tab-pane fade" id="pane-orders">
+          <div id="orders-tab" class="card border rounded-4 shadow-sm overflow-hidden">
+            <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <div>
+                <h5 class="fw-bold mb-0"><i class="fa-solid fa-bag-shopping text-success me-2"></i>Products Ordered by Users</h5>
+                <small class="text-muted">Itemized order breakdown with live order fulfillment status updates.</small>
+              </div>
+              <div class="d-flex gap-2 flex-wrap">
+                <input type="text" id="orderedFilterInput" class="form-control form-control-sm" style="width: 220px;" placeholder="Filter order #, user, product...">
+                <button type="button" class="btn btn-success btn-sm rounded-pill px-3" onclick="exportSingleReport('orders')">
+                  <i class="fa-solid fa-file-excel me-1"></i> Download Excel (.xlsx)
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th class="ps-3">Order #</th>
+                    <th>Customer</th>
+                    <th>Product Ordered</th>
+                    <th>Department</th>
+                    <th>Qty × Price</th>
+                    <th>Line Total</th>
+                    <th>Payment</th>
+                    <th>Order Status</th>
+                    <th class="pe-3">Order Date</th>
+                  </tr>
+                </thead>
+                <tbody id="reportOrderedBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 6: REPORT 4 — LOGGED-IN USERS -->
+        <div class="tab-pane fade" id="pane-users">
+          <div class="card border rounded-4 shadow-sm overflow-hidden">
+            <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <div>
+                <h5 class="fw-bold mb-0"><i class="fa-solid fa-users text-info me-2"></i>Logged-In &amp; Registered Users</h5>
+                <small class="text-muted">Shows users currently online and recent sign-in sessions (test via the header Sign In button).</small>
+              </div>
+              <div class="d-flex gap-2 flex-wrap">
+                <select id="userStatusFilter" class="form-select form-select-sm w-auto">
+                  <option value="all">All Users</option>
+                  <option value="Online">Online Now</option>
+                  <option value="Signed Out">Signed Out</option>
+                </select>
+                <button type="button" class="btn btn-success btn-sm rounded-pill px-3" onclick="exportSingleReport('users')">
+                  <i class="fa-solid fa-file-excel me-1"></i> Download Excel (.xlsx)
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th class="ps-3">User Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Role</th>
+                    <th>Session Status</th>
+                    <th>Total Logins</th>
+                    <th>Device / Browser</th>
+                    <th class="pe-3">Last Login</th>
+                  </tr>
+                </thead>
+                <tbody id="reportUsersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 7: EXTRA REPORTS — WISHLISTED PRODUCTS & CONTACT INQUIRIES -->
+        <div class="tab-pane fade" id="pane-extras">
+          <div class="row g-4">
+            <div class="col-12">
+              <div class="card border rounded-4 shadow-sm overflow-hidden">
+                <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                  <h5 class="fw-bold mb-0"><i class="fa-solid fa-heart text-danger me-2"></i>Products Wishlisted by Users</h5>
+                  <button type="button" class="btn btn-success btn-sm rounded-pill px-3" onclick="exportSingleReport('wishlist')">
+                    <i class="fa-solid fa-file-excel me-1"></i> Download Excel (.xlsx)
+                  </button>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th class="ps-3">Customer / User</th>
+                        <th>Wishlisted Product</th>
+                        <th>SKU</th>
+                        <th>Department</th>
+                        <th>Price</th>
+                        <th class="pe-3">Saved At</th>
+                      </tr>
+                    </thead>
+                    <tbody id="reportWishlistBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="card border rounded-4 shadow-sm overflow-hidden">
+                <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                  <h5 class="fw-bold mb-0"><i class="fa-solid fa-envelope-open-text text-brand me-2"></i>Customer Contact Inquiries</h5>
+                  <button type="button" class="btn btn-success btn-sm rounded-pill px-3" onclick="exportSingleReport('messages')">
+                    <i class="fa-solid fa-file-excel me-1"></i> Download Excel (.xlsx)
+                  </button>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th class="ps-3">Sender</th>
+                        <th>Subject &amp; Message</th>
+                        <th>Status</th>
+                        <th class="pe-3">Received</th>
+                      </tr>
+                    </thead>
+                    <tbody id="reportMessagesBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 8: DEPARTMENTS / CATEGORIES MANAGER -->
+        <div class="tab-pane fade" id="pane-categories">
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <div class="card border rounded-4 shadow-sm">
+                <div class="card-body p-4">
+                  <h5 class="fw-bold mb-3">Add New Department / Category</h5>
+                  <form id="addCategoryForm">
+                    <div class="mb-3">
+                      <label class="form-label small fw-semibold">Department Name *</label>
+                      <input type="text" class="form-control" id="newCatName" required placeholder="e.g., Groceries & Gourmet, Pet Supplies, Furniture">
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label small fw-semibold">Description</label>
+                      <input type="text" class="form-control" id="newCatDesc" placeholder="Short department summary">
+                    </div>
+                    <button type="submit" class="btn btn-brand rounded-pill px-4">
+                      <i class="fa-solid fa-plus me-1"></i> Create Department
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="card border rounded-4 shadow-sm overflow-hidden">
+                <div class="table-responsive">
+                  <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                      <tr><th class="ps-3">ID</th><th>Department Name</th><th>Slug</th><th>Products</th></tr>
+                    </thead>
+                    <tbody id="adminCategoriesTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="nm-footer-slot"></div>
+
+  <script src="js/ui-components.js"></script>
+  <!-- Optional SheetJS loaded non-blocking; built-in offline Excel workbook exporter works even if blocked -->
+  <script async src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/mock-data.js"></script>
+  <script src="js/api-service.js"></script>
+  <script src="js/excel-export.js"></script>
+  <script src="js/ui-common.js"></script>
+  <script>
+    (async function () {
+      await ZyraHubUI.renderLayout('admin');
+
+      document.getElementById('currentModeBadge').textContent =
+        ZyraHubAPI.getMode() === 'DEMO' ? 'DEMO (LocalStorage)' : 'LIVE SQL API';
+
+      let state = {
+        products: [],
+        categories: [],
+        searches: [],
+        cartLogs: [],
+        orderedProducts: [],
+        loginLogs: [],
+        wishlistLogs: [],
+        messages: []
+      };
+
+      function fmtDateTime(iso) {
+        if (!iso) return '—';
+        try { return new Date(iso).toLocaleString(); } catch (e) { return iso; }
+      }
+
+      function addSpecRow(name, val) {
+        const row = document.createElement('div');
+        row.className = 'row g-2 align-items-center spec-row';
+        row.innerHTML = `
+          <div class="col-5"><input type="text" class="form-control form-control-sm spec-name" placeholder="Attribute (e.g., Size, Material, Color)" value="${ZyraHubUI.escapeHtml(name || '')}"></div>
+          <div class="col-6"><input type="text" class="form-control form-control-sm spec-val" placeholder="Value (e.g., Medium, 100% Cotton)" value="${ZyraHubUI.escapeHtml(val || '')}"></div>
+          <div class="col-1 text-end"><button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest('.spec-row').remove()"><i class="fa-solid fa-xmark"></i></button></div>
+        `;
+        document.getElementById('specRowsContainer').appendChild(row);
+      }
+
+      document.getElementById('addSpecRowBtn').addEventListener('click', () => addSpecRow('', ''));
+
+      // Image upload & preview wiring
+      const previewImg = document.getElementById('pImagePreview');
+      const urlInput = document.getElementById('pImageUrl');
+      const presetSelect = document.getElementById('pImagePreset');
+      const fileInput = document.getElementById('pImageFile');
+
+      urlInput.addEventListener('input', () => { if (urlInput.value.trim()) previewImg.src = urlInput.value.trim(); });
+      presetSelect.addEventListener('change', () => {
+        if (presetSelect.value) { urlInput.value = presetSelect.value; previewImg.src = presetSelect.value; }
+      });
+      fileInput.addEventListener('change', () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => { urlInput.value = ev.target.result; previewImg.src = ev.target.result; };
+        reader.readAsDataURL(file);
+      });
+
+      async function refreshAll() {
+        state.categories = await ZyraHubAPI.getCategories();
+        state.products = await ZyraHubAPI.getProducts({ includeInactive: true });
+        state.searches = await ZyraHubAPI.getSearchLogs();
+        state.cartLogs = await ZyraHubAPI.getCartActivityLogs();
+        state.orderedProducts = await ZyraHubAPI.getOrderedProductsReport();
+        state.loginLogs = await ZyraHubAPI.getLoginLogs();
+        state.wishlistLogs = await ZyraHubAPI.getWishlistLogs();
+        state.messages = await ZyraHubAPI.getContactMessages();
+
+        // Update KPI Cards & Tab Badges
+        const activeCartCount = state.cartLogs.filter(c => c.cart_status === 'Active in Cart').length;
+        const usersOnlineCount = state.loginLogs.filter(u => u.status === 'Online').length;
+        const totalSales = state.orderedProducts.reduce((s, r) => s + Number(r.line_total || 0), 0);
+
+        document.getElementById('statProducts').textContent = state.products.length;
+        document.getElementById('statCategoriesSub').textContent = `${state.categories.length} departments`;
+        document.getElementById('statSearches').textContent = state.searches.length;
+        document.getElementById('statCartActive').textContent = activeCartCount;
+        document.getElementById('statCartTotalSub').textContent = `${state.cartLogs.length} total logs`;
+        document.getElementById('statOrderedItems').textContent = state.orderedProducts.length;
+        document.getElementById('statRevenueSub').textContent = `${ZyraHubUI.formatPrice(totalSales)} items`;
+        document.getElementById('statUsersOnline').textContent = usersOnlineCount;
+        document.getElementById('statUsersTotalSub').textContent = `${state.loginLogs.length} tracked`;
+        document.getElementById('statExtras').textContent = state.wishlistLogs.length;
+        document.getElementById('statMessagesSub').textContent = `${state.messages.length} inquiries`;
+
+        document.getElementById('badgeProducts').textContent = state.products.length;
+        document.getElementById('badgeSearches').textContent = state.searches.length;
+        document.getElementById('badgeCartLogs').textContent = state.cartLogs.length;
+        document.getElementById('badgeOrdered').textContent = state.orderedProducts.length;
+        document.getElementById('badgeUsers').textContent = state.loginLogs.length;
+
+        // Department dropdown
+        const catSelect = document.getElementById('pCategory');
+        const prevCat = catSelect.value;
+        catSelect.innerHTML = state.categories.map(c =>
+          `<option value="${c.id}">${ZyraHubUI.escapeHtml(c.name)}</option>`
+        ).join('');
+        if (prevCat) catSelect.value = prevCat;
+
+        renderProductsTable(document.getElementById('adminTableSearch').value);
+        renderSearchesTable(document.getElementById('searchLogFilter').value);
+        renderCartLogsTable(document.getElementById('cartStatusFilter').value);
+        renderOrderedProductsTable(document.getElementById('orderedFilterInput').value);
+        renderUsersTable(document.getElementById('userStatusFilter').value);
+        renderWishlistAndMessages();
+        renderCategoriesTable();
+      }
+
+      // ---- Renderers ----
+      function renderProductsTable(filterText) {
+        const q = String(filterText || '').toLowerCase().trim();
+        const rows = state.products.filter(p =>
+          !q || (p.name || '').toLowerCase().includes(q) || (p.sku || '').toLowerCase().includes(q) || (p.category_name || '').toLowerCase().includes(q)
+        );
+        document.getElementById('adminProductsTableBody').innerHTML = rows.map(p => {
+          const stock = Number(p.stock_quantity) || 0;
+          const stockClass = stock === 0 ? 'bg-danger' : (stock <= (p.low_stock_threshold || 5) ? 'bg-warning text-dark' : 'bg-success-subtle text-success');
+          return `
+            <tr>
+              <td class="ps-3">
+                <div class="d-flex align-items-center gap-3">
+                  <img src="${ZyraHubUI.escapeHtml(p.main_image_url)}" alt="" style="width:44px;height:44px;object-fit:contain;background:#f7f8fa;border-radius:8px;padding:4px;">
+                  <div>
+                    <a href="product.html?id=${p.id}" class="fw-bold d-block">${ZyraHubUI.escapeHtml(p.name)}</a>
+                    <small class="text-muted">${ZyraHubUI.escapeHtml(p.brand || '')}</small>
+                  </div>
+                </div>
+              </td>
+              <td><code>${ZyraHubUI.escapeHtml(p.sku)}</code></td>
+              <td><span class="badge bg-light text-dark border">${ZyraHubUI.escapeHtml(p.category_name)}</span></td>
+              <td>${ZyraHubUI.formatPrice(p.regular_price)}</td>
+              <td class="fw-bold text-brand">${p.sale_price ? ZyraHubUI.formatPrice(p.sale_price) : '—'}</td>
+              <td class="text-muted">${p.cost_price ? ZyraHubUI.formatPrice(p.cost_price) : '—'}</td>
+              <td><span class="badge ${stockClass}">${stock}</span></td>
+              <td>${Number(p.is_active) ? '<span class="badge bg-success">Published</span>' : '<span class="badge bg-secondary">Draft</span>'}</td>
+              <td class="text-end pe-3 text-nowrap">
+                <button class="btn btn-sm btn-outline-primary me-1" title="Edit" onclick="editProduct(${p.id})"><i class="fa-solid fa-pen"></i></button>
+                <button class="btn btn-sm btn-outline-danger" title="Delete" onclick="deleteProduct(${p.id})"><i class="fa-solid fa-trash"></i></button>
+              </td>
+            </tr>`;
+        }).join('');
+      }
+
+      function renderSearchesTable(filterText) {
+        const q = String(filterText || '').toLowerCase().trim();
+        const rows = state.searches.filter(s =>
+          !q || (s.search_query || '').toLowerCase().includes(q) || (s.user_name || '').toLowerCase().includes(q) || (s.matched_products || '').toLowerCase().includes(q)
+        );
+        const tbody = document.getElementById('reportSearchesBody');
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="text-center py-5 text-muted">No product searches recorded yet. Try searching in the top search bar!</td></tr>';
+          return;
+        }
+        tbody.innerHTML = rows.map(s => `
+          <tr>
+            <td class="ps-3 fw-bold text-primary">"${ZyraHubUI.escapeHtml(s.search_query)}"</td>
+            <td><span class="badge bg-light text-dark border">${ZyraHubUI.escapeHtml(s.department_filter || 'All Departments')}</span></td>
+            <td><strong>${ZyraHubUI.escapeHtml(s.user_name)}</strong><div class="small text-muted">${ZyraHubUI.escapeHtml(s.user_email)}</div></td>
+            <td><span class="badge ${Number(s.results_count) > 0 ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger'}">${s.results_count} found</span></td>
+            <td class="small text-muted" style="max-width:280px;">${ZyraHubUI.escapeHtml(s.matched_products)}</td>
+            <td class="small text-muted pe-3 text-nowrap">${fmtDateTime(s.searched_at)}</td>
+          </tr>
+        `).join('');
+      }
+
+      function renderCartLogsTable(statusFilter) {
+        const rows = state.cartLogs.filter(c => !statusFilter || statusFilter === 'all' || c.cart_status === statusFilter);
+        const tbody = document.getElementById('reportCartBody');
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="9" class="text-center py-5 text-muted">No user cart activity matches this filter yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = rows.map(c => {
+          const badgeCls = c.cart_status === 'Active in Cart' ? 'bg-warning text-dark'
+            : c.cart_status === 'Converted to Order' ? 'bg-success' : 'bg-secondary';
+          return `
+            <tr>
+              <td class="ps-3"><strong>${ZyraHubUI.escapeHtml(c.user_name)}</strong><div class="small text-muted">${ZyraHubUI.escapeHtml(c.user_email)}</div></td>
+              <td class="fw-semibold"><a href="product.html?id=${c.product_id}">${ZyraHubUI.escapeHtml(c.product_name)}</a></td>
+              <td><code>${ZyraHubUI.escapeHtml(c.product_sku)}</code></td>
+              <td><span class="badge bg-light text-dark border">${ZyraHubUI.escapeHtml(c.category_name)}</span></td>
+              <td>${ZyraHubUI.formatPrice(c.unit_price)}</td>
+              <td class="fw-bold">${c.quantity}</td>
+              <td class="fw-bold text-brand">${ZyraHubUI.formatPrice(c.line_total)}</td>
+              <td><span class="badge ${badgeCls}">${ZyraHubUI.escapeHtml(c.cart_status)}</span></td>
+              <td class="small text-muted pe-3 text-nowrap">${fmtDateTime(c.added_at)}</td>
+            </tr>`;
+        }).join('');
+      }
+
+      function renderOrderedProductsTable(filterText) {
+        const q = String(filterText || '').toLowerCase().trim();
+        const rows = state.orderedProducts.filter(r =>
+          !q ||
+          (r.order_number || '').toLowerCase().includes(q) ||
+          (r.customer_name || '').toLowerCase().includes(q) ||
+          (r.product_name || '').toLowerCase().includes(q)
+        );
+        const tbody = document.getElementById('reportOrderedBody');
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="9" class="text-center py-5 text-muted">No ordered products yet. Place a test order from Checkout to see it here.</td></tr>';
+          return;
+        }
+        const statuses = ['pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled'];
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td class="ps-3 fw-bold text-brand text-nowrap">${ZyraHubUI.escapeHtml(r.order_number)}</td>
+            <td>
+              <strong>${ZyraHubUI.escapeHtml(r.customer_name)}</strong>
+              <div class="small text-muted">${ZyraHubUI.escapeHtml(r.customer_email)}</div>
+            </td>
+            <td>
+              <a href="product.html?id=${r.product_id}" class="fw-semibold d-block">${ZyraHubUI.escapeHtml(r.product_name)}</a>
+              <small class="text-muted">SKU: ${ZyraHubUI.escapeHtml(r.product_sku)}</small>
+            </td>
+            <td><span class="badge bg-light text-dark border">${ZyraHubUI.escapeHtml(r.category_name)}</span></td>
+            <td class="text-nowrap small">${r.quantity} × ${ZyraHubUI.formatPrice(r.unit_price)}</td>
+            <td class="fw-bold">${ZyraHubUI.formatPrice(r.line_total)}</td>
+            <td><span class="badge bg-light text-dark border text-uppercase">${ZyraHubUI.escapeHtml(r.payment_method)}</span></td>
+            <td>
+              <select class="form-select form-select-sm" style="min-width:118px;" onchange="changeOrderStatus(${r.order_id}, this.value)">
+                ${statuses.map(st => `<option value="${st}" ${r.order_status === st ? 'selected' : ''}>${st.toUpperCase()}</option>`).join('')}
+              </select>
+            </td>
+            <td class="small text-muted pe-3 text-nowrap">${fmtDateTime(r.ordered_at)}</td>
+          </tr>
+        `).join('');
+      }
+
+      function renderUsersTable(statusFilter) {
+        const rows = state.loginLogs.filter(u => !statusFilter || statusFilter === 'all' || u.status === statusFilter);
+        const tbody = document.getElementById('reportUsersBody');
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="8" class="text-center py-5 text-muted">No users match this filter.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = rows.map(u => {
+          const isOnline = u.status === 'Online';
+          return `
+            <tr>
+              <td class="ps-3 fw-bold"><i class="fa-solid fa-circle-user text-brand me-2"></i>${ZyraHubUI.escapeHtml(u.full_name)}</td>
+              <td>${ZyraHubUI.escapeHtml(u.email)}</td>
+              <td class="small text-muted">${ZyraHubUI.escapeHtml(u.phone || '—')}</td>
+              <td><span class="badge ${u.role === 'admin' ? 'bg-dark text-warning' : 'bg-light text-dark border'} text-uppercase">${ZyraHubUI.escapeHtml(u.role)}</span></td>
+              <td>
+                <span class="badge ${isOnline ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary'} rounded-pill px-3">
+                  <i class="fa-solid fa-circle me-1" style="font-size:0.55rem;"></i>${ZyraHubUI.escapeHtml(u.status)}
+                </span>
+              </td>
+              <td class="fw-semibold">${u.login_count || 1}</td>
+              <td class="small text-muted">${ZyraHubUI.escapeHtml(u.device_info || 'Browser')}</td>
+              <td class="small text-muted pe-3 text-nowrap">${fmtDateTime(u.logged_in_at)}</td>
+            </tr>`;
+        }).join('');
+      }
+
+      function renderWishlistAndMessages() {
+        const wBody = document.getElementById('reportWishlistBody');
+        wBody.innerHTML = state.wishlistLogs.length
+          ? state.wishlistLogs.map(w => `
+              <tr>
+                <td class="ps-3"><strong>${ZyraHubUI.escapeHtml(w.user_name)}</strong><div class="small text-muted">${ZyraHubUI.escapeHtml(w.user_email)}</div></td>
+                <td class="fw-semibold"><a href="product.html?id=${w.product_id}">${ZyraHubUI.escapeHtml(w.product_name)}</a></td>
+                <td><code>${ZyraHubUI.escapeHtml(w.product_sku)}</code></td>
+                <td><span class="badge bg-light text-dark border">${ZyraHubUI.escapeHtml(w.category_name)}</span></td>
+                <td class="fw-bold text-brand">${ZyraHubUI.formatPrice(w.unit_price)}</td>
+                <td class="small text-muted pe-3 text-nowrap">${fmtDateTime(w.saved_at)}</td>
+              </tr>`).join('')
+          : '<tr><td colspan="6" class="text-center py-4 text-muted">No wishlist items logged yet.</td></tr>';
+
+        const mBody = document.getElementById('reportMessagesBody');
+        mBody.innerHTML = state.messages.length
+          ? state.messages.map(m => `
+              <tr>
+                <td class="ps-3"><strong>${ZyraHubUI.escapeHtml(m.name)}</strong><div class="small text-muted">${ZyraHubUI.escapeHtml(m.email)}</div><div class="small text-muted">${ZyraHubUI.escapeHtml(m.phone || '')}</div></td>
+                <td><strong>${ZyraHubUI.escapeHtml(m.subject)}</strong><div class="small text-muted">${ZyraHubUI.escapeHtml(m.message)}</div></td>
+                <td>
+                  <select class="form-select form-select-sm w-auto" onchange="changeMsgStatus(${m.id}, this.value)">
+                    <option value="unread" ${m.status === 'unread' ? 'selected' : ''}>Unread</option>
+                    <option value="read" ${m.status === 'read' ? 'selected' : ''}>Read</option>
+                    <option value="replied" ${m.status === 'replied' ? 'selected' : ''}>Replied</option>
+                  </select>
+                </td>
+                <td class="small text-muted pe-3 text-nowrap">${fmtDateTime(m.created_at)}</td>
+              </tr>`).join('')
+          : '<tr><td colspan="4" class="text-center py-4 text-muted">No customer inquiries yet.</td></tr>';
+      }
+
+      function renderCategoriesTable() {
+        const counts = {};
+        state.products.forEach(p => { counts[p.category_id] = (counts[p.category_id] || 0) + 1; });
+        document.getElementById('adminCategoriesTableBody').innerHTML = state.categories.map(c => `
+          <tr>
+            <td class="ps-3">${c.id}</td>
+            <td class="fw-semibold"><i class="${ZyraHubUI.escapeHtml(c.icon_class || 'fa-solid fa-tag')} text-brand me-2"></i>${ZyraHubUI.escapeHtml(c.name)}</td>
+            <td><code>${ZyraHubUI.escapeHtml(c.slug)}</code></td>
+            <td><span class="badge bg-light text-dark border">${counts[c.id] || 0} products</span></td>
+          </tr>
+        `).join('');
+      }
+
+      // ---- Excel Export Row Formatters ----
+      function buildExportDatasets() {
+        return {
+          searches: {
+            sheetName: 'Searched Products',
+            fileName: 'ZyraHub-Searched-Products',
+            rows: state.searches.map(s => ({
+              'Search ID': s.id,
+              'Search Query': s.search_query,
+              'Department Filter': s.department_filter || 'All Departments',
+              'User Name': s.user_name,
+              'User Email': s.user_email,
+              'Results Found': Number(s.results_count) || 0,
+              'Matched Products': s.matched_products,
+              'Searched At': fmtDateTime(s.searched_at)
+            }))
+          },
+          cart: {
+            sheetName: 'User Cart Products',
+            fileName: 'ZyraHub-User-Cart-Products',
+            rows: state.cartLogs.map(c => ({
+              'Log ID': c.id,
+              'User Name': c.user_name,
+              'User Email': c.user_email,
+              'SKU': c.product_sku,
+              'Product Name': c.product_name,
+              'Department': c.category_name,
+              'Unit Price ($)': Number(c.unit_price) || 0,
+              'Quantity': Number(c.quantity) || 1,
+              'Line Total ($)': Number(c.line_total) || 0,
+              'Cart Status': c.cart_status,
+              'Added At': fmtDateTime(c.added_at)
+            }))
+          },
+          orders: {
+            sheetName: 'Ordered Products',
+            fileName: 'ZyraHub-Ordered-Products',
+            rows: state.orderedProducts.map(r => ({
+              'Order Number': r.order_number,
+              'Customer Name': r.customer_name,
+              'Customer Email': r.customer_email,
+              'Phone': r.customer_phone,
+              'City': r.shipping_city,
+              'SKU': r.product_sku,
+              'Product Name': r.product_name,
+              'Department': r.category_name,
+              'Unit Price ($)': Number(r.unit_price) || 0,
+              'Quantity': Number(r.quantity) || 1,
+              'Line Total ($)': Number(r.line_total) || 0,
+              'Payment Method': (r.payment_method || '').toUpperCase(),
+              'Payment Status': r.payment_status,
+              'Order Status': r.order_status,
+              'Ordered At': fmtDateTime(r.ordered_at)
+            }))
+          },
+          users: {
+            sheetName: 'Logged-In Users',
+            fileName: 'ZyraHub-Logged-In-Users',
+            rows: state.loginLogs.map(u => ({
+              'User ID': u.user_id || u.id,
+              'Full Name': u.full_name,
+              'Email': u.email,
+              'Phone': u.phone || '',
+              'Role': u.role,
+              'Session Status': u.status,
+              'Login Count': Number(u.login_count) || 1,
+              'Device / Browser': u.device_info || '',
+              'Last Login At': fmtDateTime(u.logged_in_at)
+            }))
+          },
+          wishlist: {
+            sheetName: 'Wishlisted Products',
+            fileName: 'ZyraHub-Wishlisted-Products',
+            rows: state.wishlistLogs.map(w => ({
+              'User Name': w.user_name,
+              'User Email': w.user_email,
+              'SKU': w.product_sku,
+              'Product Name': w.product_name,
+              'Department': w.category_name,
+              'Price ($)': Number(w.unit_price) || 0,
+              'Saved At': fmtDateTime(w.saved_at)
+            }))
+          },
+          messages: {
+            sheetName: 'Contact Inquiries',
+            fileName: 'ZyraHub-Contact-Inquiries',
+            rows: state.messages.map(m => ({
+              'Name': m.name,
+              'Email': m.email,
+              'Phone': m.phone || '',
+              'Subject': m.subject,
+              'Message': m.message,
+              'Status': m.status,
+              'Received At': fmtDateTime(m.created_at)
+            }))
+          },
+          products: {
+            sheetName: 'Product Price List',
+            fileName: 'ZyraHub-Product-Price-List',
+            rows: state.products.map(p => ({
+              'Product ID': p.id,
+              'SKU': p.sku,
+              'Product Name': p.name,
+              'Brand': p.brand || '',
+              'Department': p.category_name,
+              'Regular Price ($)': Number(p.regular_price) || 0,
+              'Sale Price ($)': p.sale_price ? Number(p.sale_price) : '',
+              'Cost Price ($)': p.cost_price ? Number(p.cost_price) : '',
+              'Stock Qty': Number(p.stock_quantity) || 0,
+              'Status': Number(p.is_active) ? 'Published' : 'Draft'
+            }))
+          }
+        };
+      }
+
+      window.exportSingleReport = (key) => {
+        const ds = buildExportDatasets()[key];
+        if (!ds) return;
+        const ext = ZyraHubExcel.downloadSingleSheet(ds.sheetName, ds.rows, ds.fileName);
+        ZyraHubUI.showToast(`Downloaded ${ds.sheetName} Excel report (.${ext})!`);
+      };
+
+      document.getElementById('downloadAllExcelBtn').addEventListener('click', () => {
+        const all = buildExportDatasets();
+        const sheets = [
+          { name: all.searches.sheetName, rows: all.searches.rows },
+          { name: all.cart.sheetName, rows: all.cart.rows },
+          { name: all.orders.sheetName, rows: all.orders.rows },
+          { name: all.users.sheetName, rows: all.users.rows },
+          { name: all.wishlist.sheetName, rows: all.wishlist.rows },
+          { name: all.messages.sheetName, rows: all.messages.rows },
+          { name: all.products.sheetName, rows: all.products.rows }
+        ];
+        const ext = ZyraHubExcel.downloadWorkbook(sheets, 'ZyraHub-All-Seller-Reports');
+        ZyraHubUI.showToast(`Downloaded all 7 Seller Reports in one Excel workbook (.${ext})!`);
+      });
+
+      // ---- Action Handlers ----
+      window.changeOrderStatus = async (orderId, newStatus) => {
+        await ZyraHubAPI.updateOrderStatus(orderId, newStatus);
+        ZyraHubUI.showToast(`Order status updated to ${newStatus.toUpperCase()}`);
+        await refreshAll();
+      };
+
+      window.changeMsgStatus = async (msgId, newStatus) => {
+        await ZyraHubAPI.updateMessageStatus(msgId, newStatus);
+        ZyraHubUI.showToast(`Inquiry marked as ${newStatus}`);
+        await refreshAll();
+      };
+
+      function resetForm() {
+        document.getElementById('productUploadForm').reset();
+        document.getElementById('editProductId').value = '';
+        document.getElementById('formHeadingTitle').textContent = 'Upload New Product for Sale';
+        document.getElementById('saveProductBtn').innerHTML = '<i class="fa-solid fa-cloud-arrow-up me-2"></i>Publish Product to Marketplace';
+        document.getElementById('cancelEditBtn').classList.add('d-none');
+        urlInput.value = 'assets/images/fashion-sneakers.svg';
+        previewImg.src = 'assets/images/fashion-sneakers.svg';
+        document.getElementById('specRowsContainer').innerHTML = '';
+        addSpecRow('Return Policy', '30-Day Hassle-Free Return');
+      }
+
+      window.editProduct = async (id) => {
+        const p = await ZyraHubAPI.getProductById(id);
+        if (!p) return;
+        document.getElementById('editProductId').value = p.id;
+        document.getElementById('pName').value = p.name;
+        document.getElementById('pSku').value = p.sku;
+        document.getElementById('pCategory').value = p.category_id;
+        document.getElementById('pBrand').value = p.brand || '';
+        document.getElementById('pRegularPrice').value = p.regular_price;
+        document.getElementById('pSalePrice').value = p.sale_price || '';
+        document.getElementById('pCostPrice').value = p.cost_price || '';
+        document.getElementById('pStock').value = p.stock_quantity;
+        document.getElementById('pBadge').value = p.badge || 'none';
+        document.getElementById('pFeatured').checked = Number(p.is_featured) === 1;
+        document.getElementById('pBestseller').checked = Number(p.is_bestseller) === 1;
+        document.getElementById('pActive').checked = Number(p.is_active) === 1;
+        document.getElementById('pShortDesc').value = p.short_description || '';
+        document.getElementById('pFullDesc').value = p.full_description || '';
+        urlInput.value = p.main_image_url || 'assets/images/fashion-sneakers.svg';
+        previewImg.src = urlInput.value;
+
+        document.getElementById('specRowsContainer').innerHTML = '';
+        (p.specifications || []).forEach(s => addSpecRow(s.spec_name, s.spec_value));
+
+        document.getElementById('formHeadingTitle').textContent = `Editing Product #${p.id} (${p.sku})`;
+        document.getElementById('saveProductBtn').innerHTML = '<i class="fa-solid fa-floppy-disk me-2"></i>Update Product';
+        document.getElementById('cancelEditBtn').classList.remove('d-none');
+
+        bootstrap.Tab.getOrCreateInstance(document.getElementById('tab-upload-btn')).show();
+        window.scrollTo({ top: 180, behavior: 'smooth' });
+      };
+
+      window.deleteProduct = async (id) => {
+        if (!confirm('Delete this product from your catalog?')) return;
+        await ZyraHubAPI.deleteProduct(id);
+        ZyraHubUI.showToast('Product deleted.');
+        await refreshAll();
+      };
+
+      document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
+
+      document.getElementById('productUploadForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editProductId').value;
+        const specs = Array.from(document.querySelectorAll('#specRowsContainer .spec-row')).map(r => ({
+          spec_name: r.querySelector('.spec-name').value.trim(),
+          spec_value: r.querySelector('.spec-val').value.trim()
+        })).filter(s => s.spec_name && s.spec_value);
+
+        const payload = {
+          name: document.getElementById('pName').value,
+          sku: document.getElementById('pSku').value,
+          category_id: Number(document.getElementById('pCategory').value),
+          brand: document.getElementById('pBrand').value,
+          regular_price: Number(document.getElementById('pRegularPrice').value),
+          sale_price: document.getElementById('pSalePrice').value ? Number(document.getElementById('pSalePrice').value) : null,
+          cost_price: document.getElementById('pCostPrice').value ? Number(document.getElementById('pCostPrice').value) : null,
+          stock_quantity: Number(document.getElementById('pStock').value),
+          badge: document.getElementById('pBadge').value,
+          is_featured: document.getElementById('pFeatured').checked,
+          is_bestseller: document.getElementById('pBestseller').checked,
+          is_active: document.getElementById('pActive').checked,
+          short_description: document.getElementById('pShortDesc').value,
+          full_description: document.getElementById('pFullDesc').value,
+          main_image_url: urlInput.value.trim() || 'assets/images/fashion-sneakers.svg',
+          specifications: specs
+        };
+
+        if (editId) {
+          await ZyraHubAPI.updateProduct(editId, payload);
+          ZyraHubUI.showToast('Product updated on marketplace!');
+        } else {
+          await ZyraHubAPI.createProduct(payload);
+          ZyraHubUI.showToast('New product uploaded and live on ZyraHub!');
+        }
+        resetForm();
+        await refreshAll();
+      });
+
+      document.getElementById('addCategoryForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await ZyraHubAPI.createCategory({
+          name: document.getElementById('newCatName').value,
+          description: document.getElementById('newCatDesc').value
+        });
+        e.target.reset();
+        ZyraHubUI.showToast('Department created!');
+        await refreshAll();
+      });
+
+      // Live report filters
+      document.getElementById('adminTableSearch').addEventListener('input', (e) => renderProductsTable(e.target.value));
+      document.getElementById('searchLogFilter').addEventListener('input', (e) => renderSearchesTable(e.target.value));
+      document.getElementById('cartStatusFilter').addEventListener('change', (e) => renderCartLogsTable(e.target.value));
+      document.getElementById('orderedFilterInput').addEventListener('input', (e) => renderOrderedProductsTable(e.target.value));
+      document.getElementById('userStatusFilter').addEventListener('change', (e) => renderUsersTable(e.target.value));
+
+      document.getElementById('resetDemoBtn').addEventListener('click', async () => {
+        if (!confirm('Reset demo products, searches, cart logs, users, and orders back to starter demo records?')) return;
+        ZyraHubAPI.resetDemoData();
+        ZyraHubUI.syncHeaderBadges();
+        ZyraHubUI.showToast('Demo data restored.');
+        await refreshAll();
+      });
+
+      // Hash shortcuts
+      const hashMap = {
+        '#price-list': 'tab-pricelist-btn',
+        '#searches': 'tab-searches-btn',
+        '#cart-report': 'tab-cart-btn',
+        '#orders-tab': 'tab-orders-btn',
+        '#users-report': 'tab-users-btn',
+        '#reports': 'tab-searches-btn'
+      };
+      if (hashMap[window.location.hash]) {
+        bootstrap.Tab.getOrCreateInstance(document.getElementById(hashMap[window.location.hash])).show();
+      }
+
+      addSpecRow('Return Policy', '30-Day Hassle-Free Return');
+      await refreshAll();
+    })();
+  </script>
+</body>
+</html>

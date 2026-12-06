@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZyraHub — Multi-Category Online Shopping Marketplace</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/zyrahub-logo.svg">
+  <link href="css/framework.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Shared Header & Brand Navbar -->
+  <div id="nm-header-slot"></div>
+
+  <!-- Hero Section (Multi-Category Split Carousel + Side Special Offer) -->
+  <section class="nm-hero-section">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-9">
+          <div id="nmHeroCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#nmHeroCarousel" data-bs-slide-to="0"
+                class="active bg-brand"></button>
+              <button type="button" data-bs-target="#nmHeroCarousel" data-bs-slide-to="1" class="bg-brand"></button>
+              <button type="button" data-bs-target="#nmHeroCarousel" data-bs-slide-to="2" class="bg-brand"></button>
+            </div>
+            <div class="carousel-inner">
+              <!-- Slide 1: Fashion & Lifestyle -->
+              <div class="carousel-item active">
+                <div class="hero-slide-card p-4 p-md-5">
+                  <div class="row align-items-center g-4 w-100">
+                    <div class="col-md-6">
+                      <span class="hero-eyebrow">Everything You Love • One Marketplace</span>
+                      <h1 class="hero-title">Fashion, Home, Beauty &amp; Everyday Essentials</h1>
+                      <p class="text-muted mb-4">Shop curated collections across 8 departments — from streetwear
+                        sneakers and kitchen icons to skincare, fitness gear, and flagship tech.</p>
+                      <div class="d-flex flex-wrap gap-2">
+                        <a href="shop.html" class="btn btn-brand rounded-pill px-4 py-2">
+                          Shop All Deals <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </a>
+                        <a href="admin.html" class="btn btn-outline-brand rounded-pill px-4 py-2">
+                          <i class="fa-solid fa-cloud-arrow-up me-1"></i> Sell Your Products
+                        </a>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="hero-img-stage">
+                        <img src="assets/images/fashion-sneakers.svg" alt="StrideMax CloudRunner Pro Sneakers">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 2: Home & Kitchen -->
+              <div class="carousel-item">
+                <div class="hero-slide-card p-4 p-md-5">
+                  <div class="row align-items-center g-4 w-100">
+                    <div class="col-md-6">
+                      <span class="hero-eyebrow">Home &amp; Kitchen Savings • Up To 25% Off</span>
+                      <h2 class="hero-title">Elevate Your Morning Coffee &amp; Living Space</h2>
+                      <p class="text-muted mb-4">Explore commercial-grade espresso makers, Scandinavian table lamps, and
+                        modern home accents delivered right to your door.</p>
+                      <a href="shop.html?category=2" class="btn btn-brand rounded-pill px-4 py-2">
+                        Explore Home &amp; Kitchen <i class="fa-solid fa-arrow-right ms-2"></i>
+                      </a>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="hero-img-stage">
+                        <img src="assets/images/home-espresso.svg" alt="BaristaPro 15-Bar Espresso Maker">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 3: Beauty & Wellness -->
+              <div class="carousel-item">
+                <div class="hero-slide-card p-4 p-md-5">
+                  <div class="row align-items-center g-4 w-100">
+                    <div class="col-md-6">
+                      <span class="hero-eyebrow">Clean Beauty &amp; Personal Care</span>
+                      <h2 class="hero-title">Daily Radiance Skincare &amp; Self-Care Kits</h2>
+                      <p class="text-muted mb-4">Dermatologist-tested, cruelty-free formulas designed to hydrate,
+                        brighten, and refresh every skin type.</p>
+                      <a href="shop.html?category=4" class="btn btn-brand rounded-pill px-4 py-2">
+                        Shop Beauty &amp; Care <i class="fa-solid fa-arrow-right ms-2"></i>
+                      </a>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="hero-img-stage">
+                        <img src="assets/images/beauty-skincare.svg" alt="LuminaGlow Vitamin-C Radiance Skincare Set">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#nmHeroCarousel" data-bs-slide="prev"
+              style="width: 44px;">
+              <span class="bg-dark bg-opacity-50 rounded-circle p-2 d-inline-flex"><i
+                  class="fa-solid fa-chevron-left text-white"></i></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#nmHeroCarousel" data-bs-slide="next"
+              style="width: 44px;">
+              <span class="bg-dark bg-opacity-50 rounded-circle p-2 d-inline-flex"><i
+                  class="fa-solid fa-chevron-right text-white"></i></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Side Special Offer Card -->
+        <div class="col-lg-3">
+          <div class="hero-side-offer">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="offer-chip">Save $100.00</span>
+                <span class="small text-warning fw-semibold">Deal of the Day</span>
+              </div>
+              <img src="assets/images/home-espresso.svg" alt="BaristaPro Espresso Maker">
+              <div class="small text-uppercase text-white-50">Home &amp; Kitchen</div>
+              <h5 class="fw-bold mb-2">BaristaPro 15-Bar Espresso Maker</h5>
+              <div class="d-flex align-items-baseline gap-2 mb-3">
+                <span class="fs-4 fw-bold text-brand">$349.00</span>
+                <span class="text-decoration-line-through text-white-50 small">$449.00</span>
+              </div>
+            </div>
+            <button class="btn btn-brand rounded-pill w-100" onclick="ZyraHubUI.handleAddToCart(102)">
+              <i class="fa-solid fa-cart-plus me-2"></i>Add To Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6-Column Service Features Bar -->
+  <section class="service-strip">
+    <div class="container">
+      <div class="row g-0">
+        <div class="col-6 col-md-4 col-xl-2">
+          <div class="service-item">
+            <i class="fa-solid fa-rotate-left service-icon"></i>
+            <div>
+              <h6>Easy Returns</h6>
+              <p>30-day hassle-free</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl-2">
+          <div class="service-item">
+            <i class="fa-solid fa-truck-fast service-icon"></i>
+            <div>
+              <h6>Free Shipping</h6>
+              <p>Orders over $150</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl-2">
+          <div class="service-item">
+            <i class="fa-solid fa-headset service-icon"></i>
+            <div>
+              <h6>Support 24/7</h6>
+              <p>Friendly customer care</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl-2">
+          <div class="service-item">
+            <i class="fa-solid fa-gift service-icon"></i>
+            <div>
+              <h6>Promo Codes</h6>
+              <p>Try code ZYRA10</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl-2">
+          <div class="service-item">
+            <i class="fa-solid fa-shield-halved service-icon"></i>
+            <div>
+              <h6>Secure Checkout</h6>
+              <p>Protected payments</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl-2">
+          <div class="service-item">
+            <i class="fa-solid fa-store service-icon"></i>
+            <div>
+              <h6>Multi-Category</h6>
+              <p>Upload any product</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop by Department Strip -->
+  <section class="pt-5 pb-2">
+    <div class="container">
+      <div class="section-header-bar">
+        <h2 class="section-title">Shop by Department</h2>
+        <a href="shop.html" class="text-brand fw-semibold small">
+          View All Departments <i class="fa-solid fa-chevron-right ms-1"></i>
+        </a>
+      </div>
+      <div class="row g-3" id="homeDepartmentsStrip"></div>
+    </div>
+  </section>
+
+  <!-- Dual Promotional Offer Cards -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="promo-banner-card">
+            <div>
+              <span class="text-muted small fw-semibold">Refresh Your Everyday Wardrobe</span>
+              <h3 class="fw-bold mt-1 mb-2">Fashion &amp; Streetwear</h3>
+              <div class="promo-discount-highlight mb-3">25% <span class="fs-5 text-dark">Off</span></div>
+              <a href="shop.html?category=1" class="btn btn-brand btn-sm rounded-pill px-4">Shop Fashion</a>
+            </div>
+            <img src="assets/images/fashion-jacket.svg" alt="Fashion Outerwear Offer">
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="promo-banner-card">
+            <div>
+              <span class="text-muted small fw-semibold">Gear Up for Gym &amp; Travel</span>
+              <h3 class="fw-bold mt-1 mb-2">Sports &amp; Outdoors</h3>
+              <div class="promo-discount-highlight mb-3">28% <span class="fs-5 text-dark">Off</span></div>
+              <a href="shop.html?category=5" class="btn btn-brand btn-sm rounded-pill px-4">Shop Sports Gear</a>
+            </div>
+            <img src="assets/images/sports-backpack.svg" alt="Sports Backpack Offer">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tabbed "Our Products" Grid -->
+  <section class="pb-5">
+    <div class="container">
+      <div class="section-header-bar">
+        <h2 class="section-title">Trending Across ZyraHub</h2>
+        <div class="nm-tab-pills" id="homeProductTabs">
+          <button type="button" class="nm-tab-btn active" data-tab="all">All Products</button>
+          <button type="button" class="nm-tab-btn" data-tab="new">New Arrivals</button>
+          <button type="button" class="nm-tab-btn" data-tab="featured">Featured</button>
+          <button type="button" class="nm-tab-btn" data-tab="bestseller">Top Selling</button>
+          <button type="button" class="nm-tab-btn" data-tab="sale">On Sale</button>
+        </div>
+      </div>
+
+      <div class="row g-4" id="homeProductGrid"></div>
+
+      <div class="text-center mt-4 pt-2">
+        <a href="shop.html" class="btn btn-outline-brand rounded-pill px-5 py-2">
+          View Complete Multi-Category Catalog &amp; Price List <i class="fa-solid fa-arrow-right ms-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mid-Page Full-Width Seller CTA Banner -->
+  <section class="pb-5">
+    <div class="container">
+      <div class="mid-sale-banner">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <span class="badge bg-danger rounded-pill px-3 py-2 mb-3">MULTI-CATEGORY SELLER PORTAL</span>
+            <h2 class="display-6 fw-bold mb-2">Upload &amp; Sell Any Product on ZyraHub</h2>
+            <p class="text-white-50 mb-4">Whether you sell clothing, home decor, skincare, groceries, books, sports
+              equipment, or gadgets — create categories, upload products with pricing &amp; stock, and export your price
+              list in seconds.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="admin.html" class="btn btn-brand rounded-pill px-4 py-2">
+                <i class="fa-solid fa-plus-circle me-2"></i>Open Seller Upload Dashboard
+              </a>
+              <a href="shop.html" class="btn btn-outline-light rounded-pill px-4 py-2">
+                Explore All Departments
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-5 text-center">
+            <img src="assets/images/beauty-skincare.svg" alt="Multi-Category Marketplace Showcase"
+              class="img-fluid rounded-4 bg-white p-3 shadow" style="max-height: 230px;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bestseller Products Compact Grid -->
+  <section class="pb-4">
+    <div class="container">
+      <div class="section-header-bar">
+        <h2 class="section-title">Customer Bestsellers</h2>
+        <a href="shop.html?sort=rating" class="text-brand fw-semibold small">
+          View All Bestsellers <i class="fa-solid fa-chevron-right ms-1"></i>
+        </a>
+      </div>
+      <div class="row g-4" id="homeBestsellerGrid"></div>
+    </div>
+  </section>
+
+  <!-- Shared Footer & Modals -->
+  <div id="nm-footer-slot"></div>
+
+  <script src="js/ui-components.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/mock-data.js"></script>
+  <script src="js/api-service.js"></script>
+  <script src="js/ui-common.js"></script>
+  <script>
+    (async function () {
+      await ZyraHubUI.renderLayout('home');
+
+      let currentTab = 'all';
+
+      async function renderDepartments() {
+        const categories = await ZyraHubAPI.getCategories();
+        const products = await ZyraHubAPI.getProducts();
+        const counts = {};
+        products.forEach(p => { counts[p.category_id] = (counts[p.category_id] || 0) + 1; });
+
+        document.getElementById('homeDepartmentsStrip').innerHTML = categories.map(c => `
+          <div class="col-6 col-md-3 col-xl">
+            <a href="shop.html?category=${c.id}" class="dept-pill-card">
+              <span class="dept-pill-icon"><i class="${ZyraHubUI.escapeHtml(c.icon_class || 'fa-solid fa-tag')}"></i></span>
+              <span class="fw-bold small text-dark">${ZyraHubUI.escapeHtml(c.name)}</span>
+              <span class="text-muted" style="font-size:0.74rem;">${counts[c.id] || 0} items</span>
+            </a>
+          </div>
+        `).join('');
+      }
+
+      async function renderHomeProducts(tab) {
+        const grid = document.getElementById('homeProductGrid');
+        const products = await ZyraHubAPI.getProducts({ tab: tab === 'all' ? undefined : tab });
+        const slice = products.slice(0, 8);
+        if (!slice.length) {
+          grid.innerHTML = '<div class="col-12 text-center py-5 text-muted">No products match this filter yet.</div>';
+          return;
+        }
+        grid.innerHTML = slice.map(p => `<div class="col-sm-6 col-lg-4 col-xl-3">${ZyraHubUI.renderProductCard(p)}</div>`).join('');
+      }
+
+      async function renderBestsellers() {
+        const container = document.getElementById('homeBestsellerGrid');
+        const bestsellers = (await ZyraHubAPI.getProducts({ tab: 'bestseller' })).slice(0, 6);
+        container.innerHTML = bestsellers.map(p => {
+          const price = ZyraHubUI.getEffectivePrice(p);
+          const disc = ZyraHubUI.getDiscountPercent(p);
+          return `
+            <div class="col-md-6 col-xl-4">
+              <div class="bestseller-card">
+                <a href="product.html?id=${p.id}" class="bestseller-thumb">
+                  <img src="${ZyraHubUI.escapeHtml(p.main_image_url)}" alt="${ZyraHubUI.escapeHtml(p.name)}"
+                       onerror="this.src='assets/images/fashion-sneakers.svg'">
+                </a>
+                <div class="flex-grow-1 min-w-0">
+                  <div class="small text-muted">${ZyraHubUI.escapeHtml(p.category_name)}</div>
+                  <a href="product.html?id=${p.id}" class="fw-bold d-block text-truncate mb-1">${ZyraHubUI.escapeHtml(p.name)}</a>
+                  <div class="star-rating mb-1">${ZyraHubUI.renderStars(p.rating_avg)}</div>
+                  <div class="d-flex align-items-center justify-content-between gap-2">
+                    <div>
+                      <span class="fw-bold text-brand">${ZyraHubUI.formatPrice(price)}</span>
+                      ${disc > 0 ? `<span class="price-old ms-1 small">${ZyraHubUI.formatPrice(p.regular_price)}</span>` : ''}
+                    </div>
+                    <button class="btn btn-brand btn-sm rounded-pill px-3" onclick="ZyraHubUI.handleAddToCart(${p.id})">
+                      <i class="fa-solid fa-cart-plus"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('#homeProductTabs .nm-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#homeProductTabs .nm-tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentTab = btn.dataset.tab;
+          renderHomeProducts(currentTab);
+        });
+      });
+
+      window.onZyraHubWishlistUpdated = () => renderHomeProducts(currentTab);
+
+      await renderDepartments();
+      await renderHomeProducts('all');
+      await renderBestsellers();
+    })();
+  </script>
+</body>
+
+</html>

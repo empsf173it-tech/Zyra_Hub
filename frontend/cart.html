@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart — ZyraHub Marketplace</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/zyrahub-logo.svg">
+  <link href="css/framework.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <div id="nm-header-slot"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1 class="fw-bold mb-2">Shopping Cart</h1>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active">Cart</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="pb-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="card border rounded-4 shadow-sm overflow-hidden">
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th class="ps-4">Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th class="text-end pe-4">Remove</th>
+                  </tr>
+                </thead>
+                <tbody id="cartPageBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4">
+            <form id="couponForm" class="d-flex gap-2">
+              <input type="text" id="couponInput" class="form-control rounded-pill px-4" placeholder="Promo code (e.g. ZYRA10)">
+              <button type="submit" class="btn btn-brand rounded-pill px-4">Apply</button>
+            </form>
+            <a href="shop.html" class="btn btn-outline-secondary rounded-pill px-4">
+              <i class="fa-solid fa-arrow-left me-2"></i>Continue Shopping
+            </a>
+          </div>
+          <div id="couponFeedback" class="small mt-2"></div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card border rounded-4 shadow-sm bg-brand-surface">
+            <div class="card-body p-4">
+              <h4 class="fw-bold mb-4 pb-2 border-bottom">Cart Summary</h4>
+              <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted">Subtotal</span>
+                <strong id="summarySubtotal">$0.00</strong>
+              </div>
+              <div class="d-flex justify-content-between mb-2 text-success d-none" id="summaryDiscountRow">
+                <span>Discount (<span id="summaryCouponLabel"></span>)</span>
+                <strong id="summaryDiscount">-$0.00</strong>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted">Shipping</span>
+                <strong id="summaryShipping">$0.00</strong>
+              </div>
+              <div class="d-flex justify-content-between mb-3 pb-3 border-bottom">
+                <span class="text-muted">Estimated Tax (8%)</span>
+                <strong id="summaryTax">$0.00</strong>
+              </div>
+              <div class="d-flex justify-content-between mb-4 fs-5">
+                <span class="fw-bold">Total</span>
+                <strong class="text-brand" id="summaryTotal">$0.00</strong>
+              </div>
+              <a href="checkout.html" id="proceedCheckoutBtn" class="btn btn-brand rounded-pill w-100 py-2">
+                Proceed To Checkout <i class="fa-solid fa-arrow-right ms-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="nm-footer-slot"></div>
+
+  <script src="js/ui-components.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/mock-data.js"></script>
+  <script src="js/api-service.js"></script>
+  <script src="js/ui-common.js"></script>
+  <script>
+    (async function () {
+      await ZyraHubUI.renderLayout('cart');
+      const cfg = window.ZYRAHUB_CONFIG;
+      let appliedCoupon = JSON.parse(sessionStorage.getItem('zyrahub_applied_coupon') || 'null');
+
+      function renderCartPage() {
+        const cart = ZyraHubAPI.getCart();
+        const tbody = document.getElementById('cartPageBody');
+        const checkoutBtn = document.getElementById('proceedCheckoutBtn');
+
+        if (!cart.length) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="5" class="text-center py-5 text-muted">
+                <i class="fa-solid fa-cart-shopping fa-3x mb-3 opacity-50"></i>
+                <h5>Your shopping cart is empty</h5>
+                <a href="shop.html" class="btn btn-brand rounded-pill px-4 mt-2">Browse Products</a>
+              </td>
+            </tr>`;
+          checkoutBtn.classList.add('disabled');
+        } else {
+          checkoutBtn.classList.remove('disabled');
+          tbody.innerHTML = cart.map(item => `
+            <tr>
+              <td class="ps-4">
+                <div class="d-flex align-items-center gap-3">
+                  <img src="${ZyraHubUI.escapeHtml(item.main_image_url)}" alt="${ZyraHubUI.escapeHtml(item.name)}"
+                       style="width:64px;height:64px;object-fit:contain;background:#f7f8fa;border-radius:8px;padding:6px;">
+                  <div>
+                    <a href="product.html?id=${item.product_id}" class="fw-bold d-block">${ZyraHubUI.escapeHtml(item.name)}</a>
+                    <small class="text-muted">SKU: ${ZyraHubUI.escapeHtml(item.sku || 'N/A')}</small>
+                  </div>
+                </div>
+              </td>
+              <td class="fw-semibold">${ZyraHubUI.formatPrice(item.unit_price)}</td>
+              <td>
+                <div class="input-group input-group-sm" style="width:110px;">
+                  <button class="btn btn-outline-secondary" onclick="updateItem(${item.product_id}, ${item.quantity - 1})">-</button>
+                  <input type="text" class="form-control text-center fw-bold" value="${item.quantity}" readonly>
+                  <button class="btn btn-outline-secondary" onclick="updateItem(${item.product_id}, ${item.quantity + 1})">+</button>
+                </div>
+              </td>
+              <td class="fw-bold text-brand">${ZyraHubUI.formatPrice(item.unit_price * item.quantity)}</td>
+              <td class="text-end pe-4">
+                <button class="btn btn-sm btn-outline-danger rounded-circle" onclick="removeItem(${item.product_id})">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </td>
+            </tr>
+          `).join('');
+        }
+
+        const subtotal = cart.reduce((s, i) => s + (Number(i.unit_price) * Number(i.quantity)), 0);
+        let discount = 0;
+        const discRow = document.getElementById('summaryDiscountRow');
+        if (appliedCoupon && subtotal >= Number(appliedCoupon.min_order_amount)) {
+          discount = appliedCoupon.discount_type === 'percentage'
+            ? (subtotal * Number(appliedCoupon.discount_value)) / 100
+            : Number(appliedCoupon.discount_value);
+          discount = Math.min(discount, subtotal);
+          discRow.classList.remove('d-none');
+          document.getElementById('summaryCouponLabel').textContent = appliedCoupon.code;
+          document.getElementById('summaryDiscount').textContent = '-' + ZyraHubUI.formatPrice(discount);
+        } else {
+          discRow.classList.add('d-none');
+        }
+
+        const taxable = Math.max(0, subtotal - discount);
+        const shipping = subtotal === 0 ? 0 : (taxable >= cfg.FREE_SHIPPING_THRESHOLD ? 0 : cfg.FLAT_SHIPPING_FEE);
+        const tax = taxable * cfg.TAX_RATE;
+        const total = taxable + shipping + tax;
+
+        document.getElementById('summarySubtotal').textContent = ZyraHubUI.formatPrice(subtotal);
+        document.getElementById('summaryShipping').textContent = shipping === 0 && subtotal > 0 ? 'FREE' : ZyraHubUI.formatPrice(shipping);
+        document.getElementById('summaryTax').textContent = ZyraHubUI.formatPrice(tax);
+        document.getElementById('summaryTotal').textContent = ZyraHubUI.formatPrice(total);
+      }
+
+      window.updateItem = (id, qty) => {
+        ZyraHubAPI.updateCartQty(id, qty);
+        ZyraHubUI.syncHeaderBadges();
+        renderCartPage();
+      };
+      window.removeItem = (id) => {
+        ZyraHubAPI.removeFromCart(id);
+        ZyraHubUI.syncHeaderBadges();
+        renderCartPage();
+      };
+      window.onZyraHubCartUpdated = renderCartPage;
+
+      document.getElementById('couponForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const code = document.getElementById('couponInput').value.trim();
+        const fb = document.getElementById('couponFeedback');
+        const cart = ZyraHubAPI.getCart();
+        const subtotal = cart.reduce((s, i) => s + (Number(i.unit_price) * Number(i.quantity)), 0);
+        try {
+          const res = await ZyraHubAPI.validateCoupon(code, subtotal);
+          appliedCoupon = res.coupon;
+          sessionStorage.setItem('zyrahub_applied_coupon', JSON.stringify(appliedCoupon));
+          fb.className = 'small mt-2 text-success fw-semibold';
+          fb.textContent = `Coupon ${appliedCoupon.code} applied! You saved ${ZyraHubUI.formatPrice(res.discount)}.`;
+          renderCartPage();
+        } catch (err) {
+          fb.className = 'small mt-2 text-danger';
+          fb.textContent = err.message;
+        }
+      });
+
+      renderCartPage();
+    })();
+  </script>
+</body>
+</html>

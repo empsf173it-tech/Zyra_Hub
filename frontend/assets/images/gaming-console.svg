@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" width="600" height="480">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f2f4f8"/>
+    </radialGradient>
+    <linearGradient id="shell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dce2ea"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2c313a"/>
+      <stop offset="100%" stop-color="#111317"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1f2226" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1f2226" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="480" fill="url(#bg)"/>
+  <ellipse cx="300" cy="410" rx="215" ry="26" fill="url(#shadow)"/>
+  <!-- Console Tower -->
+  <path d="M180 78 L286 64 L302 385 L168 385 Z" fill="url(#core)"/>
+  <path d="M162 70 C196 64, 212 96, 210 385 L154 385 C154 220, 148 115, 162 70 Z" fill="url(#shell)" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M294 60 C318 68, 326 170, 322 385 L276 385 C278 180, 276 92, 294 60 Z" fill="url(#shell)" stroke="#cbd5e1" stroke-width="2"/>
+  <!-- Accent LED Strip -->
+  <path d="M204 92 L202 365" stroke="#f28b00" stroke-width="4" stroke-linecap="round"/>
+  <path d="M282 88 L280 365" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+  <!-- Wireless Controller Foreground -->
+  <path d="M292 280 C312 252, 444 252, 464 280 L492 366 C498 388, 466 402, 448 382 L416 344 L340 344 L308 382 C290 402, 258 388, 264 366 Z" fill="url(#shell)" stroke="#cbd5e1" stroke-width="2.5"/>
+  <rect x="336" y="268" width="84" height="44" rx="10" fill="#1e222a"/>
+  <!-- Thumbsticks & Buttons -->
+  <circle cx="348" cy="322" r="15" fill="#1f2226" stroke="#475569" stroke-width="3"/>
+  <circle cx="408" cy="322" r="15" fill="#1f2226" stroke="#475569" stroke-width="3"/>
+  <circle cx="442" cy="296" r="6" fill="#f28b00"/>
+  <circle cx="456" cy="308" r="6" fill="#df2029"/>
+  <circle cx="428" cy="308" r="6" fill="#0ea5e9"/>
+  <circle cx="442" cy="320" r="6" fill="#22c55e"/>
+  <rect x="304" y="295" width="22" height="7" rx="2" fill="#1f2226"/>
+  <rect x="311.5" y="287.5" width="7" height="22" rx="2" fill="#1f2226"/>
+</svg>
