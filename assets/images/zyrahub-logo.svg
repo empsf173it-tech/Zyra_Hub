@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
   <defs>
     <linearGradient id="zhGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffaa1d"/>
-      <stop offset="52%" stop-color="#f28b00"/>
-      <stop offset="100%" stop-color="#df2029"/>
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="55%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
     </linearGradient>
     <linearGradient id="zhShine" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
@@ -14,12 +14,12 @@
   <rect x="6" y="14" width="116" height="108" rx="28" fill="url(#zhGrad)"/>
   <path d="M34 14 H94 A28 28 0 0 1 122 42 V54 C92 66, 36 66, 6 54 V42 A28 28 0 0 1 34 14 Z" fill="url(#zhShine)"/>
   <!-- Subtle Shopping-Bag Arch Handle -->
-  <path d="M44 22 C44 6, 84 6, 84 22" fill="none" stroke="#1f2226" stroke-width="8" stroke-linecap="round"/>
-  <path d="M44 22 C44 6, 84 6, 84 22" fill="none" stroke="#ffbe4f" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M44 22 C44 6, 84 6, 84 22" fill="none" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M44 22 C44 6, 84 6, 84 22" fill="none" stroke="#a5b4fc" stroke-width="3.2" stroke-linecap="round"/>
   <!-- Bold Geometric 'Z' Monogram -->
   <path d="M34 45 H94 L46 95 H94" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Hub Orbit Accent Nodes (representing Multi-Category Hub) -->
-  <circle cx="94" cy="45" r="7.5" fill="#1f2226" stroke="#ffffff" stroke-width="3"/>
-  <circle cx="34" cy="95" r="7.5" fill="#1f2226" stroke="#ffffff" stroke-width="3"/>
-  <circle cx="94" cy="95" r="5" fill="#fff3cd"/>
+  <!-- Hub Accent Nodes -->
+  <circle cx="94" cy="45" r="7.5" fill="#0f172a" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="34" cy="95" r="7.5" fill="#0f172a" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="94" cy="95" r="5" fill="#fde68a"/>
 </svg>

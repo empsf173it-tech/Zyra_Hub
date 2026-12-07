@@ -77,7 +77,7 @@
   <Styles>
     <Style ss:ID="hdr">
       <Font ss:Bold="1" ss:Color="#FFFFFF"/>
-      <Interior ss:Color="#F28B00" ss:Pattern="Solid"/>
+      <Interior ss:Color="#4F46E5" ss:Pattern="Solid"/>
     </Style>
   </Styles>
   ${worksheetsXml}

@@ -19,7 +19,7 @@ E-commerce/
 ├── admin.html                  # Role-protected Seller Portal: Upload products, Reports & Excel Export
 ├── css/
 │   ├── framework.css           # Self-contained responsive grid & UI component framework
-│   └── style.css               # ZyraHub Orange (#f28b00) + Crimson Red (#df2029) storefront theme
+│   └── style.css               # ZyraHub Indigo-Violet (#4F46E5 -> #7C3AED) + Coral-Rose (#F43F5E) theme
 ├── js/
 │   ├── config.js               # Brand settings + DATA_MODE ('DEMO' vs 'API')
 │   ├── mock-data.js            # 8 departments, 14 products, starter users & activity logs

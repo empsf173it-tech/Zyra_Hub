@@ -675,28 +675,28 @@ code {
 }
 
 .nav-tabs .nav-link.active {
-  color: #f28b00;
+  color: #4f46e5;
   background-color: #ffffff;
   border-color: #dee2e6 #dee2e6 #ffffff;
 }
 
 .nav-pills .nav-link {
-  background: #f1f3f5;
-  color: #2c3137;
-  border: 1px solid #e6e8ec;
+  background: #f1f5f9;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
   padding: 0.5rem 1rem;
   font-size: 0.88rem;
   transition: all 0.2s ease;
 }
 
 .nav-pills .nav-link:hover {
-  border-color: #f28b00;
-  color: #f28b00;
+  border-color: #4f46e5;
+  color: #4f46e5;
 }
 
 .nav-pills .nav-link.active {
-  background: #f28b00;
-  border-color: #f28b00;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  border-color: #4f46e5;
   color: #ffffff;
 }
 
@@ -775,8 +775,8 @@ code {
 
 .form-control:focus,
 .form-select:focus {
-  border-color: #f28b00;
-  box-shadow: 0 0 0 3px rgba(242, 139, 0, 0.16);
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
 }
 
 .form-control-sm,
@@ -787,7 +787,7 @@ code {
 
 .form-range {
   width: 100%;
-  accent-color: #f28b00;
+  accent-color: #4f46e5;
   cursor: pointer;
 }
 
@@ -800,7 +800,7 @@ code {
 .form-check-input {
   width: 16px;
   height: 16px;
-  accent-color: #f28b00;
+  accent-color: #4f46e5;
   cursor: pointer;
 }
 
