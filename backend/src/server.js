@@ -20,8 +20,8 @@ app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
-// Serve the ZyraHub storefront frontend directly
-app.use(express.static(path.join(__dirname, '..', '..', 'frontend')));
+// Serve the ZyraHub storefront directly from the repository root
+app.use(express.static(path.join(__dirname, '..', '..')));
 
 // Health check & DB status endpoint
 app.get('/api/health', async (req, res) => {
