@@ -545,6 +545,51 @@
     }
   ];
 
+  // Starter Demo Registered Users (Matches `users` SQL table columns)
+  // Demo passwords: Admin = 'Admin@123' | Customers = 'Customer@123'
+  const DEMO_USERS = [
+    {
+      id: 1,
+      full_name: 'Store Owner (Admin)',
+      email: 'admin@zyrahub.demo',
+      password_hash: 'zh_a4c8d9_Admin@123',
+      phone: '+0123 456 7890',
+      role: 'admin',
+      is_active: 1,
+      created_at: '2026-11-01T09:00:00Z'
+    },
+    {
+      id: 2,
+      full_name: 'Priya Sharma',
+      email: 'priya.sharma@example.com',
+      password_hash: 'zh_a4c8d9_Customer@123',
+      phone: '+1 555-234-8891',
+      role: 'customer',
+      is_active: 1,
+      created_at: '2026-11-12T11:20:00Z'
+    },
+    {
+      id: 3,
+      full_name: 'Daniel Carter',
+      email: 'daniel.carter@example.com',
+      password_hash: 'zh_a4c8d9_Customer@123',
+      phone: '+1 555-874-1204',
+      role: 'customer',
+      is_active: 1,
+      created_at: '2026-11-18T14:15:00Z'
+    },
+    {
+      id: 4,
+      full_name: 'Maya Patel',
+      email: 'maya.patel@example.com',
+      password_hash: 'zh_a4c8d9_Customer@123',
+      phone: '+1 555-409-3310',
+      role: 'customer',
+      is_active: 1,
+      created_at: '2026-11-22T10:05:00Z'
+    }
+  ];
+
   // Starter Demo Analytics & Activity Records (Live user actions append right on top of these!)
   const DEMO_LOGIN_LOGS = [
     {
@@ -814,6 +859,7 @@
     categories: DEMO_CATEGORIES,
     products: DEMO_PRODUCTS,
     coupons: DEMO_COUPONS,
+    users: DEMO_USERS,
     loginLogs: DEMO_LOGIN_LOGS,
     searchLogs: DEMO_SEARCH_LOGS,
     cartLogs: DEMO_CART_LOGS,

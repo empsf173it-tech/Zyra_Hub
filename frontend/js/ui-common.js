@@ -165,9 +165,11 @@
 
         const currentUser = api.getCurrentUser();
         const topAuthHtml = currentUser
-          ? `<span class="fw-semibold text-dark"><i class="fa-solid fa-circle-user text-brand me-1"></i>${this.escapeHtml(currentUser.full_name)}</span>
+          ? `<a href="auth.html" class="fw-semibold text-dark"><i class="fa-solid fa-circle-user text-brand me-1"></i>${this.escapeHtml(currentUser.full_name)} <span class="badge ${currentUser.role === 'admin' ? 'bg-dark text-warning' : 'bg-light text-dark border'} ms-1" style="font-size:0.68rem;">${currentUser.role === 'admin' ? 'SELLER' : 'USER'}</span></a>
              <a href="#" id="topLogoutLink" class="text-danger small fw-semibold">(Sign Out)</a>`
-          : `<a href="#" data-bs-toggle="modal" data-bs-target="#nmAuthModal" class="fw-semibold"><i class="fa-regular fa-user text-brand me-1"></i>Sign In / Register</a>`;
+          : `<a href="auth.html" class="fw-semibold"><i class="fa-regular fa-user text-brand me-1"></i>Sign In</a>
+             <span>/</span>
+             <a href="auth.html?tab=register" class="fw-semibold">Register</a>`;
 
         headerEl.innerHTML = `
           <!-- Top Utility Bar -->
@@ -219,10 +221,10 @@
                 </div>
                 <div class="col-lg-4 col-6 order-2 order-lg-3">
                   <div class="d-flex align-items-center justify-content-end gap-2">
-                    <button type="button" class="header-action-btn" data-bs-toggle="modal" data-bs-target="#nmAuthModal" title="${currentUser ? 'Account: ' + this.escapeHtml(currentUser.full_name) : 'Sign In / Register'}">
+                    <a href="auth.html" class="header-action-btn" title="${currentUser ? 'Account: ' + this.escapeHtml(currentUser.full_name) : 'Sign In / Create Account'}">
                       <i class="fa-${currentUser ? 'solid text-success' : 'regular'} fa-user"></i>
                       <span class="d-none d-xl-inline text-truncate" style="max-width:95px;">${currentUser ? this.escapeHtml(currentUser.full_name.split(' ')[0]) : 'Sign In'}</span>
-                    </button>
+                    </a>
                     <a href="wishlist.html" class="header-action-btn" title="Wishlist">
                       <i class="fa-regular fa-heart"></i>
                       <span class="header-action-badge" id="headerWishlistCount">0</span>
@@ -436,83 +438,7 @@
               </div>
             </div>
           </div>
-
-          <!-- Customer / Seller Sign In Modal (Logs into Seller Portal Users Report) -->
-          <div class="modal fade" id="nmAuthModal" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
-              <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
-                <div class="modal-header bg-brand text-white border-0">
-                  <h5 class="modal-title fw-bold"><i class="fa-solid fa-user-circle me-2"></i>ZyraHub Account Sign In</h5>
-                  <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-4" id="nmAuthModalBody"></div>
-              </div>
-            </div>
-          </div>
         `;
-
-        const authBody = document.getElementById('nmAuthModalBody');
-        const activeUser = api.getCurrentUser();
-        if (authBody) {
-          if (activeUser) {
-            authBody.innerHTML = `
-              <div class="text-center py-2">
-                <div class="mb-3"><i class="fa-solid fa-circle-user fa-4x text-brand"></i></div>
-                <h5 class="fw-bold mb-1">${this.escapeHtml(activeUser.full_name)}</h5>
-                <div class="small text-muted mb-1">${this.escapeHtml(activeUser.email)}</div>
-                <span class="badge bg-success-subtle text-success rounded-pill px-3 mb-4">Signed In (${this.escapeHtml(activeUser.role)})</span>
-                <p class="small text-muted mb-4">Your searches, cart additions, wishlist saves, and orders are tracked under this account and visible in the Seller Portal Reports.</p>
-                <div class="d-grid gap-2">
-                  <a href="admin.html#reports" class="btn btn-brand rounded-pill">View Seller Analytics &amp; Reports</a>
-                  <button type="button" id="modalSignOutBtn" class="btn btn-outline-danger rounded-pill">Sign Out</button>
-                </div>
-              </div>
-            `;
-            document.getElementById('modalSignOutBtn').addEventListener('click', async () => {
-              await api.logoutUser();
-              window.location.reload();
-            });
-          } else {
-            authBody.innerHTML = `
-              <p class="small text-muted mb-3">Sign in as a customer or seller. Your login session, searched items, cart additions, and orders will appear live in the <strong>Seller Portal Reports</strong>.</p>
-              <form id="nmQuickLoginForm">
-                <div class="mb-3">
-                  <label class="form-label small fw-semibold">Full Name *</label>
-                  <input type="text" class="form-control" id="authFullName" required placeholder="e.g., Alex Morgan">
-                </div>
-                <div class="mb-3">
-                  <label class="form-label small fw-semibold">Email Address *</label>
-                  <input type="email" class="form-control" id="authEmail" required placeholder="alex@example.com">
-                </div>
-                <div class="mb-3">
-                  <label class="form-label small fw-semibold">Phone (Optional)</label>
-                  <input type="tel" class="form-control" id="authPhone" placeholder="+1 555-019-2834">
-                </div>
-                <div class="mb-4">
-                  <label class="form-label small fw-semibold">Account Role</label>
-                  <select class="form-select" id="authRole">
-                    <option value="customer">Customer Shopper</option>
-                    <option value="admin">Store Seller / Admin</option>
-                  </select>
-                </div>
-                <button type="submit" class="btn btn-brand rounded-pill w-100 py-2">
-                  <i class="fa-solid fa-right-to-bracket me-2"></i>Sign In to ZyraHub
-                </button>
-              </form>
-            `;
-            document.getElementById('nmQuickLoginForm').addEventListener('submit', async (e) => {
-              e.preventDefault();
-              await api.loginUser({
-                full_name: document.getElementById('authFullName').value,
-                email: document.getElementById('authEmail').value,
-                phone: document.getElementById('authPhone').value,
-                role: document.getElementById('authRole').value
-              });
-              this.showToast('Signed in! Session logged in Seller Reports.');
-              setTimeout(() => window.location.reload(), 450);
-            });
-          }
-        }
 
         const newsForm = document.getElementById('footerNewsletterForm');
         if (newsForm) {

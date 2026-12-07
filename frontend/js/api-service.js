@@ -38,6 +38,9 @@
     if (!localStorage.getItem(cfg.STORAGE_KEYS.COUPONS)) {
       writeStore(cfg.STORAGE_KEYS.COUPONS, mock.coupons);
     }
+    if (!localStorage.getItem(cfg.STORAGE_KEYS.USERS)) {
+      writeStore(cfg.STORAGE_KEYS.USERS, mock.users || []);
+    }
     if (!localStorage.getItem(cfg.STORAGE_KEYS.LOGIN_LOGS)) {
       writeStore(cfg.STORAGE_KEYS.LOGIN_LOGS, mock.loginLogs || []);
     }
@@ -81,13 +84,13 @@
     const ua = navigator.userAgent || '';
     const browser = ua.includes('Edg') ? 'Edge'
       : ua.includes('Chrome') ? 'Chrome'
-      : ua.includes('Firefox') ? 'Firefox'
-      : ua.includes('Safari') ? 'Safari' : 'Browser';
+        : ua.includes('Firefox') ? 'Firefox'
+          : ua.includes('Safari') ? 'Safari' : 'Browser';
     const os = ua.includes('Windows') ? 'Windows'
       : ua.includes('Mac') ? 'macOS'
-      : ua.includes('Android') ? 'Android'
-      : ua.includes('iPhone') || ua.includes('iPad') ? 'iOS'
-      : ua.includes('Linux') ? 'Linux' : 'Desktop';
+        : ua.includes('Android') ? 'Android'
+          : ua.includes('iPhone') || ua.includes('iPad') ? 'iOS'
+            : ua.includes('Linux') ? 'Linux' : 'Desktop';
     return `${browser} on ${os}`;
   }
 
@@ -108,6 +111,7 @@
       writeStore(cfg.STORAGE_KEYS.CATEGORIES, mock.categories);
       writeStore(cfg.STORAGE_KEYS.PRODUCTS, mock.products);
       writeStore(cfg.STORAGE_KEYS.COUPONS, mock.coupons);
+      writeStore(cfg.STORAGE_KEYS.USERS, mock.users || []);
       writeStore(cfg.STORAGE_KEYS.LOGIN_LOGS, mock.loginLogs || []);
       writeStore(cfg.STORAGE_KEYS.SEARCH_LOGS, mock.searchLogs || []);
       writeStore(cfg.STORAGE_KEYS.CART_LOGS, mock.cartLogs || []);
@@ -120,60 +124,164 @@
     },
 
     // ==================== AUTH & LOGGED-IN USERS ====================
+    SELLER_ACCESS_CODE: 'ZYRA-SELLER',
+
+    encodeDemoPassword(plain) {
+      return `zh_a4c8d9_${String(plain || '')}`;
+    },
+
     getCurrentUser() {
       return readStore(cfg.STORAGE_KEYS.CURRENT_USER, null);
     },
 
-    async loginUser(payload) {
+    isAdminAuthenticated() {
+      const user = this.getCurrentUser();
+      return Boolean(user && user.role === 'admin');
+    },
+
+    async registerUser(payload) {
+      const fullName = String(payload.full_name || '').trim();
       const email = String(payload.email || '').trim().toLowerCase();
-      const fullName = String(payload.full_name || '').trim() || email.split('@')[0];
       const phone = String(payload.phone || '').trim();
+      const password = String(payload.password || '');
       const role = payload.role === 'admin' ? 'admin' : 'customer';
+      const sellerCode = String(payload.seller_code || '').trim().toUpperCase();
+
+      if (!fullName || fullName.length < 2) throw new Error('Please enter your full name.');
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Please enter a valid email address.');
+      if (password.length < 6) throw new Error('Password must be at least 6 characters long.');
+      if (role === 'admin' && sellerCode !== this.SELLER_ACCESS_CODE) {
+        throw new Error(`Invalid Seller Access Code. Use "${this.SELLER_ACCESS_CODE}" to register a Seller/Admin account.`);
+      }
 
       if (cfg.DATA_MODE === 'API') {
-        const res = await apiFetch('/auth/login', {
+        const res = await apiFetch('/auth/register', {
           method: 'POST',
-          body: JSON.stringify({ full_name: fullName, email, phone, role, device_info: detectDeviceLabel() })
+          body: JSON.stringify({ full_name: fullName, email, phone, password, role, seller_code: sellerCode, device_info: detectDeviceLabel() })
         });
         writeStore(cfg.STORAGE_KEYS.CURRENT_USER, res.user);
         return res.user;
       }
 
       ensureDemoSeeded();
+      const users = readStore(cfg.STORAGE_KEYS.USERS, mock.users || []);
+      if (users.some(u => (u.email || '').toLowerCase() === email)) {
+        throw new Error('An account with this email already exists. Please Sign In instead.');
+      }
+
+      const nextUserId = users.reduce((m, u) => Math.max(m, Number(u.id) || 0), 0) + 1;
+      const now = new Date().toISOString();
+      const newUser = {
+        id: nextUserId,
+        full_name: fullName,
+        email,
+        password_hash: this.encodeDemoPassword(password),
+        phone: phone || 'Not provided',
+        role,
+        is_active: 1,
+        created_at: now
+      };
+      users.push(newUser);
+      writeStore(cfg.STORAGE_KEYS.USERS, users);
+
+      const logs = readStore(cfg.STORAGE_KEYS.LOGIN_LOGS, mock.loginLogs || []);
+      const nextLogId = logs.reduce((m, l) => Math.max(m, Number(l.id) || 500), 500) + 1;
+      logs.unshift({
+        id: nextLogId,
+        user_id: newUser.id,
+        full_name: newUser.full_name,
+        email: newUser.email,
+        phone: newUser.phone,
+        role: newUser.role,
+        status: 'Online',
+        login_count: 1,
+        device_info: detectDeviceLabel(),
+        logged_in_at: now
+      });
+      writeStore(cfg.STORAGE_KEYS.LOGIN_LOGS, logs);
+
+      const safeUser = {
+        id: newUser.id,
+        full_name: newUser.full_name,
+        email: newUser.email,
+        phone: newUser.phone,
+        role: newUser.role
+      };
+      writeStore(cfg.STORAGE_KEYS.CURRENT_USER, safeUser);
+      return safeUser;
+    },
+
+    async loginUser(payload) {
+      const email = String(payload.email || '').trim().toLowerCase();
+      const password = String(payload.password || '');
+      const requireAdmin = Boolean(payload.requireAdmin);
+
+      if (!email) throw new Error('Please enter your email address.');
+      if (!password) throw new Error('Please enter your password.');
+
+      if (cfg.DATA_MODE === 'API') {
+        const res = await apiFetch('/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email, password, requireAdmin, device_info: detectDeviceLabel() })
+        });
+        writeStore(cfg.STORAGE_KEYS.CURRENT_USER, res.user);
+        return res.user;
+      }
+
+      ensureDemoSeeded();
+      const users = readStore(cfg.STORAGE_KEYS.USERS, mock.users || []);
+      const account = users.find(u => (u.email || '').toLowerCase() === email);
+      if (!account) {
+        throw new Error('No account found with this email. Please check your email or register a new account.');
+      }
+      if (Number(account.is_active) === 0) {
+        throw new Error('This account has been deactivated. Please contact support.');
+      }
+      if (account.password_hash !== this.encodeDemoPassword(password)) {
+        throw new Error('Incorrect password. Please try again.');
+      }
+      if (requireAdmin && account.role !== 'admin') {
+        throw new Error('Access denied: This is a Customer account. Please sign in with a Seller / Admin account to open the Seller Portal.');
+      }
+
       const logs = readStore(cfg.STORAGE_KEYS.LOGIN_LOGS, mock.loginLogs || []);
       const existing = logs.find(u => (u.email || '').toLowerCase() === email);
       const now = new Date().toISOString();
-      let record;
 
       if (existing) {
-        existing.full_name = fullName || existing.full_name;
-        if (phone) existing.phone = phone;
-        existing.role = role;
+        existing.full_name = account.full_name;
+        existing.phone = account.phone || existing.phone;
+        existing.role = account.role;
         existing.status = 'Online';
         existing.login_count = (Number(existing.login_count) || 0) + 1;
         existing.device_info = detectDeviceLabel();
         existing.logged_in_at = now;
-        record = existing;
       } else {
         const nextId = logs.reduce((m, u) => Math.max(m, Number(u.id) || 500), 500) + 1;
-        record = {
+        logs.unshift({
           id: nextId,
-          user_id: nextId,
-          full_name: fullName,
-          email,
-          phone: phone || 'Not provided',
-          role,
+          user_id: account.id,
+          full_name: account.full_name,
+          email: account.email,
+          phone: account.phone || 'Not provided',
+          role: account.role,
           status: 'Online',
           login_count: 1,
           device_info: detectDeviceLabel(),
           logged_in_at: now
-        };
-        logs.unshift(record);
+        });
       }
 
       writeStore(cfg.STORAGE_KEYS.LOGIN_LOGS, logs);
-      writeStore(cfg.STORAGE_KEYS.CURRENT_USER, record);
-      return record;
+      const safeUser = {
+        id: account.id,
+        full_name: account.full_name,
+        email: account.email,
+        phone: account.phone,
+        role: account.role
+      };
+      writeStore(cfg.STORAGE_KEYS.CURRENT_USER, safeUser);
+      return safeUser;
     },
 
     async logoutUser() {

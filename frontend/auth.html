@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In &amp; Create Account — ZyraHub Marketplace</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/zyrahub-logo.svg">
+  <link href="css/framework.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <div id="nm-header-slot"></div>
+
+  <section class="auth-section">
+    <div class="container">
+      <div class="auth-shell">
+        <div class="row g-0">
+          <!-- Left Editorial Brand Column -->
+          <div class="col-lg-5">
+            <div class="auth-brand-panel">
+              <div>
+                <div class="d-flex align-items-center gap-3 mb-4">
+                  <img src="assets/images/zyrahub-logo.svg" alt="ZyraHub Logo" style="width:52px;height:52px;">
+                  <div>
+                    <div class="fs-4 fw-bold text-white" style="line-height:1;">Zyra<span class="text-brand">Hub</span></div>
+                    <small class="text-white-50 text-uppercase" style="font-size:0.72rem;letter-spacing:0.8px;">Multi-Category Marketplace</small>
+                  </div>
+                </div>
+
+                <h3 class="fw-bold text-white mb-2">Shop Smarter. Sell Faster.</h3>
+                <p class="text-white-50 small mb-0">
+                  Access your personalized ZyraHub account to save wishlists, speed through checkout, track orders, or manage your storefront in the protected Seller Portal.
+                </p>
+
+                <ul class="auth-feature-list">
+                  <li><i class="fa-solid fa-circle-check text-brand"></i><span>Unified cart &amp; wishlist across 8 shopping departments</span></li>
+                  <li><i class="fa-solid fa-circle-check text-brand"></i><span>Exclusive member promo codes (try <strong>ZYRA10</strong>)</span></li>
+                  <li><i class="fa-solid fa-circle-check text-brand"></i><span>Role-protected Seller Portal &amp; Excel reporting</span></li>
+                  <li><i class="fa-solid fa-circle-check text-brand"></i><span>Ready to connect directly to your SQL <code>users</code> table</span></li>
+                </ul>
+              </div>
+
+              <!-- Demo Credentials Helper -->
+              <div class="auth-demo-box">
+                <div class="small fw-bold text-warning mb-2">
+                  <i class="fa-solid fa-key me-1"></i> Demo Login Accounts
+                </div>
+                <div class="small text-white-50 mb-2">
+                  <strong class="text-white">Seller / Admin:</strong> <code>admin@zyrahub.demo</code> / <code>Admin@123</code><br>
+                  <strong class="text-white">Customer:</strong> <code>priya.sharma@example.com</code> / <code>Customer@123</code>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                  <button type="button" id="fillSellerDemoBtn" class="btn btn-brand btn-sm rounded-pill px-3">
+                    Fill Seller Admin
+                  </button>
+                  <button type="button" id="fillCustomerDemoBtn" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                    Fill Customer
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sign In / Register Forms Column -->
+          <div class="col-lg-7">
+            <div class="auth-form-panel">
+              <!-- Context Banner (shown when redirected from Seller Portal) -->
+              <div id="authContextBanner" class="alert alert-warning d-none mb-4 small">
+                <i class="fa-solid fa-lock me-2"></i>
+                <strong>Seller / Admin Authentication Required:</strong> Please sign in with a verified Seller / Admin account to open the Seller Portal.
+              </div>
+
+              <!-- Already Signed-In State -->
+              <div id="alreadySignedInPanel" class="d-none text-center py-3">
+                <div class="mb-3"><i class="fa-solid fa-circle-user fa-4x text-brand"></i></div>
+                <h3 class="fw-bold mb-1" id="signedInName">User</h3>
+                <div class="text-muted small mb-2" id="signedInEmail">email@example.com</div>
+                <div class="mb-4" id="signedInRoleBadge"></div>
+                <p class="text-muted small mb-4">You are currently signed in. Your searches, cart activity, wishlists, and orders are synced with your account.</p>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <a href="index.html" class="btn btn-brand rounded-pill px-4">Continue Shopping</a>
+                  <a href="admin.html" id="signedInSellerBtn" class="btn btn-outline-brand rounded-pill px-4 d-none">
+                    <i class="fa-solid fa-chart-line me-1"></i> Open Seller Portal
+                  </a>
+                  <button type="button" id="authPageSignOutBtn" class="btn btn-outline-danger rounded-pill px-4">
+                    Sign Out / Switch Account
+                  </button>
+                </div>
+              </div>
+
+              <!-- Auth Tabs & Forms -->
+              <div id="authFormsWrapper">
+                <div class="auth-tab-switch" role="tablist">
+                  <button type="button" class="auth-tab-btn active" id="switchSignInBtn">
+                    <i class="fa-solid fa-right-to-bracket me-1"></i> Sign In
+                  </button>
+                  <button type="button" class="auth-tab-btn" id="switchRegisterBtn">
+                    <i class="fa-solid fa-user-plus me-1"></i> Create Account
+                  </button>
+                </div>
+
+                <!-- SIGN IN FORM -->
+                <form id="signInForm" novalidate>
+                  <div class="mb-3">
+                    <h4 class="fw-bold mb-1">Welcome Back</h4>
+                    <p class="text-muted small mb-0">Enter your email and password to access your ZyraHub account.</p>
+                  </div>
+
+                  <div id="signInError" class="alert-danger-soft d-none mb-3"></div>
+
+                  <div class="mb-3">
+                    <label class="form-label small fw-semibold" for="loginEmail">Email Address *</label>
+                    <input type="email" class="form-control" id="loginEmail" required placeholder="you@example.com" autocomplete="email">
+                  </div>
+
+                  <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <label class="form-label small fw-semibold" for="loginPassword">Password *</label>
+                    </div>
+                    <div class="pw-field-wrap">
+                      <input type="password" class="form-control" id="loginPassword" required placeholder="Enter your password" autocomplete="current-password">
+                      <button type="button" class="pw-toggle-btn" data-target="loginPassword" aria-label="Toggle password visibility">
+                        <i class="fa-solid fa-eye"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="d-flex justify-content-between align-items-center mb-4">
+                    <label class="form-check small text-muted cursor-pointer">
+                      <input type="checkbox" class="form-check-input" checked>
+                      <span>Keep me signed in</span>
+                    </label>
+                    <a href="admin.html" class="small fw-semibold text-brand">Seller Portal Gate &rarr;</a>
+                  </div>
+
+                  <button type="submit" class="btn btn-brand rounded-pill w-100 py-2 fs-6">
+                    <i class="fa-solid fa-right-to-bracket me-2"></i>Sign In to ZyraHub
+                  </button>
+                </form>
+
+                <!-- REGISTER FORM -->
+                <form id="registerForm" class="d-none" novalidate>
+                  <div class="mb-3">
+                    <h4 class="fw-bold mb-1">Create Your ZyraHub Account</h4>
+                    <p class="text-muted small mb-0">Join ZyraHub as a Customer Shopper or verified Seller.</p>
+                  </div>
+
+                  <div id="registerError" class="alert-danger-soft d-none mb-3"></div>
+
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold" for="regFullName">Full Name *</label>
+                      <input type="text" class="form-control" id="regFullName" required placeholder="Alex Morgan">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold" for="regPhone">Phone Number</label>
+                      <input type="tel" class="form-control" id="regPhone" placeholder="+1 555-019-2834">
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label small fw-semibold" for="regEmail">Email Address *</label>
+                      <input type="email" class="form-control" id="regEmail" required placeholder="alex@example.com">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold" for="regRole">Account Type *</label>
+                      <select class="form-select" id="regRole">
+                        <option value="customer">Customer Shopper</option>
+                        <option value="admin">Seller / Admin</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6 d-none" id="sellerCodeGroup">
+                      <label class="form-label small fw-semibold" for="regSellerCode">Seller Access Code *</label>
+                      <input type="text" class="form-control" id="regSellerCode" placeholder="Enter ZYRA-SELLER">
+                      <div class="form-text small">Demo code: <code>ZYRA-SELLER</code></div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold" for="regPassword">Password *</label>
+                      <div class="pw-field-wrap">
+                        <input type="password" class="form-control" id="regPassword" required minlength="6" placeholder="Min 6 characters">
+                        <button type="button" class="pw-toggle-btn" data-target="regPassword" aria-label="Toggle password visibility">
+                          <i class="fa-solid fa-eye"></i>
+                        </button>
+                      </div>
+                      <div class="pw-strength-bar"><div id="pwStrengthFill" class="pw-strength-fill"></div></div>
+                      <div id="pwStrengthLabel" class="small text-muted mt-1" style="font-size:0.75rem;"></div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold" for="regConfirmPassword">Confirm Password *</label>
+                      <div class="pw-field-wrap">
+                        <input type="password" class="form-control" id="regConfirmPassword" required placeholder="Re-enter password">
+                        <button type="button" class="pw-toggle-btn" data-target="regConfirmPassword" aria-label="Toggle password visibility">
+                          <i class="fa-solid fa-eye"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-check small text-muted cursor-pointer">
+                        <input type="checkbox" class="form-check-input" id="regTerms" required checked>
+                        <span>I agree to the ZyraHub Marketplace Terms of Service &amp; Privacy Policy.</span>
+                      </label>
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-brand rounded-pill w-100 py-2 fs-6">
+                        <i class="fa-solid fa-user-plus me-2"></i>Create Account
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="nm-footer-slot"></div>
+
+  <script src="js/ui-components.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/mock-data.js"></script>
+  <script src="js/api-service.js"></script>
+  <script src="js/ui-common.js"></script>
+  <script>
+    (async function () {
+      await ZyraHubUI.renderLayout('auth');
+
+      const params = new URLSearchParams(window.location.search);
+      const redirectTo = params.get('redirect') || '';
+      const initialTab = params.get('tab') || 'signin';
+
+      const signInBtn = document.getElementById('switchSignInBtn');
+      const registerBtn = document.getElementById('switchRegisterBtn');
+      const signInForm = document.getElementById('signInForm');
+      const registerForm = document.getElementById('registerForm');
+      const signInErr = document.getElementById('signInError');
+      const regErr = document.getElementById('registerError');
+
+      function showTab(mode) {
+        const isReg = mode === 'register';
+        signInBtn.classList.toggle('active', !isReg);
+        registerBtn.classList.toggle('active', isReg);
+        signInForm.classList.toggle('d-none', isReg);
+        registerForm.classList.toggle('d-none', !isReg);
+        signInErr.classList.add('d-none');
+        regErr.classList.add('d-none');
+      }
+
+      signInBtn.addEventListener('click', () => showTab('signin'));
+      registerBtn.addEventListener('click', () => showTab('register'));
+
+      if (redirectTo === 'admin.html') {
+        document.getElementById('authContextBanner').classList.remove('d-none');
+      }
+
+      // Already signed in handling
+      const activeUser = ZyraHubAPI.getCurrentUser();
+      if (activeUser && !(redirectTo === 'admin.html' && activeUser.role !== 'admin')) {
+        document.getElementById('authFormsWrapper').classList.add('d-none');
+        document.getElementById('alreadySignedInPanel').classList.remove('d-none');
+        document.getElementById('signedInName').textContent = activeUser.full_name;
+        document.getElementById('signedInEmail').textContent = activeUser.email;
+        document.getElementById('signedInRoleBadge').innerHTML = activeUser.role === 'admin'
+          ? '<span class="badge bg-dark text-warning rounded-pill px-3 py-2">SELLER / ADMIN ACCOUNT</span>'
+          : '<span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">CUSTOMER ACCOUNT</span>';
+        if (activeUser.role === 'admin') {
+          document.getElementById('signedInSellerBtn').classList.remove('d-none');
+        }
+        document.getElementById('authPageSignOutBtn').addEventListener('click', async () => {
+          await ZyraHubAPI.logoutUser();
+          window.location.reload();
+        });
+      } else {
+        showTab(initialTab);
+      }
+
+      // Show/Hide Password toggles
+      document.querySelectorAll('.pw-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById(btn.dataset.target);
+          if (!input) return;
+          const isPw = input.type === 'password';
+          input.type = isPw ? 'text' : 'password';
+          const icon = btn.querySelector('i');
+          if (icon) icon.className = isPw ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+        });
+      });
+
+      // Seller access code field toggle
+      const regRoleEl = document.getElementById('regRole');
+      const sellerCodeGroup = document.getElementById('sellerCodeGroup');
+      regRoleEl.addEventListener('change', () => {
+        sellerCodeGroup.classList.toggle('d-none', regRoleEl.value !== 'admin');
+      });
+
+      // Live Password Strength meter
+      const regPwEl = document.getElementById('regPassword');
+      const strengthFill = document.getElementById('pwStrengthFill');
+      const strengthLabel = document.getElementById('pwStrengthLabel');
+      regPwEl.addEventListener('input', () => {
+        const val = regPwEl.value;
+        let score = 0;
+        if (val.length >= 6) score++;
+        if (val.length >= 10) score++;
+        if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+        if (/[^A-Za-z0-9]/.test(val)) score++;
+
+        if (!val) {
+          strengthFill.style.width = '0%';
+          strengthLabel.textContent = '';
+        } else if (score <= 1) {
+          strengthFill.style.width = '30%';
+          strengthFill.style.backgroundColor = '#dc3545';
+          strengthLabel.textContent = 'Weak password';
+        } else if (score <= 2) {
+          strengthFill.style.width = '65%';
+          strengthFill.style.backgroundColor = '#f28b00';
+          strengthLabel.textContent = 'Good password';
+        } else {
+          strengthFill.style.width = '100%';
+          strengthFill.style.backgroundColor = '#198754';
+          strengthLabel.textContent = 'Strong password';
+        }
+      });
+
+      // Demo quick-fill buttons
+      document.getElementById('fillSellerDemoBtn').addEventListener('click', () => {
+        showTab('signin');
+        document.getElementById('loginEmail').value = 'admin@zyrahub.demo';
+        document.getElementById('loginPassword').value = 'Admin@123';
+      });
+      document.getElementById('fillCustomerDemoBtn').addEventListener('click', () => {
+        showTab('signin');
+        document.getElementById('loginEmail').value = 'priya.sharma@example.com';
+        document.getElementById('loginPassword').value = 'Customer@123';
+      });
+
+      // Sign In Submission
+      signInForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        signInErr.classList.add('d-none');
+        try {
+          const user = await ZyraHubAPI.loginUser({
+            email: document.getElementById('loginEmail').value,
+            password: document.getElementById('loginPassword').value,
+            requireAdmin: redirectTo === 'admin.html'
+          });
+          ZyraHubUI.showToast(`Welcome back, ${user.full_name}!`);
+          const dest = redirectTo || (user.role === 'admin' ? 'admin.html' : 'index.html');
+          setTimeout(() => { window.location.href = dest; }, 400);
+        } catch (err) {
+          signInErr.textContent = err.message;
+          signInErr.classList.remove('d-none');
+        }
+      });
+
+      // Register Submission
+      registerForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        regErr.classList.add('d-none');
+        const pw = document.getElementById('regPassword').value;
+        const cpw = document.getElementById('regConfirmPassword').value;
+        if (pw !== cpw) {
+          regErr.textContent = 'Passwords do not match. Please re-enter.';
+          regErr.classList.remove('d-none');
+          return;
+        }
+        if (!document.getElementById('regTerms').checked) {
+          regErr.textContent = 'Please accept the Terms of Service to continue.';
+          regErr.classList.remove('d-none');
+          return;
+        }
+        try {
+          const user = await ZyraHubAPI.registerUser({
+            full_name: document.getElementById('regFullName').value,
+            email: document.getElementById('regEmail').value,
+            phone: document.getElementById('regPhone').value,
+            role: document.getElementById('regRole').value,
+            seller_code: document.getElementById('regSellerCode').value,
+            password: pw
+          });
+          ZyraHubUI.showToast(`Account created! Welcome to ZyraHub, ${user.full_name}.`);
+          const dest = user.role === 'admin' ? 'admin.html' : (redirectTo || 'index.html');
+          setTimeout(() => { window.location.href = dest; }, 450);
+        } catch (err) {
+          regErr.textContent = err.message;
+          regErr.classList.remove('d-none');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -44,24 +44,64 @@ app.use('/api/categories', categoriesRouter);
 app.use('/api/orders', ordersRouter);
 app.use('/api/reports', reportsRouter);
 
-// Auth login/logout tracking endpoints
+// Auth register / login / logout endpoints (wired to `users` & `user_login_logs` tables)
+const crypto = require('crypto');
+function hashPassword(plain) {
+  return crypto.createHash('sha256').update(String(plain || '')).digest('hex');
+}
+
+app.post('/api/auth/register', async (req, res, next) => {
+  try {
+    const { full_name, email, phone, password, role, seller_code, device_info } = req.body;
+    const desiredRole = role === 'admin' ? 'admin' : 'customer';
+    const expectedSellerCode = process.env.SELLER_ACCESS_CODE || 'ZYRA-SELLER';
+    if (desiredRole === 'admin' && String(seller_code || '').toUpperCase() !== expectedSellerCode) {
+      return res.status(403).json({ error: 'Invalid Seller Access Code' });
+    }
+    const pool = getPool();
+    const [dup] = await pool.query('SELECT id FROM users WHERE email = ? LIMIT 1', [email]);
+    if (dup.length) return res.status(409).json({ error: 'Email already registered' });
+
+    const pwHash = hashPassword(password);
+    const [ins] = await pool.query(
+      'INSERT INTO users (full_name, email, password_hash, phone, role) VALUES (?, ?, ?, ?, ?)',
+      [full_name, email, pwHash, phone || null, desiredRole]
+    );
+    await pool.query(
+      'INSERT INTO user_login_logs (user_id, full_name, email, phone, role, status, device_info) VALUES (?, ?, ?, ?, ?, "Online", ?)',
+      [ins.insertId, full_name, email, phone || null, desiredRole, device_info || null]
+    );
+    res.status(201).json({ user: { id: ins.insertId, full_name, email, phone, role: desiredRole } });
+  } catch (err) {
+    next(err);
+  }
+});
+
 app.post('/api/auth/login', async (req, res, next) => {
   try {
-    const { full_name, email, phone, role, device_info } = req.body;
+    const { email, password, requireAdmin, device_info } = req.body;
     const pool = getPool();
+    const [users] = await pool.query('SELECT * FROM users WHERE email = ? AND is_active = 1 LIMIT 1', [email]);
+    if (!users.length || users[0].password_hash !== hashPassword(password)) {
+      return res.status(401).json({ error: 'Invalid email or password' });
+    }
+    const u = users[0];
+    if (requireAdmin && u.role !== 'admin') {
+      return res.status(403).json({ error: 'Seller / Admin account required to open Seller Portal' });
+    }
     const [existing] = await pool.query('SELECT * FROM user_login_logs WHERE email = ? LIMIT 1', [email]);
     if (existing.length) {
       await pool.query(
-        'UPDATE user_login_logs SET full_name = ?, phone = ?, role = ?, status = "Online", login_count = login_count + 1, device_info = ?, logged_in_at = NOW() WHERE id = ?',
-        [full_name, phone || existing[0].phone, role || 'customer', device_info || null, existing[0].id]
+        'UPDATE user_login_logs SET user_id = ?, full_name = ?, phone = ?, role = ?, status = "Online", login_count = login_count + 1, device_info = ?, logged_in_at = NOW() WHERE id = ?',
+        [u.id, u.full_name, u.phone, u.role, device_info || null, existing[0].id]
       );
-      return res.json({ user: { ...existing[0], full_name, status: 'Online' } });
+    } else {
+      await pool.query(
+        'INSERT INTO user_login_logs (user_id, full_name, email, phone, role, status, device_info) VALUES (?, ?, ?, ?, ?, "Online", ?)',
+        [u.id, u.full_name, u.email, u.phone, u.role, device_info || null]
+      );
     }
-    const [ins] = await pool.query(
-      'INSERT INTO user_login_logs (full_name, email, phone, role, status, device_info) VALUES (?, ?, ?, ?, "Online", ?)',
-      [full_name, email, phone || null, role || 'customer', device_info || null]
-    );
-    res.status(201).json({ user: { id: ins.insertId, full_name, email, phone, role: role || 'customer', status: 'Online' } });
+    res.json({ user: { id: u.id, full_name: u.full_name, email: u.email, phone: u.phone, role: u.role } });
   } catch (err) {
     next(err);
   }

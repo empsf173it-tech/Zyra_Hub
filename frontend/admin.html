@@ -12,6 +12,77 @@
 
   <div id="nm-header-slot"></div>
 
+  <!-- SELLER PORTAL AUTHENTICATION GATE (Shown whenever visitor is NOT authenticated as Seller / Admin) -->
+  <section id="sellerAuthGate" class="auth-section d-none">
+    <div class="container">
+      <div class="seller-gate-card">
+        <div class="seller-gate-header">
+          <div class="seller-gate-lock"><i class="fa-solid fa-lock"></i></div>
+          <h3 class="fw-bold mb-1">Seller Portal Authentication</h3>
+          <p class="text-white-50 small mb-0">Authorized Seller / Admin credentials are required to upload products, view customer activity reports, or export Excel sheets.</p>
+        </div>
+
+        <div class="p-4">
+          <!-- Shown if currently logged in as a regular Customer -->
+          <div id="sellerGateCustomerNotice" class="d-none text-center py-2">
+            <div class="alert alert-warning text-start small mb-3">
+              <strong>Access Restricted:</strong> You are currently signed in as a <strong>Customer</strong> (<span id="gateCustomerEmail"></span>). Please sign in with a verified <strong>Seller / Admin</strong> account to open the Seller Portal.
+            </div>
+            <div class="d-grid gap-2">
+              <button type="button" id="gateSwitchToSellerBtn" class="btn btn-brand rounded-pill py-2">
+                <i class="fa-solid fa-right-to-bracket me-2"></i>Sign Out &amp; Login as Seller / Admin
+              </button>
+              <a href="index.html" class="btn btn-outline-secondary rounded-pill btn-sm">Return to Storefront</a>
+            </div>
+          </div>
+
+          <!-- Seller / Admin Sign In Form -->
+          <form id="sellerGateLoginForm" class="d-none" novalidate>
+            <div id="sellerGateError" class="alert-danger-soft d-none mb-3"></div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold" for="gateEmail">Seller / Admin Email *</label>
+              <input type="email" class="form-control" id="gateEmail" required placeholder="admin@zyrahub.demo" autocomplete="email">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold" for="gatePassword">Password *</label>
+              <div class="pw-field-wrap">
+                <input type="password" class="form-control" id="gatePassword" required placeholder="Enter seller password" autocomplete="current-password">
+                <button type="button" class="pw-toggle-btn" id="gatePwToggle" aria-label="Toggle password visibility">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-brand rounded-pill w-100 py-2 fs-6 mb-3">
+              <i class="fa-solid fa-lock me-2"></i>Unlock Seller Portal
+            </button>
+
+            <div class="bg-brand-surface border rounded-3 p-3 small mb-3">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                  <strong>Demo Seller Login:</strong><br>
+                  <code>admin@zyrahub.demo</code> / <code>Admin@123</code>
+                </div>
+                <button type="button" id="gateFillDemoBtn" class="btn btn-outline-brand btn-sm rounded-pill px-3">
+                  Auto-Fill
+                </button>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center small">
+              <a href="auth.html?tab=register&amp;redirect=admin.html" class="text-brand fw-semibold">Register Seller Account &rarr;</a>
+              <a href="index.html" class="text-muted">Back to Marketplace</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROTECTED SELLER PORTAL CONTENT (Hidden until verified as role === 'admin') -->
+  <div id="sellerPortalProtectedContent" class="d-none">
   <section class="page-banner">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
       <div>
@@ -19,7 +90,7 @@
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb mb-0">
             <li class="breadcrumb-item"><a href="index.html">Marketplace</a></li>
-            <li class="breadcrumb-item active">Seller Portal</li>
+            <li class="breadcrumb-item active">Seller Portal (<span id="sellerBannerUser">Admin</span>)</li>
           </ol>
         </nav>
       </div>
@@ -29,6 +100,9 @@
         </button>
         <button type="button" id="resetDemoBtn" class="btn btn-outline-light btn-sm rounded-pill px-3">
           <i class="fa-solid fa-rotate-left me-1"></i> Reset Demo Data
+        </button>
+        <button type="button" id="sellerLockSignOutBtn" class="btn btn-brand-red btn-sm rounded-pill px-3">
+          <i class="fa-solid fa-lock me-1"></i> Sign Out
         </button>
       </div>
     </div>
@@ -582,6 +656,7 @@
       </div>
     </div>
   </section>
+  </div> <!-- End #sellerPortalProtectedContent -->
 
   <div id="nm-footer-slot"></div>
 
@@ -596,6 +671,72 @@
   <script>
     (async function () {
       await ZyraHubUI.renderLayout('admin');
+
+      // ==================== STRICT ROLE-BASED AUTH GUARD ====================
+      const currentUser = ZyraHubAPI.getCurrentUser();
+      const gateSection = document.getElementById('sellerAuthGate');
+      const protectedContent = document.getElementById('sellerPortalProtectedContent');
+
+      if (!ZyraHubAPI.isAdminAuthenticated()) {
+        gateSection.classList.remove('d-none');
+        protectedContent.classList.add('d-none');
+
+        const custNotice = document.getElementById('sellerGateCustomerNotice');
+        const gateForm = document.getElementById('sellerGateLoginForm');
+        const gateErr = document.getElementById('sellerGateError');
+
+        if (currentUser && currentUser.role !== 'admin') {
+          custNotice.classList.remove('d-none');
+          document.getElementById('gateCustomerEmail').textContent = `${currentUser.full_name} — ${currentUser.email}`;
+          document.getElementById('gateSwitchToSellerBtn').addEventListener('click', async () => {
+            await ZyraHubAPI.logoutUser();
+            window.location.reload();
+          });
+        } else {
+          gateForm.classList.remove('d-none');
+
+          document.getElementById('gatePwToggle').addEventListener('click', function () {
+            const pw = document.getElementById('gatePassword');
+            const isPw = pw.type === 'password';
+            pw.type = isPw ? 'text' : 'password';
+            const icon = this.querySelector('i');
+            if (icon) icon.className = isPw ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+          });
+
+          document.getElementById('gateFillDemoBtn').addEventListener('click', () => {
+            document.getElementById('gateEmail').value = 'admin@zyrahub.demo';
+            document.getElementById('gatePassword').value = 'Admin@123';
+          });
+
+          gateForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            gateErr.classList.add('d-none');
+            try {
+              await ZyraHubAPI.loginUser({
+                email: document.getElementById('gateEmail').value,
+                password: document.getElementById('gatePassword').value,
+                requireAdmin: true
+              });
+              ZyraHubUI.showToast('Seller Portal unlocked!');
+              setTimeout(() => window.location.reload(), 350);
+            } catch (err) {
+              gateErr.textContent = err.message;
+              gateErr.classList.remove('d-none');
+            }
+          });
+        }
+        return; // Halt dashboard initialization until verified as Seller/Admin
+      }
+
+      // Authenticated as Seller / Admin -> Reveal Portal
+      gateSection.classList.add('d-none');
+      protectedContent.classList.remove('d-none');
+      document.getElementById('sellerBannerUser').textContent = currentUser.full_name;
+      document.getElementById('sellerLockSignOutBtn').addEventListener('click', async () => {
+        await ZyraHubAPI.logoutUser();
+        ZyraHubUI.showToast('Signed out — Seller Portal locked.');
+        setTimeout(() => window.location.reload(), 350);
+      });
 
       document.getElementById('currentModeBadge').textContent =
         ZyraHubAPI.getMode() === 'DEMO' ? 'DEMO (LocalStorage)' : 'LIVE SQL API';
