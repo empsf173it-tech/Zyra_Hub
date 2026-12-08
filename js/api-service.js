@@ -784,6 +784,7 @@
             line_total: Number(item.line_total) || (Number(item.unit_price) * Number(item.quantity)),
             payment_method: o.payment_method,
             payment_status: o.payment_status,
+            payment_reference: o.payment_reference || '—',
             order_status: o.order_status,
             ordered_at: o.created_at
           });
@@ -803,7 +804,8 @@
         id: Date.now(),
         order_number: orderNum,
         ...orderPayload,
-        payment_status: orderPayload.payment_method === 'cod' ? 'pending' : 'paid',
+        payment_status: orderPayload.payment_status || (orderPayload.payment_method === 'cod' ? 'pending' : 'paid'),
+        payment_reference: orderPayload.payment_reference || (orderPayload.payment_method === 'cod' ? 'COD-ON-DELIVERY' : `TXN-${Date.now().toString().slice(-8)}`),
         order_status: 'confirmed',
         created_at: new Date().toISOString()
       };
@@ -879,6 +881,73 @@
         writeStore(cfg.STORAGE_KEYS.MESSAGES, messages);
       }
       return found;
+    },
+
+    // ==================== PAYMENT GATEWAY & BANK SETTINGS ====================
+    async getPaymentSettings() {
+      const defaults = global.ZYRAHUB_PAYMENT_DEFAULTS || {
+        enabled_methods: { cod: true, card: true, upi: true, bank_transfer: true },
+        bank_details: {
+          account_holder_name: 'ZyraHub Retail Enterprises Pvt Ltd',
+          bank_name: 'HDFC Bank',
+          account_number: '50200084917263',
+          ifsc_code: 'HDFC0001248',
+          branch_name: 'Tech Park Main Branch',
+          account_type: 'Current Account',
+          swift_code: 'HDFCINBBXXX'
+        },
+        upi_details: {
+          upi_id: 'zyrahub.payments@okhdfcbank',
+          merchant_name: 'ZyraHub Marketplace',
+          supported_apps: 'Google Pay, PhonePe, Paytm, BHIM UPI'
+        },
+        card_gateway: {
+          provider: 'demo',
+          mode: 'TEST',
+          public_key: 'rzp_test_replace_with_your_key',
+          merchant_label: 'ZyraHub Secure Checkout'
+        },
+        cod_settings: {
+          extra_fee: 0,
+          max_order_amount: 2500,
+          instructions: 'Pay by cash or UPI to the delivery partner upon receiving your package.'
+        }
+      };
+
+      if (cfg.DATA_MODE === 'API') {
+        try {
+          const remote = await apiFetch('/payments/settings');
+          return Object.assign({}, defaults, remote);
+        } catch (e) {
+          return defaults;
+        }
+      }
+
+      const saved = readStore(cfg.STORAGE_KEYS.PAYMENT_SETTINGS, null);
+      if (!saved) return JSON.parse(JSON.stringify(defaults));
+      return {
+        enabled_methods: Object.assign({}, defaults.enabled_methods, saved.enabled_methods),
+        bank_details: Object.assign({}, defaults.bank_details, saved.bank_details),
+        upi_details: Object.assign({}, defaults.upi_details, saved.upi_details),
+        card_gateway: Object.assign({}, defaults.card_gateway, saved.card_gateway),
+        cod_settings: Object.assign({}, defaults.cod_settings, saved.cod_settings)
+      };
+    },
+
+    async savePaymentSettings(payload) {
+      if (cfg.DATA_MODE === 'API') {
+        return apiFetch('/payments/settings', {
+          method: 'PUT',
+          body: JSON.stringify(payload)
+        });
+      }
+      writeStore(cfg.STORAGE_KEYS.PAYMENT_SETTINGS, payload);
+      return payload;
+    },
+
+    resetPaymentSettings() {
+      localStorage.removeItem(cfg.STORAGE_KEYS.PAYMENT_SETTINGS);
+      return global.ZYRAHUB_PAYMENT_DEFAULTS;
     }
   };
 

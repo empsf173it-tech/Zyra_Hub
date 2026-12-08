@@ -12,6 +12,7 @@ const productsRouter = require('./routes/products.routes');
 const categoriesRouter = require('./routes/categories.routes');
 const ordersRouter = require('./routes/orders.routes');
 const reportsRouter = require('./routes/reports.routes');
+const paymentsRouter = require('./routes/payments.routes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -43,6 +44,7 @@ app.use('/api/products', productsRouter);
 app.use('/api/categories', categoriesRouter);
 app.use('/api/orders', ordersRouter);
 app.use('/api/reports', reportsRouter);
+app.use('/api/payments', paymentsRouter);
 
 // Auth register / login / logout endpoints (wired to `users` & `user_login_logs` tables)
 const crypto = require('crypto');

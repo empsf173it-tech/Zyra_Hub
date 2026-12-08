@@ -233,6 +233,11 @@
             <i class="fa-solid fa-tags me-1"></i> Departments
           </button>
         </li>
+        <li class="nav-item">
+          <button class="nav-link rounded-pill px-3 fw-semibold" id="tab-payments-btn" data-bs-toggle="pill" data-bs-target="#pane-payments" type="button">
+            <i class="fa-solid fa-building-columns me-1"></i> Payment &amp; Bank Settings
+          </button>
+        </li>
       </ul>
 
       <div class="tab-content" id="reports">
@@ -364,6 +369,9 @@
                         <option value="assets/images/laptop-pro.jpg">Electronics: Laptop Ultrabook</option>
                         <option value="assets/images/smartphone-flagship.jpg">Electronics: Smartphone</option>
                         <option value="assets/images/headphones-anc.svg">Electronics: Wireless Headphones</option>
+                        <option value="assets/images/grocery-basmati-rice.svg">Groceries: Organic Basmati Rice (5 kg)</option>
+                        <option value="assets/images/grocery-olive-oil.svg">Groceries: Extra Virgin Olive Oil &amp; Spices</option>
+                        <option value="assets/images/grocery-coffee-honey.svg">Groceries: Arabica Coffee &amp; Raw Honey</option>
                       </select>
                     </div>
 
@@ -653,6 +661,122 @@
             </div>
           </div>
         </div>
+
+        <!-- PANE 9: PAYMENT GATEWAY & ADMIN BANK DETAILS SETTINGS -->
+        <div class="tab-pane fade" id="pane-payments">
+          <div class="alert border rounded-4 bg-brand-surface mb-4 small">
+            <i class="fa-solid fa-building-columns text-brand me-2"></i>
+            <strong>Where Bank &amp; Gateway Settings Live:</strong> Changes saved below update <code>checkout.html</code> immediately in your browser (and save to MySQL <code>payment_settings</code> when DB is connected). To set permanent default values in source code, edit <strong><code>js/payment-config.js</code></strong> (and put live Razorpay/Stripe secret keys in <code>backend/.env</code>).
+          </div>
+
+          <form id="paymentSettingsForm">
+            <div class="row g-4">
+              <!-- Bank Account Details (NEFT / IMPS / RTGS / Wire) -->
+              <div class="col-lg-6">
+                <div class="card border rounded-4 shadow-sm h-100">
+                  <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3 pb-2 border-bottom"><i class="fa-solid fa-building-columns text-brand me-2"></i>Admin Bank Account Details</h5>
+                    <div class="row g-3">
+                      <div class="col-12">
+                        <label class="form-label small fw-semibold">Account Holder Name *</label>
+                        <input type="text" class="form-control" id="cfgBankHolder" required>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Bank Name *</label>
+                        <input type="text" class="form-control" id="cfgBankName" required>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Account Type</label>
+                        <select class="form-select" id="cfgBankType">
+                          <option value="Current Account">Current Account</option>
+                          <option value="Savings Account">Savings Account</option>
+                        </select>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Account Number *</label>
+                        <input type="text" class="form-control" id="cfgBankAccNo" required>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold">IFSC Code *</label>
+                        <input type="text" class="form-control text-uppercase" id="cfgBankIfsc" required>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Branch Name</label>
+                        <input type="text" class="form-control" id="cfgBankBranch">
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold">SWIFT / BIC (Optional)</label>
+                        <input type="text" class="form-control text-uppercase" id="cfgBankSwift">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- UPI, Card Gateway & Enabled Payment Methods -->
+              <div class="col-lg-6">
+                <div class="card border rounded-4 shadow-sm mb-4">
+                  <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3 pb-2 border-bottom"><i class="fa-solid fa-wallet text-brand me-2"></i>UPI &amp; Card Gateway</h5>
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Merchant UPI ID (VPA) *</label>
+                        <input type="text" class="form-control" id="cfgUpiId" required placeholder="yourstore@okhdfcbank">
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold">UPI Payee Name</label>
+                        <input type="text" class="form-control" id="cfgUpiMerchant">
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Card Gateway Provider</label>
+                        <select class="form-select" id="cfgGwProvider">
+                          <option value="demo">Built-in 3DS Gateway Simulator</option>
+                          <option value="razorpay">Razorpay Checkout</option>
+                          <option value="stripe">Stripe Elements</option>
+                        </select>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Gateway Mode</label>
+                        <select class="form-select" id="cfgGwMode">
+                          <option value="TEST">TEST / Sandbox</option>
+                          <option value="LIVE">LIVE Production</option>
+                        </select>
+                      </div>
+                      <div class="col-md-8">
+                        <label class="form-label small fw-semibold">Gateway Public / Key ID</label>
+                        <input type="text" class="form-control" id="cfgGwKey" placeholder="rzp_test_... or pk_test_...">
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label small fw-semibold">COD Max Limit ($)</label>
+                        <input type="number" class="form-control" id="cfgCodMax" min="0" step="50">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card border rounded-4 shadow-sm">
+                  <div class="card-body p-4">
+                    <h6 class="fw-bold mb-3">Enabled Checkout Payment Methods</h6>
+                    <div class="d-flex flex-wrap gap-3 mb-4">
+                      <label class="form-check small fw-semibold"><input type="checkbox" class="form-check-input" id="cfgEnableCod" checked> Cash on Delivery</label>
+                      <label class="form-check small fw-semibold"><input type="checkbox" class="form-check-input" id="cfgEnableCard" checked> Credit / Debit Card</label>
+                      <label class="form-check small fw-semibold"><input type="checkbox" class="form-check-input" id="cfgEnableUpi" checked> UPI / Wallet</label>
+                      <label class="form-check small fw-semibold"><input type="checkbox" class="form-check-input" id="cfgEnableBank" checked> Direct Bank Transfer</label>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                      <button type="submit" class="btn btn-brand rounded-pill px-4">
+                        <i class="fa-solid fa-floppy-disk me-2"></i>Save Payment &amp; Bank Details
+                      </button>
+                      <button type="button" id="resetPaySettingsBtn" class="btn btn-outline-secondary rounded-pill px-3 btn-sm">
+                        Restore File Defaults
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   </section>
@@ -664,6 +788,7 @@
   <!-- Optional SheetJS loaded non-blocking; built-in offline Excel workbook exporter works even if blocked -->
   <script async src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="js/config.js"></script>
+  <script src="js/payment-config.js"></script>
   <script src="js/mock-data.js"></script>
   <script src="js/api-service.js"></script>
   <script src="js/excel-export.js"></script>
@@ -1305,13 +1430,82 @@
         '#cart-report': 'tab-cart-btn',
         '#orders-tab': 'tab-orders-btn',
         '#users-report': 'tab-users-btn',
+        '#payments': 'tab-payments-btn',
         '#reports': 'tab-searches-btn'
       };
       if (hashMap[window.location.hash]) {
         bootstrap.Tab.getOrCreateInstance(document.getElementById(hashMap[window.location.hash])).show();
       }
 
+      // ---- Payment & Bank Details Form Wiring ----
+      async function loadPaymentSettingsForm() {
+        const ps = await ZyraHubAPI.getPaymentSettings();
+        document.getElementById('cfgBankHolder').value = ps.bank_details.account_holder_name || '';
+        document.getElementById('cfgBankName').value = ps.bank_details.bank_name || '';
+        document.getElementById('cfgBankType').value = ps.bank_details.account_type || 'Current Account';
+        document.getElementById('cfgBankAccNo').value = ps.bank_details.account_number || '';
+        document.getElementById('cfgBankIfsc').value = ps.bank_details.ifsc_code || '';
+        document.getElementById('cfgBankBranch').value = ps.bank_details.branch_name || '';
+        document.getElementById('cfgBankSwift').value = ps.bank_details.swift_code || '';
+        document.getElementById('cfgUpiId').value = ps.upi_details.upi_id || '';
+        document.getElementById('cfgUpiMerchant').value = ps.upi_details.merchant_name || '';
+        document.getElementById('cfgGwProvider').value = ps.card_gateway.provider || 'demo';
+        document.getElementById('cfgGwMode').value = ps.card_gateway.mode || 'TEST';
+        document.getElementById('cfgGwKey').value = ps.card_gateway.public_key || '';
+        document.getElementById('cfgCodMax').value = ps.cod_settings.max_order_amount || 2500;
+        document.getElementById('cfgEnableCod').checked = ps.enabled_methods.cod !== false;
+        document.getElementById('cfgEnableCard').checked = ps.enabled_methods.card !== false;
+        document.getElementById('cfgEnableUpi').checked = ps.enabled_methods.upi !== false;
+        document.getElementById('cfgEnableBank').checked = ps.enabled_methods.bank_transfer !== false;
+      }
+
+      document.getElementById('paymentSettingsForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          enabled_methods: {
+            cod: document.getElementById('cfgEnableCod').checked,
+            card: document.getElementById('cfgEnableCard').checked,
+            upi: document.getElementById('cfgEnableUpi').checked,
+            bank_transfer: document.getElementById('cfgEnableBank').checked
+          },
+          bank_details: {
+            account_holder_name: document.getElementById('cfgBankHolder').value.trim(),
+            bank_name: document.getElementById('cfgBankName').value.trim(),
+            account_type: document.getElementById('cfgBankType').value,
+            account_number: document.getElementById('cfgBankAccNo').value.trim(),
+            ifsc_code: document.getElementById('cfgBankIfsc').value.trim().toUpperCase(),
+            branch_name: document.getElementById('cfgBankBranch').value.trim(),
+            swift_code: document.getElementById('cfgBankSwift').value.trim().toUpperCase()
+          },
+          upi_details: {
+            upi_id: document.getElementById('cfgUpiId').value.trim(),
+            merchant_name: document.getElementById('cfgUpiMerchant').value.trim() || 'ZyraHub Marketplace',
+            supported_apps: 'Google Pay, PhonePe, Paytm, BHIM UPI'
+          },
+          card_gateway: {
+            provider: document.getElementById('cfgGwProvider').value,
+            mode: document.getElementById('cfgGwMode').value,
+            public_key: document.getElementById('cfgGwKey').value.trim(),
+            merchant_label: 'ZyraHub Secure Checkout'
+          },
+          cod_settings: {
+            extra_fee: 0,
+            max_order_amount: Number(document.getElementById('cfgCodMax').value) || 2500,
+            instructions: 'Pay by cash or UPI to the delivery partner upon receiving your package.'
+          }
+        };
+        await ZyraHubAPI.savePaymentSettings(payload);
+        ZyraHubUI.showToast('Bank & Payment Gateway settings saved! Live on Checkout.');
+      });
+
+      document.getElementById('resetPaySettingsBtn').addEventListener('click', async () => {
+        ZyraHubAPI.resetPaymentSettings();
+        await loadPaymentSettingsForm();
+        ZyraHubUI.showToast('Restored default bank & payment settings from js/payment-config.js');
+      });
+
       addSpecRow('Return Policy', '30-Day Hassle-Free Return');
+      await loadPaymentSettingsForm();
       await refreshAll();
     })();
   </script>

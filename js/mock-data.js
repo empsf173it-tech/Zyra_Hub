@@ -78,6 +78,15 @@
       icon_class: 'fa-solid fa-gamepad',
       display_order: 8,
       is_active: 1
+    },
+    {
+      id: 9,
+      name: 'Groceries & Pantry',
+      slug: 'groceries-pantry',
+      description: 'Organic grains, cold-pressed oils, roasted coffee, raw honey, and kitchen staples.',
+      icon_class: 'fa-solid fa-basket-shopping',
+      display_order: 9,
+      is_active: 1
     }
   ];
 
@@ -523,6 +532,133 @@
       ],
       reviews: [],
       created_at: '2026-11-08T10:00:00Z'
+    },
+    {
+      id: 115,
+      category_id: 9,
+      category_name: 'Groceries & Pantry',
+      sku: 'ZYR-GR-115',
+      name: 'FreshHarvest Aged Organic Basmati Rice (5 kg)',
+      slug: 'freshharvest-organic-basmati-rice-5kg',
+      brand: 'FreshHarvest',
+      short_description: '24-month naturally aged extra-long grain Himalayan organic basmati rice in a resealable freshness pouch.',
+      full_description: 'Sourced directly from certified organic Himalayan foothill farms. Each non-sticky aromatic grain elongates to twice its length when cooked — ideal for everyday meals, pulao, and festive biryani.',
+      regular_price: 28.00,
+      sale_price: 22.50,
+      cost_price: 13.00,
+      stock_quantity: 120,
+      low_stock_threshold: 15,
+      main_image_url: 'assets/images/grocery-basmati-rice.svg',
+      gallery_images: ['assets/images/grocery-basmati-rice.svg'],
+      badge: 'hot',
+      is_featured: 1,
+      is_bestseller: 1,
+      is_active: 1,
+      rating_avg: 4.9,
+      rating_count: 265,
+      specifications: [
+        { spec_name: 'Net Weight', spec_value: '5 kg (Resealable Stand-Up Pouch)' },
+        { spec_name: 'Certification', spec_value: '100% USDA & India Organic Certified' },
+        { spec_name: 'Shelf Life', spec_value: '24 Months from Packaging' },
+        { spec_name: 'Diet Type', spec_value: 'Gluten-Free, Non-GMO, Vegan' }
+      ],
+      reviews: [
+        { reviewer_name: 'Ananya Rao', rating: 5, review_title: 'Super fragrant and fluffy', comment: 'Every grain separates cleanly and smells incredible while cooking.', created_at: '2026-12-01' }
+      ],
+      created_at: '2026-12-04T09:00:00Z'
+    },
+    {
+      id: 116,
+      category_id: 9,
+      category_name: 'Groceries & Pantry',
+      sku: 'ZYR-GR-116',
+      name: 'TerraGold Cold-Pressed Extra Virgin Olive Oil (1 L)',
+      slug: 'terragold-cold-pressed-olive-oil-1l',
+      brand: 'TerraGold',
+      short_description: 'First cold-pressed Mediterranean extra virgin olive oil in UV-protected dark glass bottle with rich polyphenols.',
+      full_description: 'Extracted purely through mechanical cold pressing within 6 hours of harvest for crisp peppery aroma and low 0.25% acidity. Ideal for salads, roasting, pasta, and healthy daily cooking.',
+      regular_price: 24.00,
+      sale_price: 18.99,
+      cost_price: 11.50,
+      stock_quantity: 95,
+      low_stock_threshold: 12,
+      main_image_url: 'assets/images/grocery-olive-oil.svg',
+      gallery_images: ['assets/images/grocery-olive-oil.svg'],
+      badge: 'sale',
+      is_featured: 1,
+      is_bestseller: 1,
+      is_active: 1,
+      rating_avg: 4.8,
+      rating_count: 148,
+      specifications: [
+        { spec_name: 'Volume', spec_value: '1 Liter (UV-Tinted Dark Glass Bottle)' },
+        { spec_name: 'Extraction', spec_value: 'First Cold-Pressed (< 27°C)' },
+        { spec_name: 'Acidity', spec_value: 'Less than 0.25% Free Fatty Acids' }
+      ],
+      reviews: [],
+      created_at: '2026-12-05T09:00:00Z'
+    },
+    {
+      id: 117,
+      category_id: 9,
+      category_name: 'Groceries & Pantry',
+      sku: 'ZYR-GR-117',
+      name: 'RoastCraft Arabica Coffee Beans & Raw Wildflower Honey Combo',
+      slug: 'roastcraft-arabica-coffee-raw-honey-combo',
+      brand: 'RoastCraft',
+      short_description: '500g medium-roast single-origin 100% Arabica whole beans paired with 500g raw unfiltered forest honey.',
+      full_description: 'Start your morning naturally with small-batch freshly roasted specialty Arabica beans (notes of dark cocoa & hazelnut) bundled with raw, unheated wildflower honey packed with natural enzymes.',
+      regular_price: 36.00,
+      sale_price: 29.50,
+      cost_price: 16.00,
+      stock_quantity: 74,
+      low_stock_threshold: 10,
+      main_image_url: 'assets/images/grocery-coffee-honey.svg',
+      gallery_images: ['assets/images/grocery-coffee-honey.svg'],
+      badge: 'new',
+      is_featured: 1,
+      is_bestseller: 0,
+      is_active: 1,
+      rating_avg: 4.9,
+      rating_count: 112,
+      specifications: [
+        { spec_name: 'Combo Contents', spec_value: '500g Arabica Beans + 500g Raw Honey Jar' },
+        { spec_name: 'Roast Level', spec_value: 'Medium Artisan Roast (Freshly Sealed)' },
+        { spec_name: 'Additives', spec_value: 'Zero Added Sugar, Zero Preservatives' }
+      ],
+      reviews: [],
+      created_at: '2026-12-06T09:00:00Z'
+    },
+    {
+      id: 118,
+      category_id: 9,
+      category_name: 'Groceries & Pantry',
+      sku: 'ZYR-GR-118',
+      name: 'SpiceRoute Organic Kitchen Masala & Whole Spices Box (8 Jars)',
+      slug: 'spiceroute-organic-spices-box-8-jars',
+      brand: 'FreshHarvest',
+      short_description: 'Curated chef pantry box with Organic Turmeric, Kashmiri Chilli, Cumin, Coriander, Cardamom, Cloves, Black Pepper & Garam Masala.',
+      full_description: 'Stone-ground at low temperatures to preserve essential oils and authentic aroma. Packaged in reusable airtight glass spice jars with stainless shaker lids.',
+      regular_price: 32.00,
+      sale_price: 25.00,
+      cost_price: 12.50,
+      stock_quantity: 82,
+      low_stock_threshold: 10,
+      main_image_url: 'assets/images/grocery-olive-oil.svg',
+      gallery_images: ['assets/images/grocery-olive-oil.svg'],
+      badge: 'featured',
+      is_featured: 0,
+      is_bestseller: 0,
+      is_active: 1,
+      rating_avg: 4.8,
+      rating_count: 89,
+      specifications: [
+        { spec_name: 'Pack Size', spec_value: '8 Airtight Glass Jars (800g Total)' },
+        { spec_name: 'Origin', spec_value: 'Single-Estate Organic Farms' },
+        { spec_name: 'Processing', spec_value: 'Cold Stone-Ground, Zero Artificial Color' }
+      ],
+      reviews: [],
+      created_at: '2026-12-07T09:00:00Z'
     }
   ];
 

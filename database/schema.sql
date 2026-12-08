@@ -158,6 +158,7 @@ CREATE TABLE orders (
   total_amount DECIMAL(10,2) NOT NULL,
   payment_method ENUM('cod', 'card', 'upi', 'bank_transfer') NOT NULL DEFAULT 'cod',
   payment_status ENUM('pending', 'paid', 'failed', 'refunded') NOT NULL DEFAULT 'pending',
+  payment_reference VARCHAR(120) NULL,
   order_status ENUM('pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled') NOT NULL DEFAULT 'pending',
   order_notes TEXT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -250,6 +251,13 @@ CREATE TABLE user_login_logs (
   INDEX idx_login_logs_email (email),
   INDEX idx_login_logs_status (status),
   CONSTRAINT fk_login_logs_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- 15. Admin Payment Gateway & Bank Details Settings
+CREATE TABLE payment_settings (
+  id TINYINT UNSIGNED PRIMARY KEY DEFAULT 1,
+  settings_json JSON NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
 -- Optional starter coupon seed

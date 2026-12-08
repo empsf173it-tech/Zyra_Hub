@@ -14,7 +14,7 @@
 
   <section class="page-banner">
     <div class="container">
-      <h1 class="fw-bold mb-2">Secure Checkout</h1>
+      <h1 class="fw-bold mb-2">Secure Checkout &amp; Payment Gateway</h1>
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb mb-0">
           <li class="breadcrumb-item"><a href="index.html">Home</a></li>
@@ -27,13 +27,28 @@
 
   <section class="pb-5">
     <div class="container">
+      <!-- Order Confirmation Receipt -->
       <div id="checkoutSuccessBox" class="card border-0 shadow-sm rounded-4 p-5 text-center d-none">
         <div class="text-success mb-3"><i class="fa-solid fa-circle-check fa-4x"></i></div>
-        <h2 class="fw-bold mb-2">Order Placed Successfully!</h2>
-        <p class="text-muted mb-3">Thank you for shopping with ZyraHub. Your demo order has been recorded (and will save to your <code>orders</code> &amp; <code>order_items</code> tables once DB is connected).</p>
-        <div class="d-inline-block bg-brand-surface border rounded-3 px-4 py-3 mb-4">
-          <div class="small text-muted">Order Number</div>
-          <div class="fs-4 fw-bold text-brand" id="confirmedOrderNo">ZYR-2026-1001</div>
+        <h2 class="fw-bold mb-2">Order Confirmed &amp; Payment Recorded!</h2>
+        <p class="text-muted mb-3">Thank you for shopping with ZyraHub. Your order and payment details have been saved cleanly.</p>
+        <div class="d-inline-block bg-brand-surface border rounded-4 px-4 py-3 mb-4 text-start" style="min-width: 300px;">
+          <div class="d-flex justify-content-between gap-4 mb-1 small">
+            <span class="text-muted">Order Number</span>
+            <strong class="text-brand" id="confirmedOrderNo">ZYR-2026-1001</strong>
+          </div>
+          <div class="d-flex justify-content-between gap-4 mb-1 small">
+            <span class="text-muted">Payment Method</span>
+            <strong id="confirmedPayMethod" class="text-uppercase">CARD</strong>
+          </div>
+          <div class="d-flex justify-content-between gap-4 mb-1 small">
+            <span class="text-muted">Payment Status</span>
+            <span id="confirmedPayStatus" class="badge bg-success">PAID</span>
+          </div>
+          <div class="d-flex justify-content-between gap-4 small">
+            <span class="text-muted">Transaction / UTR Ref</span>
+            <code id="confirmedPayRef">TXN-000000</code>
+          </div>
         </div>
         <div class="d-flex justify-content-center gap-3 flex-wrap">
           <a href="shop.html" class="btn btn-brand rounded-pill px-4">Continue Shopping</a>
@@ -41,9 +56,10 @@
         </div>
       </div>
 
-      <form id="checkoutForm">
+      <form id="checkoutForm" novalidate>
         <div class="row g-4">
           <div class="col-lg-7">
+            <!-- Billing & Shipping Card -->
             <div class="card border rounded-4 shadow-sm mb-4">
               <div class="card-body p-4">
                 <h4 class="fw-bold mb-4 pb-2 border-bottom">Billing &amp; Shipping Details</h4>
@@ -58,11 +74,11 @@
                   </div>
                   <div class="col-md-6">
                     <label class="form-label fw-semibold small">Phone Number *</label>
-                    <input type="tel" class="form-control" name="customer_phone" required placeholder="+1 234 567 8900">
+                    <input type="tel" class="form-control" name="customer_phone" required placeholder="+91 98765 43210">
                   </div>
                   <div class="col-md-6">
                     <label class="form-label fw-semibold small">Country *</label>
-                    <input type="text" class="form-control" name="shipping_country" value="United States" required>
+                    <input type="text" class="form-control" name="shipping_country" value="India" required>
                   </div>
                   <div class="col-12">
                     <label class="form-label fw-semibold small">Street Address *</label>
@@ -77,7 +93,7 @@
                     <input type="text" class="form-control" name="shipping_state" required>
                   </div>
                   <div class="col-md-4">
-                    <label class="form-label fw-semibold small">Postal / ZIP Code *</label>
+                    <label class="form-label fw-semibold small">Postal / PIN Code *</label>
                     <input type="text" class="form-control" name="shipping_postal_code" required>
                   </div>
                   <div class="col-12">
@@ -88,39 +104,207 @@
               </div>
             </div>
 
+            <!-- Interactive Payment Gateway Card -->
             <div class="card border rounded-4 shadow-sm">
               <div class="card-body p-4">
-                <h4 class="fw-bold mb-3 pb-2 border-bottom">Payment Method</h4>
-                <div class="row g-3">
-                  <div class="col-sm-6">
-                    <label class="border rounded-3 p-3 d-flex align-items-center gap-3 w-100 cursor-pointer">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom flex-wrap gap-2">
+                  <h4 class="fw-bold mb-0"><i class="fa-solid fa-shield-halved text-brand me-2"></i>Payment Method</h4>
+                  <span class="badge bg-success-subtle text-success rounded-pill px-3" id="gatewayModeBadge">
+                    <i class="fa-solid fa-lock me-1"></i>256-Bit Encrypted Gateway
+                  </span>
+                </div>
+
+                <div id="checkoutValidationError" class="alert-danger-soft d-none mb-3"></div>
+
+                <!-- 4 Payment Radio Cards -->
+                <div class="row g-3" id="paymentMethodsGrid">
+                  <div class="col-sm-6" id="optWrapCod">
+                    <label class="payment-option-card selected" data-method="cod">
                       <input type="radio" name="payment_method" value="cod" checked class="form-check-input mt-0">
-                      <div><strong>Cash on Delivery</strong><div class="small text-muted">Pay when item arrives</div></div>
+                      <div>
+                        <strong><i class="fa-solid fa-money-bill-wave text-brand me-1"></i>Cash on Delivery</strong>
+                        <div class="small text-muted">Pay when item arrives</div>
+                      </div>
                     </label>
                   </div>
-                  <div class="col-sm-6">
-                    <label class="border rounded-3 p-3 d-flex align-items-center gap-3 w-100 cursor-pointer">
+                  <div class="col-sm-6" id="optWrapCard">
+                    <label class="payment-option-card" data-method="card">
                       <input type="radio" name="payment_method" value="card" class="form-check-input mt-0">
-                      <div><strong>Credit / Debit Card</strong><div class="small text-muted">Visa, Mastercard, Amex</div></div>
+                      <div>
+                        <strong><i class="fa-solid fa-credit-card text-brand me-1"></i>Credit / Debit Card</strong>
+                        <div class="small text-muted">Visa, Mastercard, RuPay, Amex</div>
+                      </div>
                     </label>
                   </div>
-                  <div class="col-sm-6">
-                    <label class="border rounded-3 p-3 d-flex align-items-center gap-3 w-100 cursor-pointer">
+                  <div class="col-sm-6" id="optWrapUpi">
+                    <label class="payment-option-card" data-method="upi">
                       <input type="radio" name="payment_method" value="upi" class="form-check-input mt-0">
-                      <div><strong>UPI / Instant Wallet</strong><div class="small text-muted">Zero-fee instant transfer</div></div>
+                      <div>
+                        <strong><i class="fa-solid fa-wallet text-brand me-1"></i>UPI / Instant Wallet</strong>
+                        <div class="small text-muted">GPay, PhonePe, Paytm, BHIM</div>
+                      </div>
                     </label>
                   </div>
-                  <div class="col-sm-6">
-                    <label class="border rounded-3 p-3 d-flex align-items-center gap-3 w-100 cursor-pointer">
+                  <div class="col-sm-6" id="optWrapBank">
+                    <label class="payment-option-card" data-method="bank_transfer">
                       <input type="radio" name="payment_method" value="bank_transfer" class="form-check-input mt-0">
-                      <div><strong>Direct Bank Transfer</strong><div class="small text-muted">Wire / NEFT / ACH</div></div>
+                      <div>
+                        <strong><i class="fa-solid fa-building-columns text-brand me-1"></i>Direct Bank Transfer</strong>
+                        <div class="small text-muted">NEFT / IMPS / RTGS / Wire</div>
+                      </div>
                     </label>
+                  </div>
+                </div>
+
+                <!-- PANEL 1: CASH ON DELIVERY -->
+                <div class="payment-panel-box" id="panel-cod">
+                  <div class="d-flex align-items-start gap-3">
+                    <span class="admin-stat-icon bg-success-subtle text-success flex-shrink-0"><i class="fa-solid fa-money-bill-wave"></i></span>
+                    <div>
+                      <h6 class="fw-bold mb-1">Cash / UPI on Delivery</h6>
+                      <p class="small text-muted mb-1" id="codInstructionsText">Pay by cash or UPI to the delivery partner upon receiving your package.</p>
+                      <div class="small fw-semibold text-brand" id="codLimitNote">Eligible for orders up to $2,500.00 • Zero extra COD fee</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- PANEL 2: CREDIT / DEBIT CARD GATEWAY -->
+                <div class="payment-panel-box d-none" id="panel-card">
+                  <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <h6 class="fw-bold mb-0"><i class="fa-solid fa-credit-card text-brand me-2"></i>Card Payment Gateway</h6>
+                    <span class="badge bg-light text-dark border" id="cardBrandBadge">Card Type: Auto-Detect</span>
+                  </div>
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <label class="form-label small fw-semibold">Name on Card *</label>
+                      <input type="text" class="form-control" id="cardHolderName" placeholder="e.g., JOHN DOE">
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label small fw-semibold">Card Number *</label>
+                      <input type="text" class="form-control" id="cardNumber" maxlength="19" placeholder="4532 1488 0343 6467" inputmode="numeric">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Expiry Date (MM/YY) *</label>
+                      <input type="text" class="form-control" id="cardExpiry" maxlength="5" placeholder="12/28" inputmode="numeric">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">CVV / CVC *</label>
+                      <input type="password" class="form-control" id="cardCvv" maxlength="4" placeholder="123" inputmode="numeric">
+                    </div>
+                  </div>
+                  <div class="small text-muted mt-3">
+                    <i class="fa-solid fa-lock text-success me-1"></i>
+                    Clicking <strong>Pay &amp; Place Order</strong> launches secure 3D-Secure verification (or Razorpay/Stripe when live keys are configured in <code>js/payment-config.js</code>).
+                  </div>
+                </div>
+
+                <!-- PANEL 3: UPI / INSTANT WALLET -->
+                <div class="payment-panel-box d-none" id="panel-upi">
+                  <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+                    <div class="upi-qr-box" title="Scan with any UPI App">
+                      <svg viewBox="0 0 100 100" width="104" height="104" aria-label="Merchant UPI QR">
+                        <rect width="100" height="100" fill="#ffffff"/>
+                        <rect x="6" y="6" width="28" height="28" fill="none" stroke="#0f172a" stroke-width="5"/>
+                        <rect x="13" y="13" width="14" height="14" fill="#4f46e5"/>
+                        <rect x="66" y="6" width="28" height="28" fill="none" stroke="#0f172a" stroke-width="5"/>
+                        <rect x="73" y="13" width="14" height="14" fill="#4f46e5"/>
+                        <rect x="6" y="66" width="28" height="28" fill="none" stroke="#0f172a" stroke-width="5"/>
+                        <rect x="13" y="73" width="14" height="14" fill="#4f46e5"/>
+                        <rect x="42" y="10" width="8" height="8" fill="#0f172a"/>
+                        <rect x="42" y="24" width="14" height="8" fill="#0f172a"/>
+                        <rect x="10" y="42" width="12" height="8" fill="#0f172a"/>
+                        <rect x="28" y="42" width="14" height="14" fill="#4f46e5"/>
+                        <rect x="48" y="42" width="12" height="12" fill="#0f172a"/>
+                        <rect x="66" y="42" width="10" height="18" fill="#0f172a"/>
+                        <rect x="82" y="42" width="12" height="10" fill="#f43f5e"/>
+                        <rect x="44" y="62" width="12" height="12" fill="#0f172a"/>
+                        <rect x="62" y="66" width="14" height="10" fill="#4f46e5"/>
+                        <rect x="80" y="62" width="14" height="14" fill="#0f172a"/>
+                        <rect x="44" y="80" width="18" height="12" fill="#0f172a"/>
+                        <rect x="68" y="82" width="24" height="10" fill="#4f46e5"/>
+                      </svg>
+                    </div>
+                    <div class="flex-grow-1 min-w-0">
+                      <span class="badge bg-brand text-white rounded-pill mb-2">Instant Zero-Fee UPI</span>
+                      <div class="small text-muted">Pay to Merchant: <strong class="text-dark" id="upiMerchantName">ZyraHub Marketplace</strong></div>
+                      <div class="bank-detail-row mt-2">
+                        <div>
+                          <div class="small text-muted" style="font-size:0.74rem;">Merchant UPI ID</div>
+                          <strong class="text-brand" id="merchantUpiIdText">zyrahub.payments@okhdfcbank</strong>
+                        </div>
+                        <button type="button" class="btn btn-outline-brand btn-sm rounded-pill px-3" id="copyUpiBtn">
+                          <i class="fa-solid fa-copy me-1"></i>Copy
+                        </button>
+                      </div>
+                      <div class="small text-muted mt-1" id="upiAppsText">Google Pay, PhonePe, Paytm, BHIM UPI</div>
+                    </div>
+                  </div>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Your UPI ID (VPA) *</label>
+                      <input type="text" class="form-control" id="customerUpiId" placeholder="yourname@okaxis">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">UPI UTR / Ref No. (If already paid)</label>
+                      <input type="text" class="form-control" id="customerUpiRef" placeholder="Optional 12-digit UTR">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- PANEL 4: DIRECT BANK TRANSFER (Admin Account Number & IFSC) -->
+                <div class="payment-panel-box d-none" id="panel-bank_transfer">
+                  <h6 class="fw-bold mb-2"><i class="fa-solid fa-building-columns text-brand me-2"></i>Transfer to ZyraHub Official Bank Account</h6>
+                  <p class="small text-muted mb-3">Send your exact order total via NEFT / IMPS / RTGS / Wire to the account below, then enter your Transaction / UTR Reference Number.</p>
+
+                  <div class="d-flex flex-column gap-2 mb-3">
+                    <div class="bank-detail-row">
+                      <span class="text-muted">Account Holder Name</span>
+                      <strong id="bankHolderText">—</strong>
+                    </div>
+                    <div class="bank-detail-row">
+                      <span class="text-muted">Bank Name</span>
+                      <strong id="bankNameText">—</strong>
+                    </div>
+                    <div class="bank-detail-row">
+                      <div>
+                        <span class="text-muted d-block" style="font-size:0.75rem;">Account Number</span>
+                        <strong class="fs-6 text-brand" id="bankAccNoText">—</strong>
+                      </div>
+                      <button type="button" class="btn btn-outline-brand btn-sm rounded-pill px-3" id="copyAccNoBtn">
+                        <i class="fa-solid fa-copy me-1"></i>Copy
+                      </button>
+                    </div>
+                    <div class="bank-detail-row">
+                      <div>
+                        <span class="text-muted d-block" style="font-size:0.75rem;">IFSC Code</span>
+                        <strong class="fs-6 text-brand" id="bankIfscText">—</strong>
+                      </div>
+                      <button type="button" class="btn btn-outline-brand btn-sm rounded-pill px-3" id="copyIfscBtn">
+                        <i class="fa-solid fa-copy me-1"></i>Copy
+                      </button>
+                    </div>
+                    <div class="bank-detail-row">
+                      <span class="text-muted">Branch &amp; Account Type</span>
+                      <strong id="bankBranchTypeText">—</strong>
+                    </div>
+                  </div>
+
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Bank Transfer UTR / Reference No. *</label>
+                      <input type="text" class="form-control" id="bankTransferUtr" placeholder="e.g., UTR434298761234">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Sender Account Holder Name *</label>
+                      <input type="text" class="form-control" id="bankSenderName" placeholder="Name on sending bank account">
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
+          <!-- Order Summary Column -->
           <div class="col-lg-5">
             <div class="card border rounded-4 shadow-sm bg-brand-surface sticky-top" style="top: 84px;">
               <div class="card-body p-4">
@@ -145,7 +329,7 @@
                   </div>
                 </div>
                 <button type="submit" id="placeOrderBtn" class="btn btn-brand rounded-pill w-100 py-2 fs-6">
-                  <i class="fa-solid fa-lock me-2"></i>Place Order
+                  <i class="fa-solid fa-lock me-2"></i><span id="placeOrderBtnLabel">Place Order (Cash on Delivery)</span>
                 </button>
               </div>
             </div>
@@ -155,10 +339,42 @@
     </div>
   </section>
 
+  <!-- Secure Payment Gateway Authorization Modal (Card 3DS / UPI Instant Verification) -->
+  <div class="modal fade" id="paymentGatewayModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header bg-brand text-white border-0">
+          <h5 class="modal-title fw-bold"><i class="fa-solid fa-shield-halved me-2"></i>ZyraHub Payment Gateway</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="d-flex justify-content-between align-items-center bg-brand-surface border rounded-3 p-3 mb-3">
+            <div>
+              <div class="small text-muted" id="gwSummaryLabel">Authorized Payment</div>
+              <strong id="gwSummaryDetail">Card / UPI</strong>
+            </div>
+            <div class="fs-4 fw-bold text-brand" id="gwSummaryAmount">$0.00</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Enter 6-Digit Bank / UPI OTP to Authorize *</label>
+            <input type="text" class="form-control text-center fw-bold fs-5" id="gwOtpInput" maxlength="6" value="123456" inputmode="numeric">
+            <div class="form-text small text-center">Demo Gateway OTP is pre-filled as <code>123456</code>.</div>
+          </div>
+          <div id="gwModalError" class="alert-danger-soft d-none mb-3"></div>
+          <button type="button" id="gwConfirmPayBtn" class="btn btn-brand rounded-pill w-100 py-2 fs-6">
+            <i class="fa-solid fa-lock me-2"></i>Authorize &amp; Complete Payment
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="nm-footer-slot"></div>
 
   <script src="js/ui-components.js"></script>
   <script src="js/config.js"></script>
+  <script src="js/payment-config.js"></script>
   <script src="js/mock-data.js"></script>
   <script src="js/api-service.js"></script>
   <script src="js/ui-common.js"></script>
@@ -166,18 +382,113 @@
     (async function () {
       await ZyraHubUI.renderLayout('checkout');
       const cfg = window.ZYRAHUB_CONFIG;
+      const paySettings = await ZyraHubAPI.getPaymentSettings();
       const appliedCoupon = JSON.parse(sessionStorage.getItem('zyrahub_applied_coupon') || 'null');
 
-      // Pre-fill billing form if a customer is signed in
+      // Pre-fill billing details if signed in
       const signedInUser = ZyraHubAPI.getCurrentUser();
       if (signedInUser) {
         const form = document.getElementById('checkoutForm');
         if (form.customer_name && !form.customer_name.value) form.customer_name.value = signedInUser.full_name || '';
         if (form.customer_email && !form.customer_email.value) form.customer_email.value = signedInUser.email || '';
         if (form.customer_phone && !form.customer_phone.value && signedInUser.phone !== 'Not provided') form.customer_phone.value = signedInUser.phone || '';
+        document.getElementById('cardHolderName').value = (signedInUser.full_name || '').toUpperCase();
+        document.getElementById('bankSenderName').value = signedInUser.full_name || '';
       }
 
+      // Hydrate Bank, UPI, COD & Gateway UI from Admin Payment Settings
+      const bank = paySettings.bank_details;
+      const upi = paySettings.upi_details;
+      const cod = paySettings.cod_settings;
+      const gw = paySettings.card_gateway;
+
+      document.getElementById('codInstructionsText').textContent = cod.instructions;
+      document.getElementById('codLimitNote').textContent = `Eligible up to ${ZyraHubUI.formatPrice(cod.max_order_amount)} • ${Number(cod.extra_fee) > 0 ? 'COD Fee: ' + ZyraHubUI.formatPrice(cod.extra_fee) : 'Zero extra COD fee'}`;
+
+      document.getElementById('upiMerchantName').textContent = upi.merchant_name;
+      document.getElementById('merchantUpiIdText').textContent = upi.upi_id;
+      document.getElementById('upiAppsText').textContent = upi.supported_apps;
+
+      document.getElementById('bankHolderText').textContent = bank.account_holder_name;
+      document.getElementById('bankNameText').textContent = bank.bank_name;
+      document.getElementById('bankAccNoText').textContent = bank.account_number;
+      document.getElementById('bankIfscText').textContent = bank.ifsc_code;
+      document.getElementById('bankBranchTypeText').textContent = `${bank.branch_name} (${bank.account_type})${bank.swift_code ? ' • SWIFT: ' + bank.swift_code : ''}`;
+
+      if (gw.provider !== 'demo') {
+        document.getElementById('gatewayModeBadge').innerHTML = `<i class="fa-solid fa-lock me-1"></i>${gw.provider.toUpperCase()} (${gw.mode})`;
+      }
+
+      // Respect Admin enable/disable toggles
+      const methodMap = { cod: 'optWrapCod', card: 'optWrapCard', upi: 'optWrapUpi', bank_transfer: 'optWrapBank' };
+      let firstEnabled = null;
+      Object.entries(methodMap).forEach(([key, wrapId]) => {
+        if (paySettings.enabled_methods && paySettings.enabled_methods[key] === false) {
+          document.getElementById(wrapId).classList.add('d-none');
+        } else if (!firstEnabled) {
+          firstEnabled = key;
+        }
+      });
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => ZyraHubUI.showToast(`${label} copied: ${text}`));
+        } else {
+          ZyraHubUI.showToast(`${label}: ${text}`);
+        }
+      }
+      document.getElementById('copyUpiBtn').addEventListener('click', () => copyText(upi.upi_id, 'UPI ID'));
+      document.getElementById('copyAccNoBtn').addEventListener('click', () => copyText(bank.account_number, 'Account Number'));
+      document.getElementById('copyIfscBtn').addEventListener('click', () => copyText(bank.ifsc_code, 'IFSC Code'));
+
+      // Card Number auto-formatting + brand detection
+      const cardNumEl = document.getElementById('cardNumber');
+      const cardBrandEl = document.getElementById('cardBrandBadge');
+      cardNumEl.addEventListener('input', () => {
+        const digits = cardNumEl.value.replace(/\D/g, '').slice(0, 16);
+        cardNumEl.value = digits.replace(/(.{4})/g, '$1 ').trim();
+        let brand = 'Auto-Detect';
+        if (/^4/.test(digits)) brand = 'VISA';
+        else if (/^5[1-5]/.test(digits)) brand = 'MASTERCARD';
+        else if (/^3[47]/.test(digits)) brand = 'AMEX';
+        else if (/^6/.test(digits)) brand = 'RUPAY / DISCOVER';
+        cardBrandEl.textContent = `Card Type: ${brand}`;
+      });
+
+      const cardExpEl = document.getElementById('cardExpiry');
+      cardExpEl.addEventListener('input', () => {
+        let v = cardExpEl.value.replace(/\D/g, '').slice(0, 4);
+        if (v.length >= 3) v = v.slice(0, 2) + '/' + v.slice(2);
+        cardExpEl.value = v;
+      });
+
       let totals = { subtotal: 0, discount: 0, shipping: 0, tax: 0, total: 0 };
+      let selectedMethod = firstEnabled || 'cod';
+      let pendingOrderPayload = null;
+
+      function switchPaymentPanel(method) {
+        selectedMethod = method;
+        document.querySelectorAll('.payment-option-card').forEach(card => {
+          const isSel = card.dataset.method === method;
+          card.classList.toggle('selected', isSel);
+          const radio = card.querySelector('input[type="radio"]');
+          if (radio && isSel) radio.checked = true;
+        });
+        ['cod', 'card', 'upi', 'bank_transfer'].forEach(m => {
+          document.getElementById(`panel-${m}`).classList.toggle('d-none', m !== method);
+        });
+        const btnLabels = {
+          cod: 'Place Order (Cash on Delivery)',
+          card: `Pay ${ZyraHubUI.formatPrice(totals.total)} via Card Gateway`,
+          upi: `Pay ${ZyraHubUI.formatPrice(totals.total)} via UPI`,
+          bank_transfer: 'Confirm Bank Transfer Order'
+        };
+        document.getElementById('placeOrderBtnLabel').textContent = btnLabels[method] || 'Place Order';
+      }
+
+      document.querySelectorAll('input[name="payment_method"]').forEach(radio => {
+        radio.addEventListener('change', () => switchPaymentPanel(radio.value));
+      });
 
       function renderSummary() {
         const cart = ZyraHubAPI.getCart();
@@ -221,24 +532,75 @@
         document.getElementById('coShipping').textContent = shipping === 0 ? 'FREE' : ZyraHubUI.formatPrice(shipping);
         document.getElementById('coTax').textContent = ZyraHubUI.formatPrice(tax);
         document.getElementById('coTotal').textContent = ZyraHubUI.formatPrice(total);
+        switchPaymentPanel(selectedMethod);
       }
+
+      async function finalizeOrder(payload) {
+        const order = await ZyraHubAPI.createOrder(payload);
+        sessionStorage.removeItem('zyrahub_applied_coupon');
+        ZyraHubUI.syncHeaderBadges();
+        document.getElementById('checkoutForm').classList.add('d-none');
+        document.getElementById('confirmedOrderNo').textContent = order.order_number;
+        document.getElementById('confirmedPayMethod').textContent = (order.payment_method || '').replace('_', ' ').toUpperCase();
+        document.getElementById('confirmedPayStatus').textContent = (order.payment_status || 'pending').toUpperCase();
+        document.getElementById('confirmedPayStatus').className = order.payment_status === 'paid' ? 'badge bg-success' : 'badge bg-warning text-dark';
+        document.getElementById('confirmedPayRef').textContent = order.payment_reference || 'COD';
+        document.getElementById('checkoutSuccessBox').classList.remove('d-none');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      const gwModalEl = document.getElementById('paymentGatewayModal');
+      const gwModal = new bootstrap.Modal(gwModalEl);
+
+      document.getElementById('gwConfirmPayBtn').addEventListener('click', async () => {
+        const otp = document.getElementById('gwOtpInput').value.trim();
+        const errEl = document.getElementById('gwModalError');
+        if (!/^\d{6}$/.test(otp)) {
+          errEl.textContent = 'Please enter a valid 6-digit OTP (Demo OTP: 123456).';
+          errEl.classList.remove('d-none');
+          return;
+        }
+        errEl.classList.add('d-none');
+        if (!pendingOrderPayload) return;
+        const prefix = pendingOrderPayload.payment_method === 'upi' ? 'TXN-UPI-' : 'TXN-CARD-';
+        pendingOrderPayload.payment_status = 'paid';
+        pendingOrderPayload.payment_reference = pendingOrderPayload.payment_reference || (prefix + Date.now().toString().slice(-8));
+        gwModal.hide();
+        await finalizeOrder(pendingOrderPayload);
+        pendingOrderPayload = null;
+      });
 
       document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
         e.preventDefault();
+        const errBox = document.getElementById('checkoutValidationError');
+        errBox.classList.add('d-none');
+
         const cart = ZyraHubAPI.getCart();
         if (!cart.length) return;
-        const fd = new FormData(e.target);
-        const payload = {
-          customer_name: fd.get('customer_name'),
-          customer_email: fd.get('customer_email'),
-          customer_phone: fd.get('customer_phone'),
-          shipping_address: fd.get('shipping_address'),
-          shipping_city: fd.get('shipping_city'),
-          shipping_state: fd.get('shipping_state'),
-          shipping_postal_code: fd.get('shipping_postal_code'),
-          shipping_country: fd.get('shipping_country'),
-          payment_method: fd.get('payment_method'),
-          order_notes: fd.get('order_notes'),
+
+        const form = e.target;
+        const fd = new FormData(form);
+        const requiredFields = ['customer_name', 'customer_email', 'customer_phone', 'shipping_address', 'shipping_city', 'shipping_state', 'shipping_postal_code', 'shipping_country'];
+        for (const f of requiredFields) {
+          if (!String(fd.get(f) || '').trim()) {
+            errBox.textContent = 'Please complete all required Billing & Shipping fields marked with *.';
+            errBox.classList.remove('d-none');
+            errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+        }
+
+        const basePayload = {
+          customer_name: fd.get('customer_name').trim(),
+          customer_email: fd.get('customer_email').trim(),
+          customer_phone: fd.get('customer_phone').trim(),
+          shipping_address: fd.get('shipping_address').trim(),
+          shipping_city: fd.get('shipping_city').trim(),
+          shipping_state: fd.get('shipping_state').trim(),
+          shipping_postal_code: fd.get('shipping_postal_code').trim(),
+          shipping_country: fd.get('shipping_country').trim(),
+          payment_method: selectedMethod,
+          order_notes: fd.get('order_notes') || '',
           coupon_code: appliedCoupon ? appliedCoupon.code : null,
           subtotal: totals.subtotal,
           discount_amount: totals.discount,
@@ -255,13 +617,72 @@
             line_total: i.unit_price * i.quantity
           }))
         };
-        const order = await ZyraHubAPI.createOrder(payload);
-        sessionStorage.removeItem('zyrahub_applied_coupon');
-        ZyraHubUI.syncHeaderBadges();
-        document.getElementById('checkoutForm').classList.add('d-none');
-        document.getElementById('confirmedOrderNo').textContent = order.order_number;
-        document.getElementById('checkoutSuccessBox').classList.remove('d-none');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Method-specific validation & gateway flow
+        if (selectedMethod === 'cod') {
+          if (totals.total > Number(cod.max_order_amount)) {
+            errBox.textContent = `Cash on Delivery is available up to ${ZyraHubUI.formatPrice(cod.max_order_amount)}. Please select Card, UPI, or Bank Transfer.`;
+            errBox.classList.remove('d-none');
+            return;
+          }
+          basePayload.payment_status = 'pending';
+          basePayload.payment_reference = 'COD-ON-DELIVERY';
+          await finalizeOrder(basePayload);
+          return;
+        }
+
+        if (selectedMethod === 'card') {
+          const holder = document.getElementById('cardHolderName').value.trim();
+          const digits = document.getElementById('cardNumber').value.replace(/\D/g, '');
+          const exp = document.getElementById('cardExpiry').value.trim();
+          const cvv = document.getElementById('cardCvv').value.trim();
+          if (!holder || digits.length < 15 || !/^(0[1-9]|1[0-2])\/\d{2}$/.test(exp) || cvv.length < 3) {
+            errBox.textContent = 'Please enter valid Cardholder Name, 16-digit Card Number, Expiry (MM/YY), and CVV.';
+            errBox.classList.remove('d-none');
+            return;
+          }
+          pendingOrderPayload = basePayload;
+          document.getElementById('gwSummaryLabel').textContent = `Card Payment (${cardBrandEl.textContent.replace('Card Type: ', '')})`;
+          document.getElementById('gwSummaryDetail').textContent = `•••• •••• •••• ${digits.slice(-4)} (${holder})`;
+          document.getElementById('gwSummaryAmount').textContent = ZyraHubUI.formatPrice(totals.total);
+          gwModal.show();
+          return;
+        }
+
+        if (selectedMethod === 'upi') {
+          const vpa = document.getElementById('customerUpiId').value.trim();
+          const manualUtr = document.getElementById('customerUpiRef').value.trim();
+          if (!vpa && !manualUtr) {
+            errBox.textContent = 'Please enter your UPI ID (e.g., name@okaxis) or your 12-digit UPI UTR reference.';
+            errBox.classList.remove('d-none');
+            return;
+          }
+          if (vpa && !/^[\w.-]+@[\w.-]+$/.test(vpa)) {
+            errBox.textContent = 'Invalid UPI ID format. Example: yourname@okhdfcbank';
+            errBox.classList.remove('d-none');
+            return;
+          }
+          basePayload.payment_reference = manualUtr || '';
+          pendingOrderPayload = basePayload;
+          document.getElementById('gwSummaryLabel').textContent = `UPI Collect to ${upi.upi_id}`;
+          document.getElementById('gwSummaryDetail').textContent = vpa || `UTR: ${manualUtr}`;
+          document.getElementById('gwSummaryAmount').textContent = ZyraHubUI.formatPrice(totals.total);
+          gwModal.show();
+          return;
+        }
+
+        if (selectedMethod === 'bank_transfer') {
+          const utr = document.getElementById('bankTransferUtr').value.trim();
+          const sender = document.getElementById('bankSenderName').value.trim();
+          if (utr.length < 6 || !sender) {
+            errBox.textContent = 'Please enter your Bank Transfer UTR / Reference Number (min 6 chars) and Sender Account Name.';
+            errBox.classList.remove('d-none');
+            return;
+          }
+          basePayload.payment_status = 'pending';
+          basePayload.payment_reference = `NEFT-${utr.toUpperCase()} (${sender})`;
+          await finalizeOrder(basePayload);
+        }
       });
 
       renderSummary();

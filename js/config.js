@@ -43,19 +43,20 @@
 
     // LocalStorage keys used in DEMO mode
     STORAGE_KEYS: {
-      PRODUCTS: 'zyrahub_demo_products_v3',
-      CATEGORIES: 'zyrahub_demo_categories_v3',
-      CART: 'zyrahub_demo_cart_v3',
-      WISHLIST: 'zyrahub_demo_wishlist_v3',
-      ORDERS: 'zyrahub_demo_orders_v3',
-      COUPONS: 'zyrahub_demo_coupons_v3',
-      MESSAGES: 'zyrahub_demo_messages_v3',
-      USERS: 'zyrahub_demo_users_v3',
-      CURRENT_USER: 'zyrahub_demo_current_user_v3',
-      LOGIN_LOGS: 'zyrahub_demo_login_logs_v3',
-      SEARCH_LOGS: 'zyrahub_demo_search_logs_v3',
-      CART_LOGS: 'zyrahub_demo_cart_logs_v3',
-      WISHLIST_LOGS: 'zyrahub_demo_wishlist_logs_v3'
+      PRODUCTS: 'zyrahub_demo_products_v4',
+      CATEGORIES: 'zyrahub_demo_categories_v4',
+      CART: 'zyrahub_demo_cart_v4',
+      WISHLIST: 'zyrahub_demo_wishlist_v4',
+      ORDERS: 'zyrahub_demo_orders_v4',
+      COUPONS: 'zyrahub_demo_coupons_v4',
+      MESSAGES: 'zyrahub_demo_messages_v4',
+      USERS: 'zyrahub_demo_users_v4',
+      CURRENT_USER: 'zyrahub_demo_current_user_v4',
+      LOGIN_LOGS: 'zyrahub_demo_login_logs_v4',
+      SEARCH_LOGS: 'zyrahub_demo_search_logs_v4',
+      CART_LOGS: 'zyrahub_demo_cart_logs_v4',
+      WISHLIST_LOGS: 'zyrahub_demo_wishlist_logs_v4',
+      PAYMENT_SETTINGS: 'zyrahub_demo_payment_settings_v4'
     }
   };
 })(window);
