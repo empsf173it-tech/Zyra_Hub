@@ -342,7 +342,7 @@
                   <div class="col-lg-4">
                     <label class="form-label small fw-semibold">Product Image <span class="text-muted">(main_image_url)</span></label>
                     <div class="upload-preview-box mb-3" id="imagePreviewBox">
-                      <img id="pImagePreview" src="assets/images/fashion-sneakers.svg" alt="Preview">
+                      <img id="pImagePreview" src="assets/images/fashion-sneakers.jpg" alt="Preview" style="width:100%;height:190px;object-fit:cover;border-radius:12px;">
                       <small class="text-muted mt-2">Preview shown on storefront cards</small>
                     </div>
 
@@ -354,24 +354,27 @@
 
                     <div class="mb-3">
                       <label class="form-label small fw-semibold">Or Enter Image URL / Preset</label>
-                      <input type="text" class="form-control form-control-sm mb-2" id="pImageUrl" value="assets/images/fashion-sneakers.svg">
+                      <input type="text" class="form-control form-control-sm mb-2" id="pImageUrl" value="assets/images/fashion-sneakers.jpg">
                       <select class="form-select form-select-sm" id="pImagePreset">
-                        <option value="">-- Pick a Multi-Category Demo Image --</option>
-                        <option value="assets/images/fashion-sneakers.svg">Fashion: Sneakers</option>
-                        <option value="assets/images/fashion-jacket.svg">Fashion: Bomber Jacket</option>
-                        <option value="assets/images/home-espresso.svg">Home &amp; Kitchen: Espresso Maker</option>
-                        <option value="assets/images/home-lamp.svg">Home &amp; Kitchen: Brass Table Lamp</option>
-                        <option value="assets/images/beauty-skincare.svg">Beauty: Skincare Ritual Set</option>
-                        <option value="assets/images/sports-backpack.svg">Sports: Gym &amp; Travel Backpack</option>
-                        <option value="assets/images/books-bundle.svg">Books &amp; Stationery: Journal Bundle</option>
-                        <option value="assets/images/smartwatch-ultra.svg">Watches: Titanium Smartwatch</option>
-                        <option value="assets/images/gaming-console.svg">Toys &amp; Gaming: Console</option>
+                        <option value="">-- Pick a Real Product Photo --</option>
+                        <option value="assets/images/fashion-sneakers.jpg">Fashion: Sneakers</option>
+                        <option value="assets/images/fashion-jacket.jpg">Fashion: Bomber Jacket</option>
+                        <option value="assets/images/home-espresso.jpg">Home &amp; Kitchen: Espresso Maker</option>
+                        <option value="assets/images/home-lamp.jpg">Home &amp; Kitchen: Brass Table Lamp</option>
+                        <option value="assets/images/beauty-skincare.jpg">Beauty: Skincare Ritual Set</option>
+                        <option value="assets/images/sports-backpack.jpg">Sports: Gym &amp; Travel Backpack</option>
+                        <option value="assets/images/books-bundle.jpg">Books &amp; Stationery: Journal Bundle</option>
+                        <option value="assets/images/smartwatch-ultra.jpg">Watches: Titanium Smartwatch</option>
+                        <option value="assets/images/gaming-console.jpg">Toys &amp; Gaming: Console</option>
                         <option value="assets/images/laptop-pro.jpg">Electronics: Laptop Ultrabook</option>
                         <option value="assets/images/smartphone-flagship.jpg">Electronics: Smartphone</option>
-                        <option value="assets/images/headphones-anc.svg">Electronics: Wireless Headphones</option>
-                        <option value="assets/images/grocery-basmati-rice.svg">Groceries: Organic Basmati Rice (5 kg)</option>
-                        <option value="assets/images/grocery-olive-oil.svg">Groceries: Extra Virgin Olive Oil &amp; Spices</option>
-                        <option value="assets/images/grocery-coffee-honey.svg">Groceries: Arabica Coffee &amp; Raw Honey</option>
+                        <option value="assets/images/tablet-pro.jpg">Electronics: Tablet Pro</option>
+                        <option value="assets/images/headphones-anc.jpg">Electronics: Wireless Headphones</option>
+                        <option value="assets/images/speaker-smart.jpg">Electronics: Smart Speaker</option>
+                        <option value="assets/images/grocery-basmati-rice.jpg">Groceries: Organic Basmati Rice (5 kg)</option>
+                        <option value="assets/images/grocery-olive-oil.jpg">Groceries: Extra Virgin Olive Oil</option>
+                        <option value="assets/images/grocery-coffee-honey.jpg">Groceries: Arabica Coffee &amp; Raw Honey</option>
+                        <option value="assets/images/grocery-spices-box.jpg">Groceries: Organic Indian Spice Box</option>
                       </select>
                     </div>
 
@@ -976,7 +979,7 @@
             <tr>
               <td class="ps-3">
                 <div class="d-flex align-items-center gap-3">
-                  <img src="${ZyraHubUI.escapeHtml(p.main_image_url)}" alt="" style="width:44px;height:44px;object-fit:contain;background:#f7f8fa;border-radius:8px;padding:4px;">
+                  <img src="${ZyraHubUI.escapeHtml(p.main_image_url)}" alt="" style="width:44px;height:44px;object-fit:cover;background:#f7f8fa;border-radius:8px;">
                   <div>
                     <a href="product.html?id=${p.id}" class="fw-bold d-block">${ZyraHubUI.escapeHtml(p.name)}</a>
                     <small class="text-muted">${ZyraHubUI.escapeHtml(p.brand || '')}</small>
@@ -1313,8 +1316,8 @@
         document.getElementById('formHeadingTitle').textContent = 'Upload New Product for Sale';
         document.getElementById('saveProductBtn').innerHTML = '<i class="fa-solid fa-cloud-arrow-up me-2"></i>Publish Product to Marketplace';
         document.getElementById('cancelEditBtn').classList.add('d-none');
-        urlInput.value = 'assets/images/fashion-sneakers.svg';
-        previewImg.src = 'assets/images/fashion-sneakers.svg';
+        urlInput.value = 'assets/images/fashion-sneakers.jpg';
+        previewImg.src = 'assets/images/fashion-sneakers.jpg';
         document.getElementById('specRowsContainer').innerHTML = '';
         addSpecRow('Return Policy', '30-Day Hassle-Free Return');
       }
@@ -1337,7 +1340,7 @@
         document.getElementById('pActive').checked = Number(p.is_active) === 1;
         document.getElementById('pShortDesc').value = p.short_description || '';
         document.getElementById('pFullDesc').value = p.full_description || '';
-        urlInput.value = p.main_image_url || 'assets/images/fashion-sneakers.svg';
+        urlInput.value = p.main_image_url || 'assets/images/fashion-sneakers.jpg';
         previewImg.src = urlInput.value;
 
         document.getElementById('specRowsContainer').innerHTML = '';
@@ -1383,7 +1386,7 @@
           is_active: document.getElementById('pActive').checked,
           short_description: document.getElementById('pShortDesc').value,
           full_description: document.getElementById('pFullDesc').value,
-          main_image_url: urlInput.value.trim() || 'assets/images/fashion-sneakers.svg',
+          main_image_url: urlInput.value.trim() || 'assets/images/fashion-sneakers.jpg',
           specifications: specs
         };
 

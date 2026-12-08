@@ -97,7 +97,7 @@
           <div class="product-img-wrap">
             ${ribbonHtml}
             <img src="${this.escapeHtml(product.main_image_url)}" alt="${this.escapeHtml(product.name)}" loading="lazy"
-                 onerror="this.src='assets/images/fashion-sneakers.svg'">
+                 onerror="this.src='assets/images/fashion-sneakers.jpg'">
             <div class="product-quick-overlay">
               <button type="button" class="quick-circle-btn" title="Quick View" onclick="ZyraHubUI.openQuickView(${product.id})">
                 <i class="fa-solid fa-eye"></i>
@@ -496,7 +496,7 @@
           <div class="d-flex align-items-center gap-3 pb-3 mb-3 border-bottom">
             <img src="${this.escapeHtml(item.main_image_url)}" alt="${this.escapeHtml(item.name)}"
                  style="width:62px;height:62px;object-fit:contain;background:#f7f8fa;border-radius:8px;padding:6px;"
-                 onerror="this.src='assets/images/fashion-sneakers.svg'">
+                 onerror="this.src='assets/images/fashion-sneakers.jpg'">
             <div class="flex-grow-1 min-w-0">
               <a href="product.html?id=${item.product_id}" class="fw-semibold small d-block text-truncate">${this.escapeHtml(item.name)}</a>
               <div class="text-brand fw-bold small">${this.formatPrice(item.unit_price)}</div>
@@ -569,7 +569,7 @@
             <div class="bg-brand-surface rounded-3 p-4 text-center">
               <img src="${this.escapeHtml(product.main_image_url)}" alt="${this.escapeHtml(product.name)}"
                    class="img-fluid" style="max-height:240px;object-fit:contain;"
-                   onerror="this.src='assets/images/fashion-sneakers.svg'">
+                   onerror="this.src='assets/images/fashion-sneakers.jpg'">
             </div>
           </div>
           <div class="col-md-7">
