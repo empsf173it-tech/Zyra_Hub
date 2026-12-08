@@ -50,11 +50,11 @@
       merchant_label: 'ZyraHub Secure Checkout'
     },
 
-    // 4. Cash on Delivery Settings
+    // 4. Cash on Delivery Settings (in INR)
     cod_settings: {
       extra_fee: 0,
-      max_order_amount: 2500,
-      instructions: 'Pay by cash or UPI to the delivery partner upon receiving your package.'
+      max_order_amount: 50000,
+      instructions: 'Pay by cash or UPI to the delivery partner upon receiving your package anywhere in India.'
     }
   };
 })(window);

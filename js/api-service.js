@@ -741,9 +741,9 @@
       ensureDemoSeeded();
       const coupons = readStore(cfg.STORAGE_KEYS.COUPONS, mock.coupons);
       const found = coupons.find(c => c.code.toUpperCase() === String(code || '').trim().toUpperCase() && Number(c.is_active) === 1);
-      if (!found) throw new Error('Invalid or expired coupon code. Try ZYRA10 or SAVE50.');
+      if (!found) throw new Error('Invalid or expired coupon code. Try ZYRA10 or SAVE500.');
       if (Number(subtotal) < Number(found.min_order_amount)) {
-        throw new Error(`Minimum order of $${found.min_order_amount} required for ${found.code}.`);
+        throw new Error(`Minimum order of ₹${Number(found.min_order_amount).toLocaleString('en-IN')} required for ${found.code}.`);
       }
       const discount = found.discount_type === 'percentage'
         ? (Number(subtotal) * Number(found.discount_value)) / 100

@@ -132,7 +132,7 @@ app.post('/api/coupons/validate', async (req, res, next) => {
     if (!rows.length) return res.status(404).json({ error: 'Invalid or expired coupon code' });
     const coupon = rows[0];
     if (Number(subtotal) < Number(coupon.min_order_amount)) {
-      return res.status(400).json({ error: `Minimum order of $${coupon.min_order_amount} required.` });
+      return res.status(400).json({ error: `Minimum order of ₹${coupon.min_order_amount} required.` });
     }
     const discount = coupon.discount_type === 'percentage'
       ? (Number(subtotal) * Number(coupon.discount_value)) / 100

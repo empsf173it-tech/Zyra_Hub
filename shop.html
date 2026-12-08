@@ -44,9 +44,9 @@
               <h5 class="fw-bold mb-3 pb-2 border-bottom">Filter by Price</h5>
               <label for="shopPriceRange" class="form-label d-flex justify-content-between small fw-semibold">
                 <span>Max Price</span>
-                <span class="text-brand" id="shopPriceValue">$2,000</span>
+                <span class="text-brand" id="shopPriceValue">₹1,50,000</span>
               </label>
-              <input type="range" class="form-range" id="shopPriceRange" min="25" max="2000" step="25" value="2000">
+              <input type="range" class="form-range" id="shopPriceRange" min="500" max="150000" step="500" value="150000">
             </div>
           </div>
 
@@ -137,7 +137,7 @@
         category_id: params.get('category') || 'all',
         search: params.get('search') || '',
         brand: 'all',
-        maxPrice: 2000,
+        maxPrice: 150000,
         sort: params.get('sort') || 'default',
         viewMode: 'grid'
       };
@@ -286,12 +286,12 @@
         state.category_id = 'all';
         state.search = '';
         state.brand = 'all';
-        state.maxPrice = 2000;
+        state.maxPrice = 150000;
         state.sort = 'default';
         searchEl.value = '';
         brandEl.value = 'all';
-        priceRangeEl.value = 2000;
-        priceValEl.textContent = '$2,000.00';
+        priceRangeEl.value = 150000;
+        priceValEl.textContent = '₹1,50,000.00';
         sortEl.value = 'default';
         renderCategorySidebar();
         renderCatalog();

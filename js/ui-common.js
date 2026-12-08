@@ -231,7 +231,7 @@
                     </a>
                     <button type="button" class="header-action-btn" data-bs-toggle="offcanvas" data-bs-target="#nmCartDrawer" title="Shopping Cart">
                       <i class="fa-solid fa-cart-shopping text-brand"></i>
-                      <span class="d-none d-sm-inline" id="headerCartTotal">$0.00</span>
+                      <span class="d-none d-sm-inline" id="headerCartTotal">₹0.00</span>
                       <span class="header-action-badge" id="headerCartCount">0</span>
                     </button>
                   </div>
@@ -415,7 +415,7 @@
               <div class="border-top p-3 bg-light">
                 <div class="d-flex justify-content-between mb-2">
                   <span class="text-muted">Subtotal</span>
-                  <strong id="cartDrawerSubtotal" class="fs-5 text-brand">$0.00</strong>
+                  <strong id="cartDrawerSubtotal" class="fs-5 text-brand">₹0.00</strong>
                 </div>
                 <p class="small text-muted mb-3">Free shipping on orders over ${this.formatPrice(cfg.FREE_SHIPPING_THRESHOLD)}.</p>
                 <div class="d-grid gap-2">

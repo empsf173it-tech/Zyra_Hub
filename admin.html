@@ -149,7 +149,7 @@
               <i class="fa-solid fa-bag-shopping text-success"></i>
             </div>
             <div class="fs-4 fw-bold" id="statOrderedItems">0</div>
-            <div class="small text-muted" id="statRevenueSub">$0.00 sales</div>
+            <div class="small text-muted" id="statRevenueSub">₹0.00 sales</div>
           </div>
         </div>
         <div class="col-6 col-md-4 col-xl-2">
@@ -275,16 +275,16 @@
                       </div>
 
                       <div class="col-md-4">
-                        <label class="form-label small fw-semibold">Regular Price ($) * <span class="text-muted">(regular_price)</span></label>
-                        <input type="number" step="0.01" min="0" class="form-control" id="pRegularPrice" required placeholder="149.00">
+                        <label class="form-label small fw-semibold">Regular Price (₹) * <span class="text-muted">(regular_price)</span></label>
+                        <input type="number" step="0.01" min="0" class="form-control" id="pRegularPrice" required placeholder="1499.00">
                       </div>
                       <div class="col-md-4">
-                        <label class="form-label small fw-semibold">Sale Price ($) <span class="text-muted">(sale_price)</span></label>
-                        <input type="number" step="0.01" min="0" class="form-control" id="pSalePrice" placeholder="119.00">
+                        <label class="form-label small fw-semibold">Sale Price (₹) <span class="text-muted">(sale_price)</span></label>
+                        <input type="number" step="0.01" min="0" class="form-control" id="pSalePrice" placeholder="1199.00">
                       </div>
                       <div class="col-md-4">
-                        <label class="form-label small fw-semibold">Cost Price ($) <span class="text-muted">(cost_price)</span></label>
-                        <input type="number" step="0.01" min="0" class="form-control" id="pCostPrice" placeholder="Internal cost">
+                        <label class="form-label small fw-semibold">Cost Price (₹) <span class="text-muted">(cost_price)</span></label>
+                        <input type="number" step="0.01" min="0" class="form-control" id="pCostPrice" placeholder="Internal cost in ₹">
                       </div>
 
                       <div class="col-md-4">
@@ -747,8 +747,8 @@
                         <input type="text" class="form-control" id="cfgGwKey" placeholder="rzp_test_... or pk_test_...">
                       </div>
                       <div class="col-md-4">
-                        <label class="form-label small fw-semibold">COD Max Limit ($)</label>
-                        <input type="number" class="form-control" id="cfgCodMax" min="0" step="50">
+                        <label class="form-label small fw-semibold">COD Max Limit (₹)</label>
+                        <input type="number" class="form-control" id="cfgCodMax" min="0" step="500">
                       </div>
                     </div>
                   </div>
@@ -1183,9 +1183,9 @@
               'SKU': c.product_sku,
               'Product Name': c.product_name,
               'Department': c.category_name,
-              'Unit Price ($)': Number(c.unit_price) || 0,
+              'Unit Price (₹)': Number(c.unit_price) || 0,
               'Quantity': Number(c.quantity) || 1,
-              'Line Total ($)': Number(c.line_total) || 0,
+              'Line Total (₹)': Number(c.line_total) || 0,
               'Cart Status': c.cart_status,
               'Added At': fmtDateTime(c.added_at)
             }))
@@ -1202,10 +1202,11 @@
               'SKU': r.product_sku,
               'Product Name': r.product_name,
               'Department': r.category_name,
-              'Unit Price ($)': Number(r.unit_price) || 0,
+              'Unit Price (₹)': Number(r.unit_price) || 0,
               'Quantity': Number(r.quantity) || 1,
-              'Line Total ($)': Number(r.line_total) || 0,
+              'Line Total (₹)': Number(r.line_total) || 0,
               'Payment Method': (r.payment_method || '').toUpperCase(),
+              'Payment Ref / UTR': r.payment_reference || '—',
               'Payment Status': r.payment_status,
               'Order Status': r.order_status,
               'Ordered At': fmtDateTime(r.ordered_at)
@@ -1235,7 +1236,7 @@
               'SKU': w.product_sku,
               'Product Name': w.product_name,
               'Department': w.category_name,
-              'Price ($)': Number(w.unit_price) || 0,
+              'Price (₹)': Number(w.unit_price) || 0,
               'Saved At': fmtDateTime(w.saved_at)
             }))
           },
@@ -1261,9 +1262,9 @@
               'Product Name': p.name,
               'Brand': p.brand || '',
               'Department': p.category_name,
-              'Regular Price ($)': Number(p.regular_price) || 0,
-              'Sale Price ($)': p.sale_price ? Number(p.sale_price) : '',
-              'Cost Price ($)': p.cost_price ? Number(p.cost_price) : '',
+              'Regular Price (₹)': Number(p.regular_price) || 0,
+              'Sale Price (₹)': p.sale_price ? Number(p.sale_price) : '',
+              'Cost Price (₹)': p.cost_price ? Number(p.cost_price) : '',
               'Stock Qty': Number(p.stock_quantity) || 0,
               'Status': Number(p.is_active) ? 'Published' : 'Draft'
             }))
