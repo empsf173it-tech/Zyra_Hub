@@ -42,10 +42,14 @@
   }
 
   // Zero-dependency Excel XML Spreadsheet fallback (multi-sheet supported by MS Excel!)
-  function downloadXmlExcelFallback(sheets, baseFileName) {
+  function downloadXmlExcelFallback(sheets, baseFileName, options) {
+    const opts = options || {};
+    const emptyMsg = opts.emptyMessage || 'No records available yet';
+    const suffix = opts.fileSuffix ? `_${opts.fileSuffix}` : `-${formatDateStamp()}`;
+
     const worksheetsXml = sheets.map(s => {
       const sheetName = xmlEscape(sanitizeSheetName(s.name));
-      const rows = s.rows && s.rows.length ? s.rows : [{ Info: 'No records available yet' }];
+      const rows = s.rows && s.rows.length ? s.rows : [{ Info: s.emptyMessage || emptyMsg }];
       const headers = Object.keys(rows[0]);
 
       const headerCells = headers.map(h =>
@@ -86,7 +90,7 @@
     const blob = new Blob([workbookXml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = `${baseFileName}-${formatDateStamp()}.xls`;
+    link.download = `${baseFileName}${suffix}.xls`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -95,30 +99,34 @@
   const ZyraHubExcel = {
     /**
      * Download one or multiple sheets as an Excel workbook (.xlsx)
-     * @param {Array<{name: string, rows: Array<Object>}>} sheets
+     * @param {Array<{name: string, rows: Array<Object>, emptyMessage?: string}>} sheets
      * @param {string} baseFileName
+     * @param {{fileSuffix?: string, emptyMessage?: string}} [options]
      */
-    downloadWorkbook(sheets, baseFileName) {
+    downloadWorkbook(sheets, baseFileName, options) {
       const safeBase = baseFileName || 'ZyraHub-Report';
+      const opts = options || {};
+      const emptyMsg = opts.emptyMessage || 'No records available yet';
+      const suffix = opts.fileSuffix ? `_${opts.fileSuffix}` : `-${formatDateStamp()}`;
 
       if (typeof global.XLSX !== 'undefined' && global.XLSX.utils) {
         const wb = global.XLSX.utils.book_new();
         sheets.forEach(s => {
-          const data = s.rows && s.rows.length ? s.rows : [{ Status: 'No records available yet' }];
+          const data = s.rows && s.rows.length ? s.rows : [{ Status: s.emptyMessage || emptyMsg }];
           const ws = global.XLSX.utils.json_to_sheet(data);
           ws['!cols'] = autoFitColumns(data);
           global.XLSX.utils.book_append_sheet(wb, ws, sanitizeSheetName(s.name));
         });
-        global.XLSX.writeFile(wb, `${safeBase}-${formatDateStamp()}.xlsx`);
+        global.XLSX.writeFile(wb, `${safeBase}${suffix}.xlsx`);
         return 'xlsx';
       }
 
-      downloadXmlExcelFallback(sheets, safeBase);
+      downloadXmlExcelFallback(sheets, safeBase, opts);
       return 'xls';
     },
 
-    downloadSingleSheet(sheetName, rows, baseFileName) {
-      return this.downloadWorkbook([{ name: sheetName, rows }], baseFileName || sheetName);
+    downloadSingleSheet(sheetName, rows, baseFileName, options) {
+      return this.downloadWorkbook([{ name: sheetName, rows }], baseFileName || sheetName, options);
     }
   };
 

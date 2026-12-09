@@ -32,6 +32,12 @@ img {
   height: auto;
 }
 
+.img-fluid {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 h1, h2, h3, h4, h5, h6 {
   margin-top: 0;
   margin-bottom: 0.5rem;
@@ -108,7 +114,9 @@ code {
 .col-12 { flex: 0 0 auto; width: 100%; }
 
 @media (min-width: 576px) {
+  .col-sm-4 { flex: 0 0 auto; width: 33.333333%; }
   .col-sm-6 { flex: 0 0 auto; width: 50%; }
+  .col-sm-12 { flex: 0 0 auto; width: 100%; }
 }
 
 @media (min-width: 768px) {
@@ -118,6 +126,7 @@ code {
   .col-md-6 { flex: 0 0 auto; width: 50%; }
   .col-md-7 { flex: 0 0 auto; width: 58.333333%; }
   .col-md-8 { flex: 0 0 auto; width: 66.666667%; }
+  .col-md-12 { flex: 0 0 auto; width: 100%; }
 }
 
 @media (min-width: 992px) {
@@ -129,6 +138,7 @@ code {
   .col-lg-7 { flex: 0 0 auto; width: 58.333333%; }
   .col-lg-8 { flex: 0 0 auto; width: 66.666667%; }
   .col-lg-9 { flex: 0 0 auto; width: 75%; }
+  .col-lg-12 { flex: 0 0 auto; width: 100%; }
 }
 
 @media (min-width: 1200px) {
@@ -136,6 +146,7 @@ code {
   .col-xl-2 { flex: 0 0 auto; width: 16.666667%; }
   .col-xl-3 { flex: 0 0 auto; width: 25%; }
   .col-xl-4 { flex: 0 0 auto; width: 33.333333%; }
+  .col-xl-6 { flex: 0 0 auto; width: 50%; }
 }
 
 /* ---------- Display, Flex & Positioning Utilities ---------- */
@@ -148,6 +159,7 @@ code {
 
 .flex-column { flex-direction: column !important; }
 .flex-wrap { flex-wrap: wrap !important; }
+.flex-nowrap { flex-wrap: nowrap !important; }
 .flex-grow-1 { flex-grow: 1 !important; }
 .flex-shrink-0 { flex-shrink: 0 !important; }
 .align-items-start { align-items: flex-start !important; }
@@ -175,6 +187,10 @@ code {
 .overflow-auto { overflow: auto !important; }
 .sticky-top { position: sticky; top: 0; z-index: 1010; }
 .cursor-pointer { cursor: pointer; }
+.align-middle { vertical-align: middle !important; }
+.form-check-label { cursor: pointer; }
+.list-group-flush .list-group-item { border-radius: 0; border-left: 0; border-right: 0; }
+.modal-dialog-centered { display: flex; align-items: center; min-height: calc(100% - 2.5rem); }
 
 /* ---------- Spacing Utilities ---------- */
 .m-0 { margin: 0 !important; }
@@ -237,6 +253,7 @@ code {
 }
 
 @media (min-width: 992px) {
+  .g-lg-5 { --bs-gutter-x: 2.25rem; --bs-gutter-y: 2.25rem; }
   .d-lg-block { display: block !important; }
   .d-lg-none { display: none !important; }
   .order-lg-2 { order: 2 !important; }
@@ -252,6 +269,7 @@ code {
 }
 
 /* ---------- Typography, Color & Border Utilities ---------- */
+.text-start { text-align: left !important; }
 .text-center { text-align: center !important; }
 .text-end { text-align: right !important; }
 .text-uppercase { text-transform: uppercase !important; }
@@ -318,20 +336,30 @@ code {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 0.45rem;
   font-weight: 600;
   font-size: 0.92rem;
-  line-height: 1.4;
+  line-height: 1.25;
+  min-height: 42px;
   text-align: center;
   text-decoration: none;
   vertical-align: middle;
+  white-space: nowrap;
   cursor: pointer;
   user-select: none;
   border: 1.5px solid transparent;
-  padding: 0.5rem 1.05rem;
+  padding: 0.52rem 1.15rem;
   border-radius: 8px;
   background-color: transparent;
   transition: all 0.2s ease;
+}
+
+.btn > i,
+.btn > svg,
+.btn > .nm-svg-icon {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  flex-shrink: 0;
 }
 
 .btn:disabled, .btn.disabled {
@@ -340,8 +368,32 @@ code {
 }
 
 .btn-sm {
-  padding: 0.34rem 0.78rem;
+  padding: 0.38rem 0.9rem;
   font-size: 0.84rem;
+  min-height: 36px;
+}
+
+.btn-lg {
+  padding: 0.68rem 1.6rem;
+  font-size: 0.98rem;
+  min-height: 48px;
+}
+
+.btn-icon-circle {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  flex-shrink: 0;
+}
+
+.btn-icon-circle.btn-sm {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
 }
 
 .btn-light { background: #f8f9fa; border-color: #dee2e6; color: #212529; }
@@ -364,6 +416,11 @@ code {
 .btn-group > .btn { border-radius: 0; }
 .btn-group > .btn:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
 .btn-group > .btn:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+.btn-group-sm > .btn {
+  padding: 0.36rem 0.75rem;
+  font-size: 0.84rem;
+  min-height: 36px;
+}
 
 .btn-close {
   width: 28px;
@@ -822,6 +879,12 @@ code {
   border-radius: 0;
 }
 
+.input-group > .btn {
+  min-height: 0;
+  border-radius: 0;
+  flex-shrink: 0;
+}
+
 .input-group > :first-child {
   border-top-left-radius: 8px;
   border-bottom-left-radius: 8px;
@@ -843,8 +906,9 @@ code {
 
 .input-group-sm > .btn,
 .input-group-sm > .form-control {
-  padding: 0.28rem 0.55rem;
+  padding: 0.28rem 0.6rem;
   font-size: 0.84rem;
+  min-height: 34px;
 }
 
 /* ---------- Offcanvas Drawer (Hidden by Default!) ---------- */

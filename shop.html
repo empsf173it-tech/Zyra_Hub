@@ -67,8 +67,8 @@
         <!-- Main Product Catalog -->
         <div class="col-lg-9">
           <div
-            class="bg-brand-surface border rounded-4 p-3 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
-            <div class="d-flex align-items-center gap-2 flex-grow-1" style="max-width: 340px;">
+            class="shop-toolbar bg-brand-surface border rounded-4 p-3 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="shop-toolbar-search d-flex align-items-center gap-2 flex-grow-1" style="max-width: 340px;">
               <div class="input-group">
                 <span class="input-group-text bg-white border-end-0"><i
                     class="fa-solid fa-magnifying-glass text-muted"></i></span>
@@ -76,7 +76,7 @@
                   placeholder="Filter by keyword, brand, or SKU...">
               </div>
             </div>
-            <div class="d-flex align-items-center gap-3">
+            <div class="shop-toolbar-controls d-flex align-items-center gap-3">
               <span class="small text-muted" id="shopResultCount">0 products</span>
               <select class="form-select form-select-sm w-auto" id="shopSortSelect">
                 <option value="default">Sort: Default</option>
@@ -227,7 +227,7 @@
                 <td>
                   <div class="d-flex align-items-center gap-3">
                     <img src="${ZyraHubUI.escapeHtml(p.main_image_url)}" alt="${ZyraHubUI.escapeHtml(p.name)}"
-                         style="width:52px;height:52px;object-fit:contain;background:#f7f8fa;border-radius:8px;padding:4px;">
+                         class="thumb-cover-sm" onerror="this.src='assets/images/fashion-sneakers.jpg'">
                     <div>
                       <a href="product.html?id=${p.id}" class="fw-bold d-block">${ZyraHubUI.escapeHtml(p.name)}</a>
                       <small class="text-muted">${ZyraHubUI.escapeHtml(p.brand || '')}</small>
@@ -239,9 +239,9 @@
                 <td class="text-muted">${ZyraHubUI.formatPrice(p.regular_price)}</td>
                 <td class="fw-bold text-brand">${ZyraHubUI.formatPrice(eff)}</td>
                 <td>${Number(p.stock_quantity) > 0 ? `<span class="badge bg-success-subtle text-success">${p.stock_quantity} in stock</span>` : '<span class="badge bg-danger">Out of stock</span>'}</td>
-                <td class="text-end">
+                <td class="text-end text-nowrap">
                   <button class="btn btn-brand btn-sm rounded-pill px-3" onclick="ZyraHubUI.handleAddToCart(${p.id})" ${Number(p.stock_quantity) <= 0 ? 'disabled' : ''}>
-                    <i class="fa-solid fa-cart-plus me-1"></i>Add
+                    <i class="fa-solid fa-cart-plus"></i> Add
                   </button>
                 </td>
               </tr>

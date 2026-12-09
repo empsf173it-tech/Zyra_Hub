@@ -28,29 +28,29 @@
   <section class="pb-5">
     <div class="container">
       <!-- Order Confirmation Receipt -->
-      <div id="checkoutSuccessBox" class="card border-0 shadow-sm rounded-4 p-5 text-center d-none">
+      <div id="checkoutSuccessBox" class="card border-0 shadow-sm rounded-4 p-4 p-md-5 text-center d-none">
         <div class="text-success mb-3"><i class="fa-solid fa-circle-check fa-4x"></i></div>
         <h2 class="fw-bold mb-2">Order Confirmed &amp; Payment Recorded!</h2>
         <p class="text-muted mb-3">Thank you for shopping with ZyraHub. Your order and payment details have been saved cleanly.</p>
-        <div class="d-inline-block bg-brand-surface border rounded-4 px-4 py-3 mb-4 text-start" style="min-width: 300px;">
-          <div class="d-flex justify-content-between gap-4 mb-1 small">
+        <div class="checkout-receipt-box bg-brand-surface border rounded-4 px-4 py-3 text-start">
+          <div class="d-flex justify-content-between gap-3 mb-2 small flex-wrap">
             <span class="text-muted">Order Number</span>
             <strong class="text-brand" id="confirmedOrderNo">ZYR-2026-1001</strong>
           </div>
-          <div class="d-flex justify-content-between gap-4 mb-1 small">
+          <div class="d-flex justify-content-between gap-3 mb-2 small flex-wrap">
             <span class="text-muted">Payment Method</span>
             <strong id="confirmedPayMethod" class="text-uppercase">CARD</strong>
           </div>
-          <div class="d-flex justify-content-between gap-4 mb-1 small">
+          <div class="d-flex justify-content-between gap-3 mb-2 small flex-wrap">
             <span class="text-muted">Payment Status</span>
             <span id="confirmedPayStatus" class="badge bg-success">PAID</span>
           </div>
-          <div class="d-flex justify-content-between gap-4 small">
+          <div class="d-flex justify-content-between gap-3 small flex-wrap">
             <span class="text-muted">Transaction / UTR Ref</span>
             <code id="confirmedPayRef">TXN-000000</code>
           </div>
         </div>
-        <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <div class="cta-row cta-row-stack justify-content-center">
           <a href="shop.html" class="btn btn-brand rounded-pill px-4">Continue Shopping</a>
           <a href="admin.html#orders-tab" class="btn btn-outline-secondary rounded-pill px-4">View in Seller Orders</a>
         </div>
@@ -218,7 +218,7 @@
 
                 <!-- PANEL 3: UPI / INSTANT WALLET -->
                 <div class="payment-panel-box d-none" id="panel-upi">
-                  <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+                  <div class="upi-panel-layout d-flex flex-wrap gap-3 align-items-center mb-3">
                     <div class="upi-qr-box" title="Scan with any UPI App">
                       <svg viewBox="0 0 100 100" width="104" height="104" aria-label="Merchant UPI QR">
                         <rect width="100" height="100" fill="#ffffff"/>
@@ -324,7 +324,7 @@
 
           <!-- Order Summary Column -->
           <div class="col-lg-5">
-            <div class="card border rounded-4 shadow-sm bg-brand-surface sticky-top" style="top: 84px;">
+            <div class="checkout-summary-card card border rounded-4 shadow-sm bg-brand-surface sticky-top" style="top: 84px;">
               <div class="card-body p-4">
                 <h4 class="fw-bold mb-4 pb-2 border-bottom">Your Order</h4>
                 <div id="checkoutItemsList" class="mb-3"></div>
@@ -617,12 +617,16 @@
 
         submitBtn.disabled = false;
         listEl.innerHTML = cart.map(item => `
-          <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
-            <div class="small">
-              <strong>${ZyraHubUI.escapeHtml(item.name)}</strong>
-              <div class="text-muted">Qty: ${item.quantity} × ${ZyraHubUI.formatPrice(item.unit_price)}</div>
+          <div class="d-flex justify-content-between align-items-center gap-3 mb-2 pb-2 border-bottom">
+            <div class="d-flex align-items-center gap-2 min-w-0">
+              <img src="${ZyraHubUI.escapeHtml(item.main_image_url || 'assets/images/fashion-sneakers.jpg')}" alt="${ZyraHubUI.escapeHtml(item.name)}"
+                   class="thumb-cover-sm" onerror="this.src='assets/images/fashion-sneakers.jpg'">
+              <div class="small min-w-0">
+                <strong class="d-block text-truncate">${ZyraHubUI.escapeHtml(item.name)}</strong>
+                <div class="text-muted">Qty: ${item.quantity} × ${ZyraHubUI.formatPrice(item.unit_price)}</div>
+              </div>
             </div>
-            <span class="fw-semibold small">${ZyraHubUI.formatPrice(item.unit_price * item.quantity)}</span>
+            <span class="fw-semibold small text-nowrap">${ZyraHubUI.formatPrice(item.unit_price * item.quantity)}</span>
           </div>
         `).join('');
 

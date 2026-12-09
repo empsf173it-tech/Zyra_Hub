@@ -123,12 +123,12 @@
               <span class="text-muted ms-1">(${product.rating_count || 0})</span>
             </div>
             <div class="product-card-footer">
-              <button type="button" class="btn btn-brand btn-sm rounded-pill flex-grow-1"
+              <button type="button" class="btn btn-brand btn-sm rounded-pill btn-card-cta"
                       ${Number(product.stock_quantity) <= 0 ? 'disabled' : ''}
                       onclick="ZyraHubUI.handleAddToCart(${product.id})">
-                <i class="fa-solid fa-cart-plus me-1"></i> Add To Cart
+                <i class="fa-solid fa-cart-plus"></i> Add To Cart
               </button>
-              <button type="button" class="btn btn-light btn-sm rounded-circle border"
+              <button type="button" class="btn btn-light btn-sm border btn-card-wish"
                       title="Save to Wishlist" onclick="ZyraHubUI.handleToggleWishlist(${product.id}, this)">
                 <i class="fa-${isWished ? 'solid text-danger' : 'regular'} fa-heart"></i>
               </button>
@@ -272,6 +272,14 @@
                   <li class="nav-item"><a class="nav-link ${isActive('checkout')}" href="checkout.html">Checkout</a></li>
                   <li class="nav-item"><a class="nav-link ${isActive('contact')}" href="contact.html">Contact</a></li>
                 </ul>
+                <div class="nm-mobile-nav-extras d-lg-none">
+                  <a href="admin.html" class="btn btn-outline-light btn-sm rounded-pill">
+                    <i class="fa-solid fa-chart-line"></i> Seller Portal
+                  </a>
+                  <a href="auth.html" class="btn btn-light btn-sm rounded-pill text-brand">
+                    <i class="fa-regular fa-user"></i> ${currentUser ? this.escapeHtml(currentUser.full_name.split(' ')[0]) : 'Sign In / Register'}
+                  </a>
+                </div>
                 <a href="tel:+01234567890" class="nav-phone-cta d-none d-xl-inline-flex">
                   <i class="fa-solid fa-mobile-screen-button"></i> ${cfg.STORE_CONTACT.phone}
                 </a>
@@ -495,7 +503,7 @@
         return `
           <div class="d-flex align-items-center gap-3 pb-3 mb-3 border-bottom">
             <img src="${this.escapeHtml(item.main_image_url)}" alt="${this.escapeHtml(item.name)}"
-                 style="width:62px;height:62px;object-fit:contain;background:#f7f8fa;border-radius:8px;padding:6px;"
+                 class="thumb-cover-md"
                  onerror="this.src='assets/images/fashion-sneakers.jpg'">
             <div class="flex-grow-1 min-w-0">
               <a href="product.html?id=${item.product_id}" class="fw-semibold small d-block text-truncate">${this.escapeHtml(item.name)}</a>
@@ -566,21 +574,22 @@
       body.innerHTML = `
         <div class="row g-4 align-items-center">
           <div class="col-md-5">
-            <div class="bg-brand-surface rounded-3 p-4 text-center">
+            <div class="quickview-img-frame">
               <img src="${this.escapeHtml(product.main_image_url)}" alt="${this.escapeHtml(product.name)}"
-                   class="img-fluid" style="max-height:240px;object-fit:contain;"
                    onerror="this.src='assets/images/fashion-sneakers.jpg'">
             </div>
           </div>
           <div class="col-md-7">
-            <span class="badge bg-light text-dark border mb-2">${this.escapeHtml(product.category_name)}</span>
-            <span class="badge bg-light text-muted border mb-2 ms-1">SKU: ${this.escapeHtml(product.sku)}</span>
+            <div class="d-flex flex-wrap gap-2 mb-2">
+              <span class="badge bg-light text-dark border">${this.escapeHtml(product.category_name)}</span>
+              <span class="badge bg-light text-muted border">SKU: ${this.escapeHtml(product.sku)}</span>
+            </div>
             <h4 class="fw-bold mb-2">${this.escapeHtml(product.name)}</h4>
             <div class="star-rating mb-2">
               ${this.renderStars(product.rating_avg)}
               <span class="text-muted small ms-1">${product.rating_avg} (${product.rating_count} reviews)</span>
             </div>
-            <div class="d-flex align-items-baseline gap-2 mb-3">
+            <div class="d-flex flex-wrap align-items-baseline gap-2 mb-3">
               <span class="fs-4 fw-bold text-brand">${this.formatPrice(effective)}</span>
               ${disc > 0 ? `<span class="text-muted text-decoration-line-through">${this.formatPrice(product.regular_price)}</span>
                 <span class="badge bg-danger">Save ${disc}%</span>` : ''}
@@ -592,10 +601,10 @@
           ? `<span class="text-success fw-semibold">In Stock (${product.stock_quantity} units)</span>`
           : `<span class="text-danger fw-semibold">Out of Stock</span>`}
             </p>
-            <div class="d-flex flex-wrap gap-2">
+            <div class="cta-row cta-row-stack">
               <button class="btn btn-brand rounded-pill px-4" onclick="ZyraHubUI.handleAddToCart(${product.id})"
                       ${Number(product.stock_quantity) <= 0 ? 'disabled' : ''}>
-                <i class="fa-solid fa-cart-plus me-2"></i>Add to Cart
+                <i class="fa-solid fa-cart-plus"></i> Add to Cart
               </button>
               <a href="product.html?id=${product.id}" class="btn btn-outline-secondary rounded-pill px-4">
                 Full Specs &amp; Details

@@ -45,13 +45,13 @@
             </div>
           </div>
 
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4">
+          <div class="cart-actions-bar d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4">
             <form id="couponForm" class="d-flex gap-2">
               <input type="text" id="couponInput" class="form-control rounded-pill px-4" placeholder="Promo code (e.g. ZYRA10)">
               <button type="submit" class="btn btn-brand rounded-pill px-4">Apply</button>
             </form>
             <a href="shop.html" class="btn btn-outline-secondary rounded-pill px-4">
-              <i class="fa-solid fa-arrow-left me-2"></i>Continue Shopping
+              <i class="fa-solid fa-arrow-left"></i> Continue Shopping
             </a>
           </div>
           <div id="couponFeedback" class="small mt-2"></div>
@@ -126,7 +126,7 @@
               <td class="ps-4">
                 <div class="d-flex align-items-center gap-3">
                   <img src="${ZyraHubUI.escapeHtml(item.main_image_url)}" alt="${ZyraHubUI.escapeHtml(item.name)}"
-                       style="width:64px;height:64px;object-fit:contain;background:#f7f8fa;border-radius:8px;padding:6px;">
+                       class="thumb-cover-md" onerror="this.src='assets/images/fashion-sneakers.jpg'">
                   <div>
                     <a href="product.html?id=${item.product_id}" class="fw-bold d-block">${ZyraHubUI.escapeHtml(item.name)}</a>
                     <small class="text-muted">SKU: ${ZyraHubUI.escapeHtml(item.sku || 'N/A')}</small>
@@ -143,7 +143,7 @@
               </td>
               <td class="fw-bold text-brand">${ZyraHubUI.formatPrice(item.unit_price * item.quantity)}</td>
               <td class="text-end pe-4">
-                <button class="btn btn-sm btn-outline-danger rounded-circle" onclick="removeItem(${item.product_id})">
+                <button class="btn btn-sm btn-outline-danger btn-icon-circle" title="Remove Item" onclick="removeItem(${item.product_id})">
                   <i class="fa-solid fa-xmark"></i>
                 </button>
               </td>

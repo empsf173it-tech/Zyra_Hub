@@ -35,11 +35,11 @@
                       <span class="hero-eyebrow"><i class="fa-solid fa-wand-magic-sparkles"></i> New Season Drop • Up To 40% Off</span>
                       <h1 class="hero-title">Discover <span class="hero-title-accent">Style, Home &amp; Smart Living</span> in One Hub</h1>
                       <p class="hero-subcopy">Curated multi-category collections across Fashion, Groceries, Home &amp; Kitchen, Beauty, Sports, Books, and Tech — delivered fast with 30-day easy returns.</p>
-                      <div class="d-flex flex-wrap gap-2">
-                        <a href="shop.html" class="btn hero-btn-glow rounded-pill px-4 py-2">
-                          Explore Marketplace <i class="fa-solid fa-arrow-right ms-2"></i>
+                      <div class="hero-cta-group">
+                        <a href="shop.html" class="btn hero-btn-glow rounded-pill">
+                          Explore Marketplace <i class="fa-solid fa-arrow-right"></i>
                         </a>
-                        <a href="auth.html?tab=register" class="btn btn-outline-light rounded-pill px-4 py-2">
+                        <a href="auth.html?tab=register" class="btn btn-outline-light rounded-pill">
                           Join ZyraHub
                         </a>
                       </div>
@@ -73,13 +73,18 @@
                       <span class="hero-eyebrow"><i class="fa-solid fa-couch"></i> Home &amp; Kitchen Savings • 25% Off</span>
                       <h2 class="hero-title">Elevate Your <span class="hero-title-accent">Morning Ritual &amp; Living Space</span></h2>
                       <p class="hero-subcopy">Commercial 15-bar espresso machines, brushed brass lighting, and modern home essentials crafted for everyday comfort.</p>
-                      <div class="d-flex flex-wrap gap-2">
-                        <a href="shop.html?category=2" class="btn hero-btn-glow rounded-pill px-4 py-2">
-                          Shop Home &amp; Kitchen <i class="fa-solid fa-arrow-right ms-2"></i>
+                      <div class="hero-cta-group">
+                        <a href="shop.html?category=2" class="btn hero-btn-glow rounded-pill">
+                          Shop Home &amp; Kitchen <i class="fa-solid fa-arrow-right"></i>
                         </a>
-                        <a href="product.html?id=102" class="btn btn-outline-light rounded-pill px-4 py-2">
+                        <a href="product.html?id=102" class="btn btn-outline-light rounded-pill">
                           View Espresso Maker
                         </a>
+                      </div>
+                      <div class="hero-trust-row">
+                        <div class="hero-trust-metric"><strong>25% Off</strong><span>Kitchen Favorites</span></div>
+                        <div class="hero-trust-metric"><strong>2-Yr</strong><span>Brand Warranty</span></div>
+                        <div class="hero-trust-metric"><strong>Free</strong><span>Express Delivery</span></div>
                       </div>
                     </div>
                     <div class="col-md-6">
@@ -106,13 +111,18 @@
                       <span class="hero-eyebrow"><i class="fa-solid fa-laptop"></i> Creator &amp; Tech Highlights</span>
                       <h2 class="hero-title">Next-Gen <span class="hero-title-accent">Ultrabooks, Phones &amp; Studio Gear</span></h2>
                       <p class="hero-subcopy">Power your work and creativity with OLED laptops, 5G titanium smartphones, and verified official warranty.</p>
-                      <div class="d-flex flex-wrap gap-2">
-                        <a href="shop.html?category=3" class="btn hero-btn-glow rounded-pill px-4 py-2">
-                          Shop Electronics <i class="fa-solid fa-arrow-right ms-2"></i>
+                      <div class="hero-cta-group">
+                        <a href="shop.html?category=3" class="btn hero-btn-glow rounded-pill">
+                          Shop Electronics <i class="fa-solid fa-arrow-right"></i>
                         </a>
-                        <a href="product.html?id=105" class="btn btn-outline-light rounded-pill px-4 py-2">
+                        <a href="product.html?id=105" class="btn btn-outline-light rounded-pill">
                           View AeroBook Pro
                         </a>
+                      </div>
+                      <div class="hero-trust-row">
+                        <div class="hero-trust-metric"><strong>100%</strong><span>Genuine Gear</span></div>
+                        <div class="hero-trust-metric"><strong>No-Cost</strong><span>Instant UPI</span></div>
+                        <div class="hero-trust-metric"><strong>30-Day</strong><span>Easy Returns</span></div>
                       </div>
                     </div>
                     <div class="col-md-6">
@@ -143,7 +153,7 @@
         <!-- Side Flash Deal Card -->
         <div class="col-lg-3">
           <div class="hero-side-offer">
-            <div>
+            <div class="hero-side-media">
               <div class="d-flex justify-content-between align-items-center mb-1">
                 <span class="offer-chip">FLASH DEAL • -₹15,000</span>
                 <span class="small fw-bold text-brand">Limited</span>
@@ -151,24 +161,28 @@
               <div class="hero-side-img-wrap">
                 <img src="assets/images/smartphone-flagship.jpg" alt="Nova X16 Pro Titanium 5G">
               </div>
-              <div class="small text-uppercase text-muted fw-semibold" style="font-size:0.72rem;">Electronics &amp; Tech</div>
-              <a href="product.html?id=110" class="fw-bold d-block text-dark mb-1" style="font-size:1.02rem;">Nova X16 Pro Titanium 5G</a>
-              <div class="star-rating mb-2">
-                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                <span class="text-muted ms-1 small">(218)</span>
-              </div>
-              <div class="d-flex align-items-baseline gap-2">
-                <span class="fs-4 fw-bold text-brand">₹74,999.00</span>
-                <span class="text-decoration-line-through text-muted small">₹89,999.00</span>
-              </div>
-              <div class="d-flex justify-content-between small text-muted mt-1" style="font-size:0.74rem;">
-                <span>Deal claimed</span><strong class="text-brand-red">78% sold</strong>
-              </div>
-              <div class="deal-progress-bar"><div class="deal-progress-fill"></div></div>
             </div>
-            <button class="btn btn-brand rounded-pill w-100" onclick="ZyraHubUI.handleAddToCart(110)">
-              <i class="fa-solid fa-cart-plus me-2"></i>Add To Cart
-            </button>
+            <div class="hero-side-details d-flex flex-column justify-content-between">
+              <div>
+                <div class="small text-uppercase text-muted fw-semibold" style="font-size:0.72rem;">Electronics &amp; Tech</div>
+                <a href="product.html?id=110" class="fw-bold d-block text-dark mb-1" style="font-size:1.02rem;">Nova X16 Pro Titanium 5G</a>
+                <div class="star-rating mb-2">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  <span class="text-muted ms-1 small">(218)</span>
+                </div>
+                <div class="d-flex flex-wrap align-items-baseline gap-2">
+                  <span class="fs-4 fw-bold text-brand">₹74,999.00</span>
+                  <span class="text-decoration-line-through text-muted small">₹89,999.00</span>
+                </div>
+                <div class="d-flex justify-content-between small text-muted mt-1" style="font-size:0.74rem;">
+                  <span>Deal claimed</span><strong class="text-brand-red">78% sold</strong>
+                </div>
+                <div class="deal-progress-bar"><div class="deal-progress-fill"></div></div>
+              </div>
+              <button class="btn btn-brand rounded-pill w-100" onclick="ZyraHubUI.handleAddToCart(110)">
+                <i class="fa-solid fa-cart-plus"></i> Add To Cart
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -246,7 +260,7 @@
           View All Departments <i class="fa-solid fa-chevron-right ms-1"></i>
         </a>
       </div>
-      <div class="row g-3" id="homeDepartmentsStrip"></div>
+      <div class="dept-grid" id="homeDepartmentsStrip"></div>
     </div>
   </section>
 
@@ -256,22 +270,22 @@
       <div class="row g-4">
         <div class="col-lg-6">
           <div class="promo-banner-card">
-            <div>
+            <div class="promo-banner-content">
               <span class="text-muted small fw-semibold">Refresh Your Everyday Wardrobe</span>
               <h3 class="fw-bold mt-1 mb-2">Fashion &amp; Streetwear</h3>
               <div class="promo-discount-highlight mb-3">25% <span class="fs-5 text-dark">Off</span></div>
-              <a href="shop.html?category=1" class="btn btn-brand btn-sm rounded-pill px-4">Shop Fashion</a>
+              <a href="shop.html?category=1" class="btn btn-brand btn-sm rounded-pill px-4">Shop Fashion <i class="fa-solid fa-arrow-right"></i></a>
             </div>
             <img src="assets/images/fashion-jacket.jpg" alt="Fashion Outerwear Offer" class="rounded-3">
           </div>
         </div>
         <div class="col-lg-6">
           <div class="promo-banner-card">
-            <div>
+            <div class="promo-banner-content">
               <span class="text-muted small fw-semibold">Gear Up for Gym &amp; Travel</span>
               <h3 class="fw-bold mt-1 mb-2">Sports &amp; Outdoors</h3>
               <div class="promo-discount-highlight mb-3">28% <span class="fs-5 text-dark">Off</span></div>
-              <a href="shop.html?category=5" class="btn btn-brand btn-sm rounded-pill px-4">Shop Sports Gear</a>
+              <a href="shop.html?category=5" class="btn btn-brand btn-sm rounded-pill px-4">Shop Sports Gear <i class="fa-solid fa-arrow-right"></i></a>
             </div>
             <img src="assets/images/sports-backpack.jpg" alt="Sports Backpack Offer" class="rounded-3">
           </div>
@@ -315,18 +329,18 @@
             <p class="text-white-50 mb-4">Whether you sell clothing, home decor, skincare, groceries, books, sports
               equipment, or gadgets — create categories, upload products with pricing &amp; stock, and export your price
               list in seconds.</p>
-            <div class="d-flex flex-wrap gap-3">
-              <a href="admin.html" class="btn btn-brand rounded-pill px-4 py-2">
-                <i class="fa-solid fa-plus-circle me-2"></i>Open Seller Upload Dashboard
+            <div class="cta-row cta-row-stack">
+              <a href="admin.html" class="btn btn-brand rounded-pill px-4">
+                <i class="fa-solid fa-plus-circle"></i> Open Seller Upload Dashboard
               </a>
-              <a href="shop.html" class="btn btn-outline-light rounded-pill px-4 py-2">
+              <a href="shop.html" class="btn btn-outline-light rounded-pill px-4">
                 Explore All Departments
               </a>
             </div>
           </div>
           <div class="col-lg-5 text-center">
             <img src="assets/images/hero-home-kitchen.jpg" alt="Multi-Category Marketplace Showcase"
-              class="img-fluid rounded-4 shadow" style="max-height: 245px; width: 100%; object-fit: cover; border: 2px solid rgba(255,255,255,0.2);">
+              class="img-fluid rounded-4 shadow" style="height: 250px; width: 100%; object-fit: cover; border: 2px solid rgba(255,255,255,0.2);">
           </div>
         </div>
       </div>
@@ -367,13 +381,11 @@
         products.forEach(p => { counts[p.category_id] = (counts[p.category_id] || 0) + 1; });
 
         document.getElementById('homeDepartmentsStrip').innerHTML = categories.map(c => `
-          <div class="col-6 col-md-3 col-xl">
-            <a href="shop.html?category=${c.id}" class="dept-pill-card">
-              <span class="dept-pill-icon"><i class="${ZyraHubUI.escapeHtml(c.icon_class || 'fa-solid fa-tag')}"></i></span>
-              <span class="fw-bold small text-dark">${ZyraHubUI.escapeHtml(c.name)}</span>
-              <span class="text-muted" style="font-size:0.74rem;">${counts[c.id] || 0} items</span>
-            </a>
-          </div>
+          <a href="shop.html?category=${c.id}" class="dept-pill-card">
+            <span class="dept-pill-icon"><i class="${ZyraHubUI.escapeHtml(c.icon_class || 'fa-solid fa-tag')}"></i></span>
+            <span class="dept-name">${ZyraHubUI.escapeHtml(c.name)}</span>
+            <span class="text-muted" style="font-size:0.74rem;">${counts[c.id] || 0} items</span>
+          </a>
         `).join('');
       }
 
@@ -405,12 +417,12 @@
                   <div class="small text-muted">${ZyraHubUI.escapeHtml(p.category_name)}</div>
                   <a href="product.html?id=${p.id}" class="fw-bold d-block text-truncate mb-1">${ZyraHubUI.escapeHtml(p.name)}</a>
                   <div class="star-rating mb-1">${ZyraHubUI.renderStars(p.rating_avg)}</div>
-                  <div class="d-flex align-items-center justify-content-between gap-2">
-                    <div>
+                  <div class="bestseller-bottom-row">
+                    <div class="bestseller-price-stack">
                       <span class="fw-bold text-brand">${ZyraHubUI.formatPrice(price)}</span>
-                      ${disc > 0 ? `<span class="price-old ms-1 small">${ZyraHubUI.formatPrice(p.regular_price)}</span>` : ''}
+                      ${disc > 0 ? `<span class="price-old small">${ZyraHubUI.formatPrice(p.regular_price)}</span>` : ''}
                     </div>
-                    <button class="btn btn-brand btn-sm rounded-pill px-3" onclick="ZyraHubUI.handleAddToCart(${p.id})">
+                    <button class="btn btn-brand btn-sm btn-icon-circle" title="Add To Cart" onclick="ZyraHubUI.handleAddToCart(${p.id})">
                       <i class="fa-solid fa-cart-plus"></i>
                     </button>
                   </div>

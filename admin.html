@@ -94,15 +94,15 @@
           </ol>
         </nav>
       </div>
-      <div class="d-flex gap-2 flex-wrap">
+      <div class="admin-banner-actions d-flex gap-2 flex-wrap">
         <button type="button" id="downloadAllExcelBtn" class="btn btn-success btn-sm rounded-pill px-4 fw-semibold shadow-sm">
-          <i class="fa-solid fa-file-excel me-2"></i>Download All Reports (Excel .xlsx)
+          <i class="fa-solid fa-file-excel"></i> Download Reports (Date / All)
         </button>
         <button type="button" id="resetDemoBtn" class="btn btn-outline-light btn-sm rounded-pill px-3">
-          <i class="fa-solid fa-rotate-left me-1"></i> Reset Demo Data
+          <i class="fa-solid fa-rotate-left"></i> Reset Demo Data
         </button>
         <button type="button" id="sellerLockSignOutBtn" class="btn btn-brand-red btn-sm rounded-pill px-3">
-          <i class="fa-solid fa-lock me-1"></i> Sign Out
+          <i class="fa-solid fa-lock"></i> Sign Out
         </button>
       </div>
     </div>
@@ -395,8 +395,8 @@
           <div id="price-list" class="card border rounded-4 shadow-sm overflow-hidden">
             <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
               <h5 class="fw-bold mb-0">Product Price List &amp; Inventory</h5>
-              <div class="d-flex gap-2 flex-wrap">
-                <input type="text" id="adminTableSearch" class="form-control form-control-sm" style="width: 220px;" placeholder="Filter products or SKU...">
+              <div class="d-flex gap-2 flex-wrap align-items-center">
+                <input type="text" id="adminTableSearch" class="form-control form-control-sm admin-filter-input" style="width: 220px;" placeholder="Filter products or SKU...">
                 <button type="button" class="btn btn-success btn-sm rounded-pill px-3" onclick="exportSingleReport('products')">
                   <i class="fa-solid fa-file-excel me-1"></i> Export Excel
                 </button>
@@ -431,8 +431,8 @@
                 <h5 class="fw-bold mb-0"><i class="fa-solid fa-magnifying-glass text-primary me-2"></i>Products Searched by Users</h5>
                 <small class="text-muted">Tracks live search terms from the header search bar and Shop filter.</small>
               </div>
-              <div class="d-flex gap-2 flex-wrap">
-                <input type="text" id="searchLogFilter" class="form-control form-control-sm" style="width: 220px;" placeholder="Filter query or user...">
+              <div class="d-flex gap-2 flex-wrap align-items-center">
+                <input type="text" id="searchLogFilter" class="form-control form-control-sm admin-filter-input" style="width: 220px;" placeholder="Filter query or user...">
                 <button type="button" class="btn btn-success btn-sm rounded-pill px-3" onclick="exportSingleReport('searches')">
                   <i class="fa-solid fa-file-excel me-1"></i> Download Excel (.xlsx)
                 </button>
@@ -505,8 +505,8 @@
                 <h5 class="fw-bold mb-0"><i class="fa-solid fa-bag-shopping text-success me-2"></i>Products Ordered by Users</h5>
                 <small class="text-muted">Itemized order breakdown with live order fulfillment status updates.</small>
               </div>
-              <div class="d-flex gap-2 flex-wrap">
-                <input type="text" id="orderedFilterInput" class="form-control form-control-sm" style="width: 220px;" placeholder="Filter order #, user, product...">
+              <div class="d-flex gap-2 flex-wrap align-items-center">
+                <input type="text" id="orderedFilterInput" class="form-control form-control-sm admin-filter-input" style="width: 220px;" placeholder="Filter order #, user, product...">
                 <button type="button" class="btn btn-success btn-sm rounded-pill px-3" onclick="exportSingleReport('orders')">
                   <i class="fa-solid fa-file-excel me-1"></i> Download Excel (.xlsx)
                 </button>
@@ -766,11 +766,11 @@
                       <label class="form-check small fw-semibold"><input type="checkbox" class="form-check-input" id="cfgEnableUpi" checked> UPI / Wallet</label>
                       <label class="form-check small fw-semibold"><input type="checkbox" class="form-check-input" id="cfgEnableBank" checked> Direct Bank Transfer</label>
                     </div>
-                    <div class="d-flex flex-wrap gap-2">
+                    <div class="cta-row cta-row-stack">
                       <button type="submit" class="btn btn-brand rounded-pill px-4">
-                        <i class="fa-solid fa-floppy-disk me-2"></i>Save Payment &amp; Bank Details
+                        <i class="fa-solid fa-floppy-disk"></i> Save Payment &amp; Bank Details
                       </button>
-                      <button type="button" id="resetPaySettingsBtn" class="btn btn-outline-secondary rounded-pill px-3 btn-sm">
+                      <button type="button" id="resetPaySettingsBtn" class="btn btn-outline-secondary rounded-pill px-4">
                         Restore File Defaults
                       </button>
                     </div>
@@ -784,6 +784,112 @@
     </div>
   </section>
   </div> <!-- End #sellerPortalProtectedContent -->
+
+  <!-- Export Seller Reports Modal (Custom From/To Date Range OR All Data) -->
+  <div class="modal fade" id="reportExportModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header bg-brand text-white border-0">
+          <div>
+            <h5 class="modal-title fw-bold mb-0" id="exportModalTitle">
+              <i class="fa-solid fa-file-excel me-2"></i>Export Seller Reports (Excel .xlsx)
+            </h5>
+            <small class="text-white-50">Filter by From &amp; To Date to download only needed records, or export all data</small>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <!-- Step 1: Choose Date Scope -->
+          <div class="mb-4">
+            <div class="small fw-bold text-uppercase text-muted mb-2">
+              <i class="fa-solid fa-calendar-days text-brand me-1"></i>1. Select Data Scope
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="export-scope-card selected" data-export-scope="range">
+                  <input type="radio" name="exportScope" value="range" checked class="form-check-input mt-1">
+                  <div>
+                    <strong class="d-block">Custom Date Range (From &amp; To)</strong>
+                    <span class="small text-muted">Download only records within your chosen dates</span>
+                  </div>
+                </label>
+              </div>
+              <div class="col-md-6">
+                <label class="export-scope-card" data-export-scope="all">
+                  <input type="radio" name="exportScope" value="all" class="form-check-input mt-1">
+                  <div>
+                    <strong class="d-block">All Data (Complete History)</strong>
+                    <span class="small text-muted">Export every record without any date filter</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Custom From & To Date Controls -->
+            <div class="export-date-panel" id="exportDateRangeBox">
+              <div class="row g-3 align-items-end">
+                <div class="col-sm-6">
+                  <label class="form-label small fw-semibold" for="exportFromDate">From Date *</label>
+                  <input type="date" class="form-control" id="exportFromDate">
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label small fw-semibold" for="exportToDate">To Date *</label>
+                  <input type="date" class="form-control" id="exportToDate">
+                </div>
+              </div>
+
+              <div class="mt-3">
+                <div class="small text-muted fw-semibold mb-2">Quick Date Presets:</div>
+                <div class="export-preset-chips" id="exportPresetChips">
+                  <button type="button" class="export-preset-btn" data-preset="today">Today</button>
+                  <button type="button" class="export-preset-btn" data-preset="7d">Last 7 Days</button>
+                  <button type="button" class="export-preset-btn active" data-preset="30d">Last 30 Days</button>
+                  <button type="button" class="export-preset-btn" data-preset="this_month">This Month</button>
+                  <button type="button" class="export-preset-btn" data-preset="last_month">Last Month</button>
+                </div>
+              </div>
+
+              <div id="exportDateError" class="alert-danger-soft d-none mt-3"></div>
+            </div>
+          </div>
+
+          <!-- Step 2: Select Reports to Include -->
+          <div class="mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <div class="small fw-bold text-uppercase text-muted">
+                <i class="fa-solid fa-filter text-brand me-1"></i>2. Choose Reports to Download
+              </div>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-light btn-sm border rounded-pill px-3" id="exportSelectAllReportsBtn">Select All</button>
+                <button type="button" class="btn btn-light btn-sm border rounded-pill px-3" id="exportClearReportsBtn">Clear</button>
+              </div>
+            </div>
+            <div class="export-report-grid" id="exportReportChecklist"></div>
+          </div>
+
+          <!-- Live Export Summary -->
+          <div class="export-summary-strip mb-4">
+            <div class="small">
+              <strong class="text-dark d-block" id="exportSummaryCount">0 records across 0 reports</strong>
+              <span class="text-muted">File: <code id="exportFilenamePreview">ZyraHub-Seller-Reports.xlsx</code></span>
+            </div>
+            <span class="badge bg-brand text-white rounded-pill px-3 py-2" id="exportScopeBadge">Custom Date Range</span>
+          </div>
+
+          <!-- Modal Action Buttons -->
+          <div class="cta-row cta-row-stack justify-content-between">
+            <button type="button" id="confirmExportRangeBtn" class="btn btn-brand rounded-pill px-4 flex-grow-1">
+              <i class="fa-solid fa-download"></i> <span id="confirmExportBtnLabel">Download Selected Range (Excel)</span>
+            </button>
+            <button type="button" id="confirmExportAllDataBtn" class="btn btn-outline-brand rounded-pill px-4">
+              <i class="fa-solid fa-check-double"></i> Download All Data
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div id="nm-footer-slot"></div>
 
@@ -979,7 +1085,7 @@
             <tr>
               <td class="ps-3">
                 <div class="d-flex align-items-center gap-3">
-                  <img src="${ZyraHubUI.escapeHtml(p.main_image_url)}" alt="" style="width:44px;height:44px;object-fit:cover;background:#f7f8fa;border-radius:8px;">
+                  <img src="${ZyraHubUI.escapeHtml(p.main_image_url)}" alt="" class="thumb-cover-sm" onerror="this.src='assets/images/fashion-sneakers.jpg'">
                   <div>
                     <a href="product.html?id=${p.id}" class="fw-bold d-block">${ZyraHubUI.escapeHtml(p.name)}</a>
                     <small class="text-muted">${ZyraHubUI.escapeHtml(p.brand || '')}</small>
@@ -1159,13 +1265,55 @@
         `).join('');
       }
 
-      // ---- Excel Export Row Formatters ----
-      function buildExportDatasets() {
+      // ---- Excel Export Row Formatters & Date-Range Filtering ----
+      const REPORT_ORDER = ['searches', 'cart', 'orders', 'users', 'wishlist', 'messages', 'products'];
+
+      function toInputDateStr(dateObj) {
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}`;
+      }
+
+      function parseLocalDateBoundary(dateStr, isEndOfDay) {
+        if (!dateStr) return null;
+        const parts = String(dateStr).split('-').map(Number);
+        if (parts.length !== 3 || parts.some(isNaN)) return null;
+        const [y, m, d] = parts;
+        return isEndOfDay
+          ? new Date(y, m - 1, d, 23, 59, 59, 999).getTime()
+          : new Date(y, m - 1, d, 0, 0, 0, 0).getTime();
+      }
+
+      function filterRecordsByRange(items, dateField, range) {
+        const list = Array.isArray(items) ? items : [];
+        if (!range || range.scope === 'all') return list;
+        const fromMs = parseLocalDateBoundary(range.fromDate, false);
+        const toMs = parseLocalDateBoundary(range.toDate, true);
+        return list.filter(item => {
+          const raw = item && item[dateField];
+          if (!raw) return false;
+          const ts = new Date(raw).getTime();
+          if (Number.isNaN(ts)) return false;
+          if (fromMs !== null && ts < fromMs) return false;
+          if (toMs !== null && ts > toMs) return false;
+          return true;
+        });
+      }
+
+      function buildExportDatasets(range) {
+        const searchesList = filterRecordsByRange(state.searches, 'searched_at', range);
+        const cartList = filterRecordsByRange(state.cartLogs, 'added_at', range);
+        const ordersList = filterRecordsByRange(state.orderedProducts, 'ordered_at', range);
+        const usersList = filterRecordsByRange(state.loginLogs, 'logged_in_at', range);
+        const wishlistList = filterRecordsByRange(state.wishlistLogs, 'saved_at', range);
+        const messagesList = filterRecordsByRange(state.messages, 'created_at', range);
+        const productsList = filterRecordsByRange(state.products, 'created_at', range);
+
         return {
           searches: {
             sheetName: 'Searched Products',
             fileName: 'ZyraHub-Searched-Products',
-            rows: state.searches.map(s => ({
+            totalCount: state.searches.length,
+            rows: searchesList.map(s => ({
               'Search ID': s.id,
               'Search Query': s.search_query,
               'Department Filter': s.department_filter || 'All Departments',
@@ -1179,7 +1327,8 @@
           cart: {
             sheetName: 'User Cart Products',
             fileName: 'ZyraHub-User-Cart-Products',
-            rows: state.cartLogs.map(c => ({
+            totalCount: state.cartLogs.length,
+            rows: cartList.map(c => ({
               'Log ID': c.id,
               'User Name': c.user_name,
               'User Email': c.user_email,
@@ -1196,7 +1345,8 @@
           orders: {
             sheetName: 'Ordered Products',
             fileName: 'ZyraHub-Ordered-Products',
-            rows: state.orderedProducts.map(r => ({
+            totalCount: state.orderedProducts.length,
+            rows: ordersList.map(r => ({
               'Order Number': r.order_number,
               'Customer Name': r.customer_name,
               'Customer Email': r.customer_email,
@@ -1218,7 +1368,8 @@
           users: {
             sheetName: 'Logged-In Users',
             fileName: 'ZyraHub-Logged-In-Users',
-            rows: state.loginLogs.map(u => ({
+            totalCount: state.loginLogs.length,
+            rows: usersList.map(u => ({
               'User ID': u.user_id || u.id,
               'Full Name': u.full_name,
               'Email': u.email,
@@ -1233,7 +1384,8 @@
           wishlist: {
             sheetName: 'Wishlisted Products',
             fileName: 'ZyraHub-Wishlisted-Products',
-            rows: state.wishlistLogs.map(w => ({
+            totalCount: state.wishlistLogs.length,
+            rows: wishlistList.map(w => ({
               'User Name': w.user_name,
               'User Email': w.user_email,
               'SKU': w.product_sku,
@@ -1246,7 +1398,8 @@
           messages: {
             sheetName: 'Contact Inquiries',
             fileName: 'ZyraHub-Contact-Inquiries',
-            rows: state.messages.map(m => ({
+            totalCount: state.messages.length,
+            rows: messagesList.map(m => ({
               'Name': m.name,
               'Email': m.email,
               'Phone': m.phone || '',
@@ -1259,7 +1412,8 @@
           products: {
             sheetName: 'Product Price List',
             fileName: 'ZyraHub-Product-Price-List',
-            rows: state.products.map(p => ({
+            totalCount: state.products.length,
+            rows: productsList.map(p => ({
               'Product ID': p.id,
               'SKU': p.sku,
               'Product Name': p.name,
@@ -1269,33 +1423,246 @@
               'Sale Price (₹)': p.sale_price ? Number(p.sale_price) : '',
               'Cost Price (₹)': p.cost_price ? Number(p.cost_price) : '',
               'Stock Qty': Number(p.stock_quantity) || 0,
-              'Status': Number(p.is_active) ? 'Published' : 'Draft'
+              'Status': Number(p.is_active) ? 'Published' : 'Draft',
+              'Created At': fmtDateTime(p.created_at)
             }))
           }
         };
       }
 
-      window.exportSingleReport = (key) => {
-        const ds = buildExportDatasets()[key];
-        if (!ds) return;
-        const ext = ZyraHubExcel.downloadSingleSheet(ds.sheetName, ds.rows, ds.fileName);
-        ZyraHubUI.showToast(`Downloaded ${ds.sheetName} Excel report (.${ext})!`);
+      // ---- Export Modal State & Interactive Controls ----
+      const exportModalEl = document.getElementById('reportExportModal');
+      const exportFromEl = document.getElementById('exportFromDate');
+      const exportToEl = document.getElementById('exportToDate');
+      const exportDateBoxEl = document.getElementById('exportDateRangeBox');
+      const exportErrEl = document.getElementById('exportDateError');
+      const exportChecklistEl = document.getElementById('exportReportChecklist');
+
+      const exportState = {
+        scope: 'range',
+        selectedKeys: new Set(REPORT_ORDER)
       };
 
-      document.getElementById('downloadAllExcelBtn').addEventListener('click', () => {
-        const all = buildExportDatasets();
-        const sheets = [
-          { name: all.searches.sheetName, rows: all.searches.rows },
-          { name: all.cart.sheetName, rows: all.cart.rows },
-          { name: all.orders.sheetName, rows: all.orders.rows },
-          { name: all.users.sheetName, rows: all.users.rows },
-          { name: all.wishlist.sheetName, rows: all.wishlist.rows },
-          { name: all.messages.sheetName, rows: all.messages.rows },
-          { name: all.products.sheetName, rows: all.products.rows }
-        ];
-        const ext = ZyraHubExcel.downloadWorkbook(sheets, 'ZyraHub-All-Seller-Reports');
-        ZyraHubUI.showToast(`Downloaded all 7 Seller Reports in one Excel workbook (.${ext})!`);
+      function applyDatePreset(preset) {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        let start = new Date(today);
+        let end = new Date(today);
+
+        if (preset === '7d') {
+          start.setDate(today.getDate() - 6);
+        } else if (preset === '30d') {
+          start.setDate(today.getDate() - 29);
+        } else if (preset === 'this_month') {
+          start = new Date(today.getFullYear(), today.getMonth(), 1);
+        } else if (preset === 'last_month') {
+          start = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+          end = new Date(today.getFullYear(), today.getMonth(), 0);
+        }
+
+        exportFromEl.value = toInputDateStr(start);
+        exportToEl.value = toInputDateStr(end);
+        document.querySelectorAll('#exportPresetChips .export-preset-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.preset === preset);
+        });
+        updateExportPreview();
+      }
+
+      function getActiveExportRange(forceAll) {
+        if (forceAll || exportState.scope === 'all') {
+          return { scope: 'all', fromDate: '', toDate: '' };
+        }
+        return {
+          scope: 'range',
+          fromDate: exportFromEl.value.trim(),
+          toDate: exportToEl.value.trim()
+        };
+      }
+
+      function validateExportRange(range) {
+        if (range.scope === 'all') return '';
+        if (!range.fromDate && !range.toDate) {
+          return 'Please pick a From Date and/or To Date, or switch to "All Data (Complete History)".';
+        }
+        if (range.fromDate && range.toDate && range.fromDate > range.toDate) {
+          return 'From Date cannot be later than To Date. Please select a valid date range.';
+        }
+        return '';
+      }
+
+      function buildRangeSuffix(range) {
+        if (range.scope === 'all') return 'ALL-DATA';
+        if (range.fromDate && range.toDate) return `${range.fromDate}_to_${range.toDate}`;
+        if (range.fromDate) return `from_${range.fromDate}`;
+        if (range.toDate) return `until_${range.toDate}`;
+        return 'ALL-DATA';
+      }
+
+      function updateExportPreview() {
+        const range = getActiveExportRange(false);
+        const errMsg = validateExportRange(range);
+        if (errMsg) {
+          exportErrEl.textContent = errMsg;
+          exportErrEl.classList.remove('d-none');
+        } else {
+          exportErrEl.classList.add('d-none');
+        }
+
+        const datasets = buildExportDatasets(errMsg ? { scope: 'all' } : range);
+
+        // Render interactive report checkboxes with live matched/total row counts
+        exportChecklistEl.innerHTML = REPORT_ORDER.map(key => {
+          const ds = datasets[key];
+          const checked = exportState.selectedKeys.has(key);
+          const countLabel = range.scope === 'all'
+            ? `${ds.totalCount} rows`
+            : `${ds.rows.length} / ${ds.totalCount}`;
+          const badgeClass = ds.rows.length > 0 ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary';
+          return `
+            <label class="export-report-tile ${checked ? 'checked' : ''}">
+              <span class="d-flex align-items-center gap-2 min-w-0">
+                <input type="checkbox" class="form-check-input mt-0" data-export-key="${key}" ${checked ? 'checked' : ''}>
+                <span class="small fw-semibold text-truncate">${ZyraHubUI.escapeHtml(ds.sheetName)}</span>
+              </span>
+              <span class="badge ${badgeClass} rounded-pill">${countLabel}</span>
+            </label>
+          `;
+        }).join('');
+
+        exportChecklistEl.querySelectorAll('input[data-export-key]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const k = cb.dataset.exportKey;
+            if (cb.checked) exportState.selectedKeys.add(k);
+            else exportState.selectedKeys.delete(k);
+            updateExportPreview();
+          });
+        });
+
+        const selectedList = REPORT_ORDER.filter(k => exportState.selectedKeys.has(k));
+        const totalMatched = selectedList.reduce((sum, k) => sum + datasets[k].rows.length, 0);
+        const baseName = selectedList.length === 1
+          ? datasets[selectedList[0]].fileName
+          : 'ZyraHub-Seller-Reports';
+        const suffix = buildRangeSuffix(range);
+
+        document.getElementById('exportSummaryCount').textContent =
+          `${totalMatched} matching record${totalMatched === 1 ? '' : 's'} across ${selectedList.length} report${selectedList.length === 1 ? '' : 's'}`;
+        document.getElementById('exportFilenamePreview').textContent = `${baseName}_${suffix}.xlsx`;
+        document.getElementById('exportScopeBadge').textContent = range.scope === 'all'
+          ? 'All Data (Unfiltered)'
+          : (range.fromDate && range.toDate ? `${range.fromDate} → ${range.toDate}` : 'Custom Date Range');
+        document.getElementById('confirmExportBtnLabel').textContent = range.scope === 'all'
+          ? 'Download Selected All Data (Excel)'
+          : 'Download Selected Range (Excel)';
+
+        document.getElementById('confirmExportRangeBtn').disabled = selectedList.length === 0 || Boolean(errMsg);
+        document.getElementById('confirmExportAllDataBtn').disabled = selectedList.length === 0;
+      }
+
+      function executeReportDownload(forceAll) {
+        const selectedList = REPORT_ORDER.filter(k => exportState.selectedKeys.has(k));
+        if (!selectedList.length) {
+          ZyraHubUI.showToast('Please select at least one report to download.', 'error');
+          return;
+        }
+
+        const range = getActiveExportRange(forceAll);
+        const errMsg = validateExportRange(range);
+        if (errMsg) {
+          exportErrEl.textContent = errMsg;
+          exportErrEl.classList.remove('d-none');
+          return;
+        }
+
+        const datasets = buildExportDatasets(range);
+        const suffix = buildRangeSuffix(range);
+        const emptyMessage = range.scope === 'all'
+          ? 'No records available yet'
+          : `No records found between ${range.fromDate || 'start'} and ${range.toDate || 'today'}`;
+
+        let ext = 'xlsx';
+        if (selectedList.length === 1) {
+          const ds = datasets[selectedList[0]];
+          ext = ZyraHubExcel.downloadSingleSheet(ds.sheetName, ds.rows, ds.fileName, {
+            fileSuffix: suffix,
+            emptyMessage
+          });
+          ZyraHubUI.showToast(`Downloaded ${ds.sheetName} (${ds.rows.length} rows, ${range.scope === 'all' ? 'All Data' : suffix}) as .${ext}!`);
+        } else {
+          const sheets = selectedList.map(k => ({
+            name: datasets[k].sheetName,
+            rows: datasets[k].rows,
+            emptyMessage
+          }));
+          const baseName = selectedList.length === REPORT_ORDER.length
+            ? 'ZyraHub-All-Seller-Reports'
+            : 'ZyraHub-Selected-Reports';
+          ext = ZyraHubExcel.downloadWorkbook(sheets, baseName, {
+            fileSuffix: suffix,
+            emptyMessage
+          });
+          const totalRows = sheets.reduce((s, sh) => s + sh.rows.length, 0);
+          ZyraHubUI.showToast(`Downloaded ${sheets.length} reports (${totalRows} rows, ${range.scope === 'all' ? 'All Data' : suffix}) as .${ext}!`);
+        }
+
+        bootstrap.Modal.getOrCreateInstance(exportModalEl).hide();
+      }
+
+      function setExportScope(scope) {
+        exportState.scope = scope;
+        document.querySelectorAll('.export-scope-card').forEach(card => {
+          const isSel = card.dataset.exportScope === scope;
+          card.classList.toggle('selected', isSel);
+          const radio = card.querySelector('input[type="radio"]');
+          if (radio && isSel) radio.checked = true;
+        });
+        exportDateBoxEl.classList.toggle('d-none', scope === 'all');
+        updateExportPreview();
+      }
+
+      function openExportModal(targetKey) {
+        exportState.selectedKeys = new Set(
+          targetKey && targetKey !== 'all' && REPORT_ORDER.includes(targetKey)
+            ? [targetKey]
+            : REPORT_ORDER
+        );
+        if (!exportFromEl.value || !exportToEl.value) {
+          applyDatePreset('30d');
+        }
+        setExportScope('range');
+        bootstrap.Modal.getOrCreateInstance(exportModalEl).show();
+      }
+
+      document.querySelectorAll('input[name="exportScope"]').forEach(radio => {
+        radio.addEventListener('change', () => setExportScope(radio.value));
       });
+
+      document.querySelectorAll('#exportPresetChips .export-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyDatePreset(btn.dataset.preset));
+      });
+
+      [exportFromEl, exportToEl].forEach(inp => {
+        inp.addEventListener('change', () => {
+          document.querySelectorAll('#exportPresetChips .export-preset-btn').forEach(b => b.classList.remove('active'));
+          updateExportPreview();
+        });
+      });
+
+      document.getElementById('exportSelectAllReportsBtn').addEventListener('click', () => {
+        exportState.selectedKeys = new Set(REPORT_ORDER);
+        updateExportPreview();
+      });
+
+      document.getElementById('exportClearReportsBtn').addEventListener('click', () => {
+        exportState.selectedKeys = new Set();
+        updateExportPreview();
+      });
+
+      document.getElementById('confirmExportRangeBtn').addEventListener('click', () => executeReportDownload(false));
+      document.getElementById('confirmExportAllDataBtn').addEventListener('click', () => executeReportDownload(true));
+
+      window.exportSingleReport = (key) => openExportModal(key);
+      document.getElementById('downloadAllExcelBtn').addEventListener('click', () => openExportModal('all'));
 
       // ---- Action Handlers ----
       window.changeOrderStatus = async (orderId, newStatus) => {
